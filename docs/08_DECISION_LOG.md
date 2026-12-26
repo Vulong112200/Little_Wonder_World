@@ -1,0 +1,189 @@
+# 08. Decision Log
+
+**Nguồn có thẩm quyền cao nhất** về quyết định sản phẩm và kiến trúc. Tài liệu khác mâu thuẫn với file này thì file này đúng, và tài liệu kia phải được sửa.
+
+## Nhãn dùng trong toàn bộ tài liệu
+
+| Nhãn | Nghĩa |
+|---|---|
+| **[CHỐT]** | Chủ dự án đã duyệt. Muốn đổi phải có DEC mới |
+| **[ĐỀ XUẤT KỸ THUẬT]** | Lựa chọn kỹ thuật có lý do. Được làm theo; đổi lớn phải hỏi |
+| **[GIẢ ĐỊNH]** | Tạm dùng để thiết kế không bị tắc. Chưa được duyệt |
+| **[CÂU HỎI MỞ]** | Cần chủ dự án trả lời (mục cuối file) |
+
+Mục không có nhãn là đặc tả thiết kế suy ra từ các quyết định đã chốt: được làm theo, chỉnh được khi playtest cho thấy cần.
+
+## Tổng quan
+
+| ID | Quyết định | Trạng thái |
+|---|---|---|
+| DEC-001 | Mini-game Collection | **Superseded** bởi DEC-007 |
+| DEC-002 | Android tablet trước | Accepted |
+| DEC-003 | Cân bằng sáu lĩnh vực | Accepted |
+| DEC-004 | Giọng nữ tiếng Việt | Accepted |
+| DEC-005 | React + TypeScript + Vite + PWA, local-only | Accepted, bổ sung bởi DEC-011 |
+| DEC-006 | An toàn trẻ em | Accepted |
+| DEC-007 | Hybrid Adventure là hướng sản phẩm | Accepted |
+| DEC-008 | Khám phá kiểu Hybrid | Accepted |
+| DEC-009 | Tương tác bằng chạm | Accepted |
+| DEC-010 | Mini-game mở được từ Adventure và Library | Accepted |
+| DEC-011 | Vẽ thế giới bằng React DOM + SVG/CSS | Accepted, có gate đo |
+| DEC-012 | Thế giới đầu: 1 sân nhà + 3 khu | Accepted |
+| DEC-013 | Ghép hình: một trò, ba mức | Accepted |
+| DEC-014 | Bộ tài liệu chuẩn ở `docs/` | Accepted |
+| DEC-015 | Git và remote GitHub | Accepted |
+
+DEC-007 đến DEC-015 được chủ dự án duyệt ngày 2026-12-26.
+
+---
+
+## DEC-001: Product format (LỊCH SỬ)
+
+**Status: SUPERSEDED bởi DEC-007. Không còn hiệu lực.**
+
+Nội dung cũ: Little Wonder World là mini-game collection; bé chọn trò từ Home/Library; không có Adventure World, world map, campaign hoặc quest chain.
+
+**Phần còn giữ:** mỗi mini-game độc lập về luật và phiên chơi; các trò dùng chung UI, audio, progress, rewards, Parent Mode; không bắt chơi theo thứ tự.
+
+## DEC-002: Target device
+
+**Status:** Accepted
+
+- Android tablet là nền tảng ưu tiên; tablet-first, hỗ trợ landscape và portrait.
+- MVP ưu tiên PWA cài từ Chrome Android.
+- Chưa làm APK/native hoặc phát hành Google Play nếu chưa có quyết định riêng (xem Q-02).
+
+## DEC-003: Learning balance
+
+**Status:** Accepted
+
+Phát triển cân bằng sáu lĩnh vực: Tiếng Việt, Toán, Logic và hình học, Khám phá thế giới, Tiếng Anh, Sáng tạo. Không yêu cầu mỗi phiên chơi có đủ sáu; roadmap nội dung phải theo dõi độ phủ. Bốn trò đầu phủ bốn lĩnh vực đầu; Tiếng Anh và Sáng tạo nằm trong backlog ưu tiên.
+
+## DEC-004: Voice
+
+**Status:** Accepted
+
+- Một giọng **nữ tiếng Việt** nhất quán làm người dẫn chính. Vùng miền chưa chốt (Q-03).
+- Ưu tiên audio local đã kiểm duyệt; không phụ thuộc Android TTS.
+- Voice, music, SFX có âm lượng riêng.
+
+## DEC-005: Technical architecture
+
+**Status:** Accepted
+
+- React + TypeScript + Vite + PWA, offline-first, local-only.
+- Không backend, account, cloud sync, AI lúc chơi hoặc analytics.
+- Không tự chuyển sang native/Flutter/Unity khi chưa được duyệt.
+- Mỗi mini-game là module riêng, dùng chung runtime.
+
+## DEC-006: Child safety
+
+**Status:** Accepted
+
+Không quảng cáo, mua hàng, chat, external links trong luồng của bé, tracking, camera, microphone hoặc location. Có Parent Mode và chức năng xóa tiến độ.
+
+## DEC-007: Hybrid Adventure
+
+**Status:** Accepted. Thay thế DEC-001.
+
+- **Adventure là trải nghiệm chính** và là mô hình điều hướng trung tâm: mở app là vào thế giới.
+- **Mini-game là hoạt động bổ trợ độc lập**, không phải toàn bộ gameplay.
+- Không làm một thư viện mini-game rồi thêm Adventure để trang trí; không để Adventure thành "tính năng tương lai".
+
+**Lý do:** sản phẩm phải giống một thế giới nhỏ bé muốn khám phá, không phải bộ bài tập khoác áo trò chơi.
+
+**Hệ quả:** cần Adventure Engine và World Content System; roadmap làm Adventure trước mini-game.
+
+## DEC-008: Hybrid exploration
+
+**Status:** Accepted
+
+- Bé tự do khám phá các khu đang có; game gợi ý nhẹ, không ép tuyến đường.
+- Không timer, áp lực thất bại hoặc phạt khi "đi sai".
+- Không bắt hoàn thành hoạt động mới được đi tiếp.
+- Không phải open world lớn: thế giới gọn, dễ hiểu với trẻ 4 tuổi.
+
+## DEC-009: Tap-based interaction
+
+**Status:** Accepted
+
+- Chạm chỗ trống để nhân vật đi tới; chạm vật, NPC, hoạt động để tương tác.
+- Không yêu cầu joystick, bàn phím, kéo chính xác, đa chạm hoặc menu phức tạp.
+- Màn hình không cần nhân vật thì cho chạm trực tiếp, không ép di chuyển.
+- Kéo-thả chỉ được là **cách phụ**; mọi thứ phải làm được chỉ bằng chạm.
+
+## DEC-010: Dual-entry mini-games
+
+**Status:** Accepted
+
+- Mỗi mini-game chơi được từ Adventure **và** trực tiếp từ Library.
+- Hai lối vào dùng cùng một implementation và service; không phụ thuộc Adventure đang chạy.
+- Trả về kết quả chuẩn hóa, không phân biệt nơi mở.
+
+## DEC-011: Rendering bằng React DOM + SVG/CSS
+
+**Status:** Accepted, có điều kiện kiểm chứng ở gate Phase 2.
+
+- Không thêm game engine. Logic thế giới là TypeScript thuần, tách khỏi phần vẽ.
+- Đo prototype trên **tablet thật** ở Phase 2. Không đạt sau khi tối ưu, hoặc thật sự cần đồ họa 2D nâng cao, thì đánh giá PixiJS cho phần vẽ, giữ nguyên logic và nội dung. Việc đổi cần DEC mới.
+
+- Giả định quy hoạch: khoảng 15 vật tương tác mỗi cảnh.
+- Phaser chỉ xem xét khi gameplay thật sự thành mô hình game engine. Không đổi vì nhu cầu giả định, không chạy hai engine cùng lúc.
+
+**Hồ sơ đầy đủ** (yêu cầu, so sánh, ngưỡng, kết quả đo, gate): [ADR-0001](adr/0001-adventure-rendering.md).
+
+## DEC-012: Quy mô thế giới đầu tiên
+
+**Status:** Accepted
+
+Một sân nhà trung tâm + ba khu. Phase 2 chỉ làm sân nhà + Vườn Cà Rốt để kiểm chứng trước. *Tên khu và nhân vật vẫn là giả định (Q-04).*
+
+## DEC-013: Trò Ghép hình
+
+**Status:** Accepted
+
+Một trò duy nhất: intro ghép hình tròn/vuông/tam giác vào bóng, easy ghép tranh 2–3 mảnh, medium 4 mảnh. Giải quyết mâu thuẫn giữa tài liệu cũ (hình vào bóng) và yêu cầu mới (Jigsaw Puzzle).
+
+## DEC-014: Vị trí tài liệu
+
+**Status:** Accepted
+
+Bộ chuẩn ở `docs/`, `CLAUDE.md` và `README.md` ở gốc repo. Hai bộ cũ ở `docs/archive/`, chỉ để truy vết.
+
+## DEC-015: Git
+
+**Status:** Accepted
+
+Dùng git, remote `https://github.com/Vulong112200/Little_Wonder_World.git`, nhánh chính `main`. Commit và push khi chủ dự án yêu cầu. Trả lời câu hỏi mở Q-05 trước đây.
+
+---
+
+## Câu hỏi mở
+
+| ID | Câu hỏi | Cần trước | Khuyến nghị |
+|---|---|---|---|
+| Q-01 | Model tablet, phiên bản Android, RAM? | Đầu Phase 1 | Dùng chính tablet của bé làm máy chuẩn |
+| Q-02 | Cài lên tablet bằng cách nào? PWA cần địa chỉ **HTTPS** để cài và cache offline | P1-08 | (a) Static hosting HTTPS chỉ chứa file app, giữ đúng DEC-002. (b) APK bằng Capacitor cài trực tiếp: không cần host nhưng phải sửa DEC-002/005. Nên bắt đầu với (a) |
+| Q-03 | Giọng nữ vùng miền nào, nguồn thu âm, quyền sử dụng? | P6-01 | Nghe thử 2–3 mẫu trên tablet rồi chọn |
+| Q-04 | Duyệt tên nhân vật, tên khu, phong cách hình, nguồn asset? | P2 dùng hình tạm; chốt trước Phase 6 | Duyệt đề xuất ở [09](09_ADVENTURE_WORLD.md) |
+| Q-06 | Ai rà soát nội dung giáo dục và phát âm? | Trước khi bé dùng bản Phase 6 | Một người lớn thành thạo tiếng Việt, lý tưởng là giáo viên mầm non |
+
+## Thứ tự ưu tiên khi mâu thuẫn
+
+1. Quyết định mới nhất chủ dự án xác nhận trực tiếp (phải ghi lại vào đây).
+2. File này.
+3. Tài liệu chuyên đề 01–07, 09–13.
+4. `docs/archive/`: không có hiệu lực.
+
+Vẫn mâu thuẫn thì dừng và hỏi. Không tự đoán.
+
+## Mẫu quyết định mới
+
+```md
+## DEC-0NN: <tên>
+**Status:** Proposed | Accepted | Superseded bởi DEC-0MM   **Ngày:** YYYY-MM-DD
+**Quyết định:** ...
+**Lý do:** ...
+**Phương án khác:** ...
+**Hệ quả:** ... (tài liệu, module bị ảnh hưởng)
+```
