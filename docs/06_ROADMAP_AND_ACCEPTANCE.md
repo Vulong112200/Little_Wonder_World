@@ -4,10 +4,10 @@
 
 ## Trạng thái
 
-- **Phase hiện tại:** 0, chờ chủ dự án duyệt tài liệu.
-- **Task kế tiếp:** P0-05. Sau khi duyệt: P1-01.
-- **Code:** chưa có.
-- **Cập nhật:** 2026-12-26
+- **Phase hiện tại:** 1. Tài liệu đã duyệt; P0-05 còn mở vì Q-01, Q-02 chưa trả lời (Q-02 chặn P1-08, Q-01 chặn Phase 2).
+- **Task kế tiếp:** P1-04.
+- **Code:** khung app có Bắt đầu, thế giới trống, Tạm dừng, nút Back, màn hình lỗi; ranh giới module được lint chặn. Nút Back **chưa thử trên Android thật** (thử cùng P1-08).
+- **Cập nhật:** 2026-12-27
 
 Ký hiệu: `[ ]` chưa làm · `[x]` xong · 🔐 cần chủ dự án duyệt trước khi làm · 📱 cần tablet thật.
 
@@ -63,9 +63,9 @@ Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
 **Đầu ra:** app có màn Bắt đầu và cảnh trống, offline.
 **Phụ thuộc:** P0-05.
 
-- [ ] P1-01 🔐 Khởi tạo Vite + React + TypeScript strict, ESLint, Vitest. *Danh sách package được duyệt trước khi cài*
-- [ ] P1-02 Ranh giới import bằng ESLint, script kiểm tra
-- [ ] P1-03 Shell: điều hướng, error boundary, nút Back, xuống nền/quay lại
+- [x] P1-01 🔐 Khởi tạo Vite + React + TypeScript strict, ESLint, Vitest. *Danh sách package được duyệt trước khi cài*
+- [x] P1-02 Ranh giới import bằng ESLint, script kiểm tra
+- [x] P1-03 Shell: điều hướng, error boundary, nút Back, xuống nền/quay lại
 - [ ] P1-04 Viewport landscape/portrait, khung 1600 × 900
 - [ ] P1-05 Token và `BigButton`, `IconButton`, `Card`, `ScreenFrame`
 - [ ] P1-06 `persistence`: load/save/backup/validate/migrate + test

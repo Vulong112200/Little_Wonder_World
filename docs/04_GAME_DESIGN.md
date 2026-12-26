@@ -70,7 +70,9 @@ flowchart TD
 | Tạm dừng | Tiếp tục, về thế giới | |
 | Parent Mode | Cài đặt người lớn | Về thế giới |
 
-Nút Back của Android: mini-game hoặc màn hình phụ → màn hình trước; ở thế giới → Tạm dừng, không thoát đột ngột.
+Nút Back của Android: mini-game hoặc màn hình phụ → màn hình trước; ở thế giới → Tạm dừng, không thoát đột ngột; ở màn Bắt đầu → thoát app.
+
+App xuống nền khi đang ở thế giới: quay lại thì thấy Tạm dừng **[GIẢ ĐỊNH]**, cùng cách với mini-game.
 
 ### Wireframe thế giới (landscape)
 

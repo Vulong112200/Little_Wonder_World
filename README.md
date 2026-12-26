@@ -4,7 +4,7 @@
 
 Trò chơi phiêu lưu giáo dục cho trẻ khoảng 4 tuổi trên Android tablet. Bé dẫn một bạn nhỏ đi quanh ngôi làng bằng cách chạm, trò chuyện với hàng xóm, phát hiện điều bất ngờ và chơi các mini-game.
 
-> **Trạng thái:** Phase 0. Tài liệu xong, **chưa có code**, đang chờ duyệt. Xem [Roadmap](docs/06_ROADMAP_AND_ACCEPTANCE.md).
+> **Trạng thái:** Phase 1. Mới có khung app trống, **chưa có gameplay**. Xem [Roadmap](docs/06_ROADMAP_AND_ACCEPTANCE.md).
 
 ## Quyết định cốt lõi
 
@@ -50,6 +50,8 @@ Lý do và lịch sử: [Decision Log](docs/08_DECISION_LOG.md).
 1. **Người mới:** đọc 01 → 04 → 09 → 08.
 2. **Lập trình:** thêm 05, 11, 06.
 3. **Claude Code:** mở repo rồi gõ `/status`.
+
+Chạy thử: cần Node 24, `npm ci` rồi `npm run dev`.
 
 ## Phạm vi
 

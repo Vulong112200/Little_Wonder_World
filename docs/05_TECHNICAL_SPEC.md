@@ -1,6 +1,6 @@
 # 05. Technical Specification
 
-> Căn cứ: DEC-002, 005, 007–011. Dữ liệu lưu: [11](11_DATA_AND_PERSISTENCE.md). Các lựa chọn trong file này là **[ĐỀ XUẤT KỸ THUẬT]** trừ khi dẫn DEC. Mã nguồn dưới đây là contract minh họa; dự án **chưa có code**.
+> Căn cứ: DEC-002, 005, 007–011. Dữ liệu lưu: [11](11_DATA_AND_PERSISTENCE.md). Các lựa chọn trong file này là **[ĐỀ XUẤT KỸ THUẬT]** trừ khi dẫn DEC. Mã nguồn dưới đây là contract minh họa; code hiện có tới đâu xem [06](06_ROADMAP_AND_ACCEPTANCE.md).
 
 ## 1. Stack
 
@@ -17,7 +17,7 @@
 | State | React `useReducer`/context, reducer thuần | Không cần thư viện state |
 | Test | Vitest, Testing Library, Playwright | Unit, component, luồng |
 
-Phiên bản cụ thể chọn lúc cài ở Phase 1, sau khi được duyệt.
+Phiên bản đã cài: xem `package.json` (ghim chính xác). TypeScript giữ dưới 6.1 vì `typescript-eslint` chưa hỗ trợ bản mới hơn. `vite-plugin-pwa`, Testing Library và Playwright chưa cài, cần duyệt khi tới task dùng.
 
 ## 2. Đánh giá stack cũ
 
@@ -54,11 +54,12 @@ flowchart TD
 
   app --> adv & lib & par & rt
   app --> learn & prog & rew & per & aud & ast
-  rt --> games
+  app --> con & ui
+  rt --> games & ui
   adv --> ui
   lib --> ui
   par --> ui
-  games --> ui
+  games --> con & ui
   adv --> con
   lib --> con
   lib -->|"danh sách trò từ registry"| rt
@@ -67,7 +68,7 @@ flowchart TD
   aud --> ast
 ```
 
-Mũi tên nghĩa là "được phụ thuộc vào". Mọi module được import kiểu dữ liệu từ `contracts`. Những gì không có mũi tên là **không được phép**.
+Mũi tên nghĩa là "được phụ thuộc vào". Mọi module được import kiểu dữ liệu từ `contracts`. Những gì không có mũi tên là **không được phép**, và `npm run lint` chặn theo bảng trong `scripts/boundaries.js`. Cần thêm hướng mới thì sửa sơ đồ này và bảng đó cùng lúc, kèm lý do.
 
 | Module (`src/`) | Trách nhiệm | Không được |
 |---|---|---|
@@ -322,7 +323,7 @@ Quy tắc: chỉ animate `transform`/`opacity`; nền phức tạp dùng WebP th
 | Lỗi | Xử lý |
 |---|---|
 | Trò chơi crash hoặc không nạp được | Error boundary của Runtime, trả `exited`, về nơi gọi |
-| Lỗi trong cảnh | Error boundary của app, về `home-yard` |
+| Lỗi trong cảnh | Error boundary của app: lời mời "Chơi tiếp", chạm thì về `home-yard` |
 | Lưu thất bại | Chơi tiếp với dữ liệu trong bộ nhớ, thử lại ở lần lưu sau, báo trong Parent Mode |
 | Content sai | Test chặn trước khi build |
 
@@ -332,11 +333,11 @@ Bé không bao giờ thấy mã lỗi hay stack trace. Log chỉ ở console má
 
 - ID content: `kebab-case`, ổn định. Component: `PascalCase.tsx`. Logic: `camelCase.ts`.
 - ID kỹ năng: `<lĩnh-vực>.<tên>`.
-- Mỗi module export qua `index.ts`; không import sâu vào module khác. ESLint `no-restricted-imports` chặn các hướng phụ thuộc bị cấm ở mục 3.
+- Mỗi module export qua `index.ts`; không import sâu vào module khác. Luật ESLint `boundaries/imports` chặn các hướng bị cấm ở mục 3, kể cả `import type` và `import()` động. File test được miễn để đối chiếu nhiều module.
 - Chữ hiển thị lấy qua `textId`; câu có voice dùng chung ID với audio.
 - State: thế giới ở reducer của Adventure; trạng thái trong lượt ở trò chơi; dữ liệu bền vững chỉ ở `SaveData` do app giữ.
 - Thêm interface khi có hai cách hiện thực thật; không dựng framework cho tương lai.
 
-## 12. Script dự kiến (Phase 1)
+## 12. Script
 
-`dev`, `build`, `preview`, `typecheck`, `lint`, `test`, `test:e2e`.
+Đã có: `dev`, `build`, `preview`, `typecheck`, `lint`, `test`, `check` (chạy lần lượt typecheck, lint, test, build). Thêm `test:e2e` khi có Playwright.

@@ -67,4 +67,14 @@ React + TypeScript strict + Vite + PWA + IndexedDB. Thế giới vẽ bằng **R
 
 ## Môi trường
 
-Windows 11, PowerShell 5.1 và Git Bash. Có Node 24, npm 11, Git, JDK 17. **Chưa có code hoặc `package.json`**; bổ sung lệnh vào đây ở P1-01.
+Windows 11, PowerShell 5.1 và Git Bash. Có Node 24, npm 11, Git, JDK 17.
+
+| Lệnh | Việc |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run check` | Bắt buộc trước khi báo xong: `typecheck`, `lint`, `test`, `build` |
+| `npm run preview` | Xem bản build |
+
+- Chạy test bằng `npm run test`, không gọi `vitest` trực tiếp: `scripts/vitest.mjs` sửa lỗi ổ đĩa `d:`/`D:` trên Windows.
+- Ranh giới module nằm ở `scripts/boundaries.js`. Bị lint chặn thì sửa code; chỉ nới bảng khi [05 §3](docs/05_TECHNICAL_SPEC.md) đổi theo.
+- Giữ TypeScript dưới 6.1 cho tới khi `typescript-eslint` hỗ trợ bản mới hơn. Phiên bản package được ghim chính xác.
