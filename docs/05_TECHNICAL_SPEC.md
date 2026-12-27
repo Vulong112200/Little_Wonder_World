@@ -223,6 +223,8 @@ interface MiniGameDefinition {
   ageRange: [number, number];
   estimatedMinutes: number;
   thumbnailAssetId: string;
+  hostAssetId: string;                              // nhân vật nhờ bé
+  backgroundAssetId: string;                        // cảnh của khu, vẽ nhạt
   instructionLineId: string;
   load: () => Promise<{ default: React.ComponentType<MiniGameProps> }>;
 }

@@ -34,7 +34,7 @@ function HomeRound({ round, game, audio }: { round: Round; game: ReturnType<type
   function goHome(animal: string | null, home: string) {
     if (game.done) return;
     if (animal === null) return game.act();
-    if (!isHome(animal, home)) return game.miss(`homes.wrong.${home}`);
+    if (!isHome(animal, home)) return game.miss(`homes.wrong.${home}`, `homes.needs.${animal}`);
     setSettled({ ...settled, [animal]: home });
     setPicked(null);
     const line = `homes.right.${animal}.${home}`;

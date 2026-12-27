@@ -13,7 +13,7 @@ export interface Round {
 export const MAX_COUNT = 5;
 
 export function createRounds(level: Level, random?: () => number): Round[] {
-  if (level === "intro") return [1, 2, 3].map((n) => ({ target: n, field: n, cards: null }));
+  if (level === "intro") return shuffle([1, 2, 3], random).map((n) => ({ target: n, field: n, cards: null }));
   const targets = shuffle([1, 2, 3, 4, 5], random).slice(0, 4);
   if (level === "medium") return targets.map((n) => ({ target: n, field: n + 2, cards: null }));
   return targets.map((n) => ({ target: n, field: n, cards: shuffle([n, n === MAX_COUNT ? n - 1 : n + 1], random) }));

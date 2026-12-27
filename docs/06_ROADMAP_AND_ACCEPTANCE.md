@@ -216,8 +216,8 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 - [x] P8-03 Lượt sau chờ đọc xong lời khen
 - [x] P8-04 Từ lời mời vào thẳng trò, bỏ màn giới thiệu thứ hai
 - [x] P8-05 Làm mẫu bằng bàn tay ở lần đầu và khi bé cần giúp nhiều
-- [ ] P8-06 Gọi tên hình và tranh, giải thích khi chưa đúng, bỏ chữ mơ hồ
-- [ ] P8-07 Nhân vật và cảnh của khu có mặt trong trò
+- [x] P8-06 Gọi tên hình và tranh, giải thích khi chưa đúng, bỏ chữ mơ hồ
+- [x] P8-07 Nhân vật và cảnh của khu có mặt trong trò
 
 Đợt 3, chiều sâu:
 - [ ] P8-08 Mức `hard`, save version 2 và migration

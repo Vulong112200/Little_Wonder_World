@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { createRounds, pick } from "./rules";
 
 test("số lượt và phạm vi theo mức", () => {
-  expect(createRounds("intro").map((r) => r.target)).toEqual([1, 2, 3]);
+  expect(createRounds("intro").map((r) => r.target).sort()).toEqual([1, 2, 3]);
   for (let i = 0; i < 50; i++) {
     for (const round of createRounds("easy")) {
       expect(round.target).toBeGreaterThanOrEqual(1);

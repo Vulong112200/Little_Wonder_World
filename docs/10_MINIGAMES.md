@@ -38,6 +38,7 @@ stateDiagram-v2
 - Lời mời đã giới thiệu trò, nên chạm **Chơi** là vào thẳng lượt đầu; "Chơi lại" cũng vậy.
 - Lần chơi đầu: đọc câu hướng dẫn, và một bàn tay chỉ từng việc cần làm ở lượt đầu. Bàn tay cũng hiện khi bé cần giúp nhiều. Bé luôn là người chạm.
 - Một mục tiêu mỗi lượt; 2–3 lựa chọn ở mức đầu.
+- Nhân vật của khu đứng trong màn chơi, trên nền cảnh vẽ nhạt, dù mở từ Thư viện.
 - Luôn có: nghe lại, tạm dừng, về. Không timer, mạng, điểm.
 - Chỉ cần chạm. Kéo-thả là cách phụ: *chạm vật → chạm đích* luôn tương đương.
 - Màn kết thúc: thành quả trực quan, nút **Chơi lại** và nút về ("Về làng" hoặc "Về thư viện"; Runtime đặt nhãn, trò chơi không biết nơi gọi).
@@ -89,7 +90,7 @@ Phạm vi 6–10 ở backlog. Chạm lại củ đã đếm **không** tăng s�
 | Hướng dẫn | "Con tìm giúp cô quả bóng nhé!" |
 | Intro | 2 vật khác hẳn nhau, gọi tên. 4 lượt |
 | Easy | 3 vật, gọi tên. 5 lượt |
-| Medium | 3 vật, có thuộc tính: "quả bóng màu đỏ". Vật phân biệt được cả bằng hình/hoa văn. 5 lượt |
+| Medium | 3 vật, có thuộc tính: "quả bóng màu đỏ". Nói rõ "xanh dương", không nói "xanh". Vật phân biệt được cả bằng hình/hoa văn. 5 lượt |
 | Đúng | "Đúng là quả bóng rồi!" |
 | Chưa đúng | "Đây là cái ô. Mình tìm quả bóng nhé." Luôn gọi tên vật bé đã chạm: chạm nào cũng học được từ |
 | Hoàn thành | Đủ số lượt |
@@ -103,12 +104,12 @@ Nội dung theo chủ đề: đồ dùng, thức ăn, con vật, phương tiện
 | Lĩnh vực / kỹ năng | Logic: `logic.shapes`, `logic.part-whole`, `logic.spatial` |
 | Mở từ Adventure | `home-yard` / `yard-puzzle-table` |
 | Tương tác | Chạm mảnh (nhấc lên) → chạm chỗ trống. Kéo là cách phụ |
-| Hướng dẫn | "Hình này vừa với chỗ nào nhỉ?" |
+| Hướng dẫn | "Hình này vừa với chỗ nào nhỉ?" Nhấc hình cơ bản lên là nghe tên: "Hình tam giác" |
 | Intro | Hình tròn/vuông/tam giác vào bóng, 2–3 bóng. 3 lượt |
 | Easy | Tranh 2–3 mảnh lớn, có hình mẫu mờ bên dưới. 3 lượt |
 | Medium | Tranh 4 mảnh (2×2), hình mẫu để bên cạnh. 2 lượt |
-| Đúng | Mảnh hít vào chỗ: "Vừa khít rồi!" |
-| Chưa đúng | Mảnh nhẹ nhàng về khay: "Mình thử chỗ khác nhé." Sau đó chỗ đúng sáng nhẹ |
+| Đúng | Mảnh hít vào chỗ: "Hình tròn! Vừa khít rồi!" Xong tranh: "Mình ghép được ngôi nhà rồi. Đẹp quá!" |
+| Chưa đúng | Mảnh nhẹ nhàng về khay: "Chỗ này là hình vuông. Mình thử chỗ khác nhé." Sau đó chỗ đúng sáng nhẹ |
 | Hoàn thành | Đủ số lượt; tranh hoàn chỉnh chuyển động một chút |
 
 Không yêu cầu xoay mảnh.
@@ -125,7 +126,7 @@ Không yêu cầu xoay mảnh.
 | Easy | 1 con vật, 3 nơi. 4 lượt |
 | Medium | 3 con vật, 3 nơi trên cùng màn hình. 2 lượt |
 | Đúng | "Cá bơi dưới nước. Bạn ấy về nhà rồi!" |
-| Chưa đúng | "Ở trên cây thì cá không bơi được. Mình thử chỗ khác nhé." |
+| Chưa đúng | "Đây là tổ ong. Bạn cá cần có nước để bơi." Nêu điều con vật cần, không nói luôn đáp án |
 | Hoàn thành | Đủ số lượt |
 
 **Độ chính xác:** chỉ dùng cặp rõ ràng trong ngữ cảnh đang hiển thị. Con vật sống được nhiều nơi (ếch, rùa, vịt) phải chấp nhận mọi đáp án đúng, hoặc không đưa vào. Mỗi cặp cần người rà soát (Q-06).

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { renderToReadableStream } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { activityOf, animals, areas, findItems, paintedShapes, paints, puzzlePictures, puzzleShapes, stickers, stickerIdFor, textOf } from "../../content";
+import { activityOf, animalHomes, animals, areas, findItems, paintedShapes, paints, puzzlePictures, puzzleShapes, stickers, stickerIdFor, textOf } from "../../content";
 import type { Level } from "../../contracts";
 import { hasArt } from "../../ui";
 import { helpFor, supportFor } from "../kit";
@@ -19,7 +19,7 @@ const audio = { speak: async () => {}, playSfx() {}, stopVoice() {} };
 describe.each(miniGames)("hợp đồng: $id", (game) => {
   test("đủ chữ, hình, sticker và đúng một lối vào trong thế giới", () => {
     for (const id of [game.titleId, game.instructionLineId, `invite.${game.id}`]) expect(textOf(id), id).not.toBe("");
-    expect(hasArt(game.thumbnailAssetId)).toBe(true);
+    for (const id of [game.thumbnailAssetId, game.hostAssetId, game.backgroundAssetId]) expect(hasArt(id), id).toBe(true);
     for (const level of LEVELS) expect(stickers.map(({ id }) => id)).toContain(stickerIdFor(game.id, level));
     const entries = areas.flatMap(({ objects }) => objects).filter((o) => o.kind === "activity" && o.gameId === game.id);
     expect(entries).toHaveLength(1);
@@ -116,7 +116,8 @@ test("ghép hình: mảnh khớp chỗ trống, cắt tranh phủ kín không ch
   });
   const [round] = puzzleRounds("medium");
   expect(["0", "1", "2", "3"].map((slot) => pieceViewBox(round!, slot))).toEqual(["0 0 200 150", "200 0 200 150", "0 150 200 150", "200 150 200 150"]);
-  [...puzzleShapes, ...puzzlePictures].forEach((id) => expect(hasArt(id), id).toBe(true));
+  [...puzzleShapes, ...puzzlePictures].forEach(({ id }) => expect(hasArt(id), id).toBe(true));
+  puzzleShapes.forEach(({ id }) => ["name", "right", "wrong"].forEach((line) => expect(textOf(`puzzle.${line}.${id}`)).not.toBe("")));
 });
 
 test("nhà của động vật: mỗi con luôn có nhà đúng, nhà sai không lẫn đáp án đúng khác", () => {
@@ -135,6 +136,9 @@ test("nhà của động vật: mỗi con luôn có nhà đúng, nhà sai không
     }
   });
   expect(isHome("bird", "home-tree-hole")).toBe(true); // nhiều đáp án đúng
+  // Lời giải thích không được nói lộ tên nơi ở: bé tự nghĩ ra.
+  animals.forEach(({ id, homes }) => animalHomes.filter((home) => home.id in homes)
+    .forEach(({ name }) => expect(textOf(`homes.needs.${id}`)).not.toContain(name)));
   animals.forEach(({ id, homes }) => Object.keys(homes).forEach((home) => {
     expect(hasArt(home) && hasArt(id)).toBe(true);
     expect(textOf(`homes.right.${id}.${home}`)).not.toBe("");

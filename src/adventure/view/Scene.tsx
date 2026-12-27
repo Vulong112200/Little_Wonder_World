@@ -158,7 +158,7 @@ export function Scene(props: SceneProps) {
 }
 
 function bubblePlace({ position, hitSize }: WorldObject): CSSProperties {
-  const x = Math.min(1180, Math.max(420, position.x));
+  const x = Math.min(1100, Math.max(500, position.x));
   return { left: `${x / 16}%`, bottom: `${(900 - (position.y - hitSize.h / 2)) / 9}%` };
 }
 

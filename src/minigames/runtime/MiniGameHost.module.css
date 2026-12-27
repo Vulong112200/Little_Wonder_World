@@ -9,11 +9,61 @@
   background: linear-gradient(#d9f0fa, #dff0c8);
 }
 
+/* Cảnh của khu, làm nhạt để không tranh chú ý với vật cần chạm. */
+.scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.scenery svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  min-width: 100%;
+  translate: -50% 0;
+}
+
+/* Màn ngang: đứng góc trái dưới. Màn dọc: đứng giữa phía trên, vì hai bên không còn chỗ. */
+.host {
+  position: absolute;
+  left: var(--edge-left);
+  bottom: var(--edge-bottom);
+  width: 22vh;
+  height: 26vh;
+  pointer-events: none;
+}
+
+.host svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (orientation: portrait) {
+  .host {
+    top: var(--edge-top);
+    bottom: auto;
+    left: 50%;
+    width: 13vh;
+    height: 13vh;
+    translate: -50% 0;
+  }
+}
+
 .bar,
 .row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap);
+}
+
+.bar,
+.play {
+  position: relative; /* nằm trên cảnh */
 }
 
 .bar {
@@ -24,6 +74,12 @@
   container-type: size;
   min-height: 0;
   padding-bottom: 64px; /* chỗ cho phụ đề */
+}
+
+@media (orientation: portrait) {
+  .play {
+    padding-bottom: 104px; /* màn hẹp: phụ đề dài thành hai dòng */
+  }
 }
 
 .overlay {

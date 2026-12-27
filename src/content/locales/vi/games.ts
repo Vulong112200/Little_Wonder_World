@@ -1,5 +1,6 @@
 import { animalHomes, animals } from "../../minigames/animal-homes";
 import { findItems, paintedShapes, paints } from "../../minigames/find-objects";
+import { puzzlePictures, puzzleShapes } from "../../minigames/jigsaw-puzzle";
 
 /** Câu đọc của mini-game. Câu có số hoặc tên vật được ghép từ dữ liệu để không sót. Chờ rà soát (Q-06). */
 const NUMBERS = ["một", "hai", "ba", "bốn", "năm", "sáu", "bảy"];
@@ -30,13 +31,23 @@ const finding = Object.fromEntries(
 const homes = Object.fromEntries([
   ...animalHomes.flatMap(({ id, name }) => [
     [`homes.place.${id}`, capital(name)],
-    [`homes.wrong.${id}`, `Đây là ${name}. Mình thử chỗ khác nhé.`],
+    [`homes.wrong.${id}`, `Đây là ${name}.`],
   ]),
-  ...animals.flatMap(({ id, name, homes: places }) => [
+  ...animals.flatMap(({ id, name, needs, homes: places }) => [
     [`homes.animal.${id}`, capital(name)],
+    [`homes.needs.${id}`, needs],
     [`homes.ask.${id}`, `${capital(name)} sống ở đâu nhỉ?`],
     ...Object.entries(places).map(([home, line]) => [`homes.right.${id}.${home}`, line]),
   ]),
+]);
+
+const puzzles = Object.fromEntries([
+  ...puzzleShapes.flatMap(({ id, name }) => [
+    [`puzzle.name.${id}`, capital(name)],
+    [`puzzle.right.${id}`, `${capital(name)}! Vừa khít rồi!`],
+    [`puzzle.wrong.${id}`, `Chỗ này là ${name}. Mình thử chỗ khác nhé.`],
+  ]),
+  ...puzzlePictures.map(({ id, name }) => [`puzzle.done.${id}`, `Mình ghép được ${name} rồi. Đẹp quá!`]),
 ]);
 
 export const gameText: Record<string, string> = {
@@ -51,15 +62,16 @@ export const gameText: Record<string, string> = {
   ...counting,
 
   "game.find-objects": "Tìm đồ vật",
-  "find.instruction": "Con nghe tên rồi chạm vào đồ vật nhé!",
+  "find.instruction": "Con nghe kỹ nhé!",
   ...finding,
 
   "game.jigsaw-puzzle": "Ghép hình",
-  "puzzle.instruction": "Chạm vào mảnh ghép, rồi chạm vào chỗ trống nhé!",
+  "puzzle.instruction": "Mình cùng ghép hình nhé!",
   "puzzle.ask": "Hình này vừa với chỗ nào nhỉ?",
   "puzzle.right": "Vừa khít rồi!",
   "puzzle.wrong": "Mình thử chỗ khác nhé.",
-  "puzzle.done": "Mình ghép xong rồi. Đẹp quá!",
+  "puzzle.done": "Mình đặt đủ các hình rồi. Giỏi quá!",
+  ...puzzles,
   "puzzle.piece": "Mảnh ghép",
   "puzzle.slot": "Chỗ trống",
 

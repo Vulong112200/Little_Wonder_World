@@ -27,7 +27,10 @@ function PuzzleRound({ round, sampleBeside, game, audio }: RoundProps) {
   const firstLeft = pieces.find((id) => !placed.includes(id));
 
   function select(id: string) {
-    if (selected !== id) audio.playSfx("tap");
+    if (selected !== id) {
+      audio.playSfx("tap");
+      if (!picture) void audio.speak(`puzzle.name.${id}`); // nhấc hình nào là nghe tên hình đó
+    }
     game.act();
     setSelected(id);
   }
@@ -37,15 +40,15 @@ function PuzzleRound({ round, sampleBeside, game, audio }: RoundProps) {
     if (piece === null) return game.act(); // chưa chọn mảnh: không tính là sai
     if (piece !== slot) {
       setSelected(null);
-      return game.miss("puzzle.wrong");
+      return game.miss(picture ? "puzzle.wrong" : `puzzle.wrong.${slot}`);
     }
     const next = [...placed, slot];
     setPlaced(next);
     setSelected(null);
-    if (next.length === slots.length) return game.complete("puzzle.done");
+    if (next.length === slots.length) return game.complete(...(picture ? [`puzzle.done.${picture}`] : [`puzzle.right.${piece}`, "puzzle.done"]));
     game.act();
     audio.playSfx("pop");
-    audio.speak("puzzle.right");
+    void audio.speak(picture ? "puzzle.right" : `puzzle.right.${piece}`);
   }
 
   const pieceArt = (id: string) =>
@@ -75,7 +78,7 @@ function PuzzleRound({ round, sampleBeside, game, audio }: RoundProps) {
 
       <div className={`${shared.row} ${styles.tray}`}>
         {pieces.filter((id) => !placed.includes(id)).map((id) => (
-          <button key={id} type="button" className={`${shared.item} ${shared.drag}`} data-piece={id} aria-label={textOf("puzzle.piece")}
+          <button key={id} type="button" className={`${shared.item} ${shared.drag}`} data-piece={id} aria-label={textOf(picture ? "puzzle.piece" : `puzzle.name.${id}`)}
             aria-pressed={selected === id} data-help={selected === null && id === firstLeft ? help : undefined}
             onClick={() => select(id)} {...dragToTarget(() => select(id), (slot) => place(id, slot))}>
             {pieceArt(id)}

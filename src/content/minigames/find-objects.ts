@@ -12,6 +12,8 @@ export const findObjectsInfo: MiniGameInfo = {
   ageRange: [4, 6],
   estimatedMinutes: 3,
   thumbnailAssetId: "basket-tidy",
+  hostAssetId: "duck",
+  backgroundAssetId: "bg-little-village",
   instructionLineId: "find.instruction",
 };
 
@@ -42,6 +44,6 @@ export const paintedShapes = [
 ];
 export const paints = [
   { id: "red", name: "màu đỏ" },
-  { id: "blue", name: "màu xanh" },
+  { id: "blue", name: "màu xanh dương" },
   { id: "yellow", name: "màu vàng" },
 ];

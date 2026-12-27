@@ -152,7 +152,7 @@
   align-items: center;
   gap: var(--gap);
   width: max-content;
-  max-width: 52cqw;
+  max-width: 48cqw;
   padding: 12px 20px;
   border-radius: var(--radius);
   background: #ffffff;

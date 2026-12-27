@@ -86,6 +86,8 @@ export function MiniGameHost({ definition, level, sessionId, firstTime, audio, e
   return (
     <GameBoundary fallback={sorry}>
       <main className={styles.frame}>
+        <span className={styles.scenery} aria-hidden="true"><Art id={definition.backgroundAssetId} /></span>
+        <span className={styles.host} aria-hidden="true"><Art id={definition.hostAssetId} /></span>
         <header className={styles.bar}>
           <IconButton icon="back" label={exitLabel} onClick={exit} />
           <span className={styles.row}>

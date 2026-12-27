@@ -15,6 +15,9 @@ export interface MiniGameInfo {
   ageRange: [number, number];
   estimatedMinutes: number;
   thumbnailAssetId: string;
+  /** Người nhờ bé và nơi diễn ra, để trò thuộc về thế giới dù mở từ Thư viện. */
+  hostAssetId: string;
+  backgroundAssetId: string;
   instructionLineId: string;
 }
 

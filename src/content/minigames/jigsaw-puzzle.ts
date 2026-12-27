@@ -12,9 +12,19 @@ export const jigsawPuzzleInfo: MiniGameInfo = {
   ageRange: [4, 6],
   estimatedMinutes: 3,
   thumbnailAssetId: "puzzle-table",
+  hostAssetId: "cat",
+  backgroundAssetId: "bg-home-yard",
   instructionLineId: "puzzle.instruction",
 };
 
-export const puzzleShapes = ["shape-circle", "shape-square", "shape-triangle"];
+export const puzzleShapes = [
+  { id: "shape-circle", name: "hình tròn" },
+  { id: "shape-square", name: "hình vuông" },
+  { id: "shape-triangle", name: "hình tam giác" },
+];
 /** Tranh 400 x 300; các phần khi cắt ra phải khác nhau rõ. */
-export const puzzlePictures = ["pic-house", "pic-boat", "pic-tree"];
+export const puzzlePictures = [
+  { id: "pic-house", name: "ngôi nhà" },
+  { id: "pic-boat", name: "chiếc thuyền" },
+  { id: "pic-tree", name: "cây táo" },
+];

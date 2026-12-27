@@ -12,5 +12,7 @@ export const countCarrotsInfo: MiniGameInfo = {
   ageRange: [4, 6],
   estimatedMinutes: 3,
   thumbnailAssetId: "basket-full",
+  hostAssetId: "bear",
+  backgroundAssetId: "bg-carrot-garden",
   instructionLineId: "carrots.instruction",
 };

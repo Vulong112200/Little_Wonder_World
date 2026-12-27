@@ -16,7 +16,7 @@ export interface Round {
 export function createRounds(level: Level, random?: () => number): Round[] {
   if (level === "intro") {
     return [2, 3, 3].map((count) => {
-      const slots = shuffle(puzzleShapes, random).slice(0, count);
+      const slots = shuffle(puzzleShapes, random).slice(0, count).map(({ id }) => id);
       return { picture: null, cols: count, rows: 1, slots, pieces: shuffle(slots, random) };
     });
   }
@@ -24,7 +24,7 @@ export function createRounds(level: Level, random?: () => number): Round[] {
   const pictures = shuffle(puzzlePictures, random);
   return grids.map(([cols, rows], i) => {
     const slots = Array.from({ length: cols! * rows! }, (_, n) => String(n));
-    return { picture: pictures[i]!, cols: cols!, rows: rows!, slots, pieces: shuffle(slots, random) };
+    return { picture: pictures[i]!.id, cols: cols!, rows: rows!, slots, pieces: shuffle(slots, random) };
   });
 }
 
