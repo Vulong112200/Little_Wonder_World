@@ -149,8 +149,8 @@ interface WorldState {
 }
 
 type WorldEffect =
-  | { type: "objectReacted"; objectId: string; reactionIndex: number }
-  | { type: "npcSpoke"; characterId: string; lineId: string }
+  | { type: "objectReacted"; objectId: string; reaction: Reaction }
+  | { type: "npcSpoke"; objectId: string; lineId: string; activityObjectId?: string }
   | { type: "activityOffered"; objectId: string; gameId: string }
   | { type: "areaEntered"; areaId: string }
   | { type: "screenRequested"; screen: "library" | "stickers" };
@@ -185,6 +185,7 @@ interface AreaDefinition {
   spawn: Point;
   objects: WorldObject[];
   hints: { lineId: string; targetObjectId: string }[];
+  marks: { flag: string; assetId: string; position: Point; size: { w: number; h: number } }[]; // dấu ấn
 }
 
 interface WorldObjectBase {
@@ -194,7 +195,7 @@ interface WorldObjectBase {
 
 type WorldObject = WorldObjectBase & (
   | { kind: "prop"; reactions: Reaction[]; stickerId?: string }
-  | { kind: "npc"; characterId: string; lineIds: string[]; activityObjectId?: string }
+  | { kind: "npc"; characterId: string; lineIds: string[]; activityObjectId?: string; after?: { flag: string; lineIds: string[] } }
   | { kind: "activity"; gameId: string; invitationLineId: string; completedFlag: string }
   | { kind: "exit"; toAreaId: string; arriveAt: Point }
   | { kind: "screen"; screen: "library" | "stickers" }

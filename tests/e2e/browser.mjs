@@ -76,7 +76,7 @@ export async function launch() {
   };
 }
 
-async function createPage(send, listen, width, height) {
+export async function createPage(send, listen, width, height) {
   const errors = [];
   listen(({ method, params }) => {
     if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);

@@ -169,11 +169,12 @@ Dùng git, remote `https://github.com/Vulong112200/Little_Wonder_World.git`, nh�
 
 ---
 
+**Q-01 đã trả lời (2026-12-27):** máy chuẩn là Galaxy Tab A7 (SM-T500), Android 12, khoảng 2,8 GB RAM, màn 2000 × 1200 60 Hz, chủ dự án đã kết nối để thử.
+
 ## Câu hỏi mở
 
 | ID | Câu hỏi | Cần trước | Khuyến nghị |
 |---|---|---|---|
-| Q-01 | Model tablet, phiên bản Android, RAM? | Đầu Phase 1 | Dùng chính tablet của bé làm máy chuẩn |
 | Q-02 | Cài lên tablet bằng cách nào? PWA cần địa chỉ **HTTPS** để cài và cache offline | P1-08 | (a) Static hosting HTTPS chỉ chứa file app, giữ đúng DEC-002. (b) APK bằng Capacitor cài trực tiếp: không cần host nhưng phải sửa DEC-002/005. Nên bắt đầu với (a) |
 | Q-03 | Giọng nữ vùng miền nào, nguồn thu âm, quyền sử dụng? | P6-01 | Nghe thử 2–3 mẫu trên tablet rồi chọn |
 | Q-04 | Duyệt tên nhân vật, tên khu, phong cách hình, nguồn asset? | P2 dùng hình tạm; chốt trước Phase 6 | Duyệt đề xuất ở [09](09_ADVENTURE_WORLD.md) |

@@ -113,6 +113,8 @@ Không có tutorial bắt buộc.
 
 Schema ở [05 §5](05_TECHNICAL_SPEC.md). Tọa độ theo khung cảnh **1600 × 900**; vùng đi được là **đa giác lồi**; mỗi vật có `standAt`.
 
+Hình (`assetId`) là SVG trong `src/ui/art/`. NPC nói xong thì bong bóng thoại có nút **Chơi**: chạm vào là nhân vật đi tới vật hoạt động của NPC đó.
+
 ## 9. Kiểm chứng trước khi mở rộng
 
 Phase 2 chỉ làm `home-yard` + `carrot-garden`, dùng hình tạm. Chỉ làm tiếp hai khu còn lại khi qua gate Phase 2 ([06](06_ROADMAP_AND_ACCEPTANCE.md)).

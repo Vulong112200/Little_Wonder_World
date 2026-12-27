@@ -40,10 +40,3 @@
   outline: 4px solid var(--color-text);
   outline-offset: 4px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .big,
-  .icon {
-    transition: none;
-  }
-}

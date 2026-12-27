@@ -2,6 +2,8 @@ export const text = {
   "start.title": "Little Wonder World",
   "start.play": "Bắt đầu",
   "world.pause": "Tạm dừng",
+  "world.replay": "Nghe lại",
+  "world.invite": "Chơi",
   "pause.title": "Tạm dừng",
   "pause.resume": "Chơi tiếp",
   "pause.parent": "Người lớn: giữ 3 giây",

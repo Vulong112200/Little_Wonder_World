@@ -4,9 +4,9 @@
 
 ## Trạng thái
 
-- **Phase hiện tại:** 1. Tài liệu đã duyệt; P0-05 còn mở vì Q-01, Q-02 chưa trả lời (Q-02 chặn P1-08, Q-01 chặn Phase 2).
-- **Task kế tiếp:** P2-01. P1-08 chờ hosting HTTPS và tablet. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
-- **Code:** khung app có Bắt đầu, thế giới trống với khung cảnh 16:9 co giãn, Tạm dừng, nút Back, màn hình lỗi; token và bốn component trong `src/ui` (font hệ thống tạm, chờ font local được duyệt); ranh giới module được lint chặn. Bố cục ngang/dọc mới kiểm tra trên Edge headless; nút Back, xoay máy và safe area **chưa thử trên Android thật** (thử cùng P1-08).
+- **Phase hiện tại:** 2. Q-01 đã trả lời (Tab A7); P0-05 và P1-08 còn mở vì Q-02 (hosting HTTPS).
+- **Task kế tiếp:** P2-09. P1-08 chờ hosting HTTPS và tablet. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
+- **Code:** bốn khu đi lại được bằng chạm, NPC, vật phản ứng, gợi ý nhẹ, hướng dẫn lần đầu; lưu tiến độ, audio (chưa có giọng, đang hiện phụ đề), Parent Mode cơ bản, PWA. Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
 Ký hiệu: `[ ]` chưa làm · `[x]` xong · 🔐 cần chủ dự án duyệt trước khi làm · 📱 cần tablet thật.
@@ -86,14 +86,14 @@ Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
 **Đầu ra:** `home-yard` + `carrot-garden` với hình tạm; ADR-0001 có số đo.
 **Phụ thuộc:** Phase 1, Q-01.
 
-- [ ] P2-01 `contracts` và content hai khu + test content
-- [ ] P2-02 `geometry` (điểm gần nhất, kiểm tra lồi) + test
-- [ ] P2-03 `movement`: bắt đầu, vị trí theo thời gian, đổi hướng + test
-- [ ] P2-04 Reducer thế giới: intent, effect, tương tác khi tới + test
-- [ ] P2-05 View: cảnh SVG, nhân vật, vật, vùng chạm; animation ngoài React
-- [ ] P2-06 NPC, bong bóng thoại, phản ứng của vật
-- [ ] P2-07 Lối đi và chuyển khu, giữ vị trí
-- [ ] P2-08 Hướng dẫn lần đầu, gợi ý nhẹ, giảm chuyển động
+- [x] P2-01 `contracts` và content hai khu + test content
+- [x] P2-02 `geometry` (điểm gần nhất, kiểm tra lồi) + test
+- [x] P2-03 `movement`: bắt đầu, vị trí theo thời gian, đổi hướng + test
+- [x] P2-04 Reducer thế giới: intent, effect, tương tác khi tới + test
+- [x] P2-05 View: cảnh SVG, nhân vật, vật, vùng chạm; animation ngoài React
+- [x] P2-06 NPC, bong bóng thoại, phản ứng của vật
+- [x] P2-07 Lối đi và chuyển khu, giữ vị trí
+- [x] P2-08 Hướng dẫn lần đầu, gợi ý nhẹ, giảm chuyển động
 - [ ] P2-09 🔐📱 Cảnh đo 15 vật, đo theo ADR-0001, ghi kết luận *(chốt ngưỡng trước khi đo)*
 - [ ] P2-10 🔐📱 Bé chơi thử có người lớn
 
@@ -135,10 +135,10 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 **Đầu ra:** ba trò còn lại, `little-village`, `pond-forest`.
 **Phụ thuộc:** Phase 3.
 
-- [ ] P4-01 `little-village` (content + hình tạm)
+- [x] P4-01 `little-village` (content + hình tạm)
 - [ ] P4-02 `find-objects`
 - [ ] P4-03 `jigsaw-puzzle`: intro bóng hình; easy, medium ghép tranh
-- [ ] P4-04 `pond-forest`
+- [x] P4-04 `pond-forest`
 - [ ] P4-05 `animal-homes`, hỗ trợ nhiều đáp án đúng
 - [ ] P4-06 🔐 Rà soát đáp án và câu thoại (Q-06)
 

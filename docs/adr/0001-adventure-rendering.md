@@ -42,11 +42,11 @@ Cách hiện thực: [05 §5](../05_TECHNICAL_SPEC.md).
 
 ## Đo ở Phase 2
 
-Thiết bị thật, bản build production. Ghi thông số máy **trước khi** diễn giải kết quả. Ngưỡng là đề xuất, được chốt cùng chủ dự án trước khi đo; không sửa ngưỡng sau khi thấy số.
+Thiết bị thật, bản build production. Ghi thông số máy **trước khi** diễn giải kết quả. Ngưỡng là đề xuất, được chốt cùng chủ dự án trước khi đo; không sửa ngưỡng sau khi thấy số. **Chốt ngày 2026-12-27, trước lần đo đầu:** dùng nguyên các ngưỡng dưới đây.
 
 **Cảnh đo:** 15 vật tương tác, 5 animation môi trường chạy cùng lúc, 1 nhân vật, 1 NPC, có audio.
 
-**Thiết bị:** model _chưa có_ · SoC _chưa có_ · RAM _chưa có_ · Android _chưa có_ · Chrome _chưa có_ · độ phân giải/tần số quét _chưa có_
+**Thiết bị:** Galaxy Tab A7 (SM-T500) · Snapdragon 662 (`bengal`) · RAM khoảng 2,8 GB · Android 12 · Chrome 159.0.8154.112 · 2000 × 1200, 60 Hz
 
 | Chỉ số | Ngưỡng đề xuất | Kết quả |
 |---|---|---|

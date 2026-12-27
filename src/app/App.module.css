@@ -1,20 +1,26 @@
 .world {
   position: relative;
   height: 100dvh;
+  overflow: hidden;
   display: grid;
   place-items: center;
+  background: linear-gradient(#c4e8f7 50%, #c6e6a4 50%);
   touch-action: manipulation;
 }
 
-/* Khung cảnh 1600 x 900: lớn nhất vừa màn hình, phần dư là nền (docs/05 §5.3). */
-.scene {
-  display: block;
-  aspect-ratio: 16 / 9;
-  width: min(100%, 100dvh * 16 / 9);
+.left,
+.right {
+  position: absolute;
+  z-index: 20;
+  top: var(--edge-top);
+  display: flex;
+  gap: var(--gap);
 }
 
-.pause {
-  position: absolute;
-  top: var(--edge-top);
+.left {
+  left: var(--edge-left);
+}
+
+.right {
   right: var(--edge-right);
 }
