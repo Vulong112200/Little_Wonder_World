@@ -4,9 +4,9 @@
 
 ## Trạng thái
 
-- **Phase hiện tại:** code đã tới hết Phase 5 theo DEC-016; gate từ Phase 0 vẫn mở. P0-05 chờ duyệt tài liệu; P1-08 chờ thử APK ở chế độ máy bay (DEC-018).
-- **Task kế tiếp:** mọi việc còn lại cần người: chọn giọng (Q-03), duyệt hình (Q-04), bé chơi thử (P2-10), và kiểm tra tay trên tablet (P1-08, P7-01).
-- **Code:** bốn khu, bốn mini-game (ba mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, audio (chưa có giọng, đang hiện phụ đề), APK bọc web (DEC-018). Hình là SVG tự vẽ, đang coi là hình tạm.
+- **Phase hiện tại:** code đã tới hết Phase 5 theo DEC-016 và Phase 8 tới P8-11 theo DEC-019; gate từ Phase 0 vẫn mở. P0-05 chờ duyệt tài liệu; P1-08 chờ thử APK ở chế độ máy bay (DEC-018).
+- **Task kế tiếp:** mọi việc còn lại cần người: chọn giọng (Q-03, P6-01), duyệt hình (Q-04), bé chơi thử (P2-10, P8-12), và kiểm tra tay trên tablet (P1-08, P7-01).
+- **Code:** bốn khu, bốn mini-game (bốn mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, audio (chưa có giọng, đang hiện phụ đề), APK bọc web (DEC-018). Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
 Ký hiệu: `[ ]` chưa làm · `[x]` xong · 🔐 cần chủ dự án duyệt trước khi làm · 📱 cần tablet thật.

@@ -88,6 +88,8 @@ Công cụ: `node scripts/measure-tablet.mjs` (bản build thật, tablet nối 
 | 20 lần đổi khu | 58,6 fps, frame dài nhất 33,5 ms |
 | Bộ nhớ sau 20 lần đổi khu | JS heap 10 MB, không tăng; PSS khoảng 199 MB (app 133 + tiến trình vẽ 66) |
 
+**Đo lại sau Phase 8** (2026-12-27, bản debug mã 26, cùng điều kiện): đứng yên và đi 60 fps; 20 lần đổi khu 57,8 fps, một frame 83 ms; chạm → phản hồi giữa 48, tối đa 96 ms; PSS khoảng 196 MB. Mức `hard` của bốn trò, mỗi trò khoảng 11 giây chạm liên tục: 58,8 đến 59,8 fps, tổng 4 frame > 50 ms (dài nhất 117 ms, ở Ghép hình), chạm tối đa 88 ms.
+
 Một lần đo trước đó chỉ có 4 animation (chưa đúng điều kiện): 2 frame > 50 ms, chạm tối đa 96 ms, cũng trong ngưỡng. Bảng ngưỡng ở trên ghi số đo trong Chrome.
 
 **Đo trong Chrome** ngày 2026-12-27: Tab A7 (SM-T500), Android 12, Chrome 159, màn 60 Hz; 15 vật, 6 animation. Lần 1 đến 3 bằng `scripts/measure-tablet.mjs`; A và B do một phiên làm việc khác đo, B đọc khung hình thật từ SurfaceFlinger.

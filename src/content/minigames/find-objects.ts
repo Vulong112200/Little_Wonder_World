@@ -58,7 +58,7 @@ export const findItems = [
 
 /** Mức hard: đồ để trong phòng của Cô Vịt. Hình phòng `duck-room` 800 x 500; `x`, `y` là tâm chỗ để đồ. */
 export const roomPlaces = [
-  { id: "on-table", x: 220, y: 174, name: "ở trên cái bàn" },
+  { id: "on-table", x: 220, y: 190, name: "ở trên cái bàn" },
   { id: "under-table", x: 220, y: 390, name: "ở dưới cái bàn" },
   { id: "in-box", x: 530, y: 390, name: "ở trong cái hộp" },
   { id: "beside-box", x: 706, y: 390, name: "ở bên cạnh cái hộp" },

@@ -36,9 +36,10 @@ Khi bé đang ở trong làng, bấm nút Back để mở **Tạm dừng**, gi�
 - nhắc nghỉ sau một khoảng thời gian;
 - giảm chuyển động;
 - chọn mức chơi hoặc ẩn một trò khỏi Thư viện;
+- xem bé đã làm quen với kỹ năng nào, kèm gợi ý chơi cùng bé khi không có màn hình;
 - xóa toàn bộ tiến độ (không lấy lại được).
 
-Danh sách hoạt động gần đây chỉ cho biết bé đã chơi gì, không đánh giá bé.
+Hai danh sách này chỉ cho biết bé đã chơi gì và chơi thế nào, không đánh giá bé.
 
 ## Khi có trục trặc
 
