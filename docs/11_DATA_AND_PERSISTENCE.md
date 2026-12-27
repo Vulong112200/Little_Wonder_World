@@ -18,7 +18,7 @@ interface SaveData {
   settings: AppSettings;
   world: WorldProgress;
   games: Record<string, MiniGameProgress>;           // theo gameId
-  learning: Record<string, LearningProgress>;        // theo skillId
+  learning: Record<string, LearningStatus>;          // theo skillId
   rewards: RewardInventory;
   recentSessions: SessionSummary[];                  // tối đa 20, mới nhất trước
 }
@@ -45,7 +45,7 @@ interface MiniGameProgress {
   streakMuchHelp: number;
 }
 
-interface LearningProgress { status: "tried" | "completed-with-help" | "completed-independently" }
+type LearningStatus = "tried" | "completed-with-help" | "completed-independently"
 
 interface RewardInventory { stickerIds: string[] }
 
@@ -98,7 +98,8 @@ flowchart TD
 - **Kiểm tra hợp lệ:** hàm viết tay kiểm tra kiểu và miền giá trị. ID không còn trong content thì **giữ lại nhưng bỏ qua**, phòng khi content quay lại.
 - **Trường tùy chọn hỏng** (ví dụ âm lượng ngoài 0..1): về mặc định, không bỏ cả save.
 - **Migrate:** `migrations[n]` đổi từ version n sang n+1, hàm thuần, có test với save mẫu. Bản gốc chỉ bị thay khi migrate xong.
-- **IndexedDB không mở được:** chơi bình thường trong bộ nhớ.
+- **IndexedDB không mở được** (lỗi hoặc quá 3 giây): chơi bình thường trong bộ nhớ, không ghi.
+- Phần bắt buộc là `world`, `games`, `learning`, `rewards`: sai kiểu thì coi là save hỏng. `settings` và `recentSessions` hỏng thì tự sửa về mặc định.
 
 ## 6. Độ bền
 

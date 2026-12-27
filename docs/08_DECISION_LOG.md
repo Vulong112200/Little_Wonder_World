@@ -32,6 +32,7 @@ Mục không có nhãn là đặc tả thiết kế suy ra từ các quyết đ�
 | DEC-013 | Ghép hình: một trò, ba mức | Accepted |
 | DEC-014 | Bộ tài liệu chuẩn ở `docs/` | Accepted |
 | DEC-015 | Git và remote GitHub | Accepted |
+| DEC-016 | Làm code liên tục qua các phase, gate thiết bị để mở | Accepted |
 
 DEC-007 đến DEC-015 được chủ dự án duyệt ngày 2026-12-26.
 
@@ -155,6 +156,16 @@ Bộ chuẩn ở `docs/`, `CLAUDE.md` và `README.md` ở gốc repo. Hai bộ c
 **Status:** Accepted
 
 Dùng git, remote `https://github.com/Vulong112200/Little_Wonder_World.git`, nhánh chính `main`. Commit và push khi chủ dự án yêu cầu. Trả lời câu hỏi mở Q-05 trước đây.
+
+## DEC-016: Làm code liên tục qua các phase
+
+**Status:** Accepted   **Ngày:** 2026-12-27
+
+**Quyết định:** chủ dự án yêu cầu hoàn thiện hệ thống liên tục, không dừng hỏi giữa các bước; mỗi bước xong thì cập nhật tài liệu, commit và push. Vì vậy code của phase sau được làm khi phase trước còn việc cần người hoặc tablet.
+
+**Không đổi:** gate **không** được coi là đã qua. Việc cần tablet thật, bé chơi thử, chọn giọng, duyệt hình, nội dung, license và phát hành vẫn để `[ ]` cho tới khi người thật xác nhận. Mọi luật an toàn, offline và ngưỡng ADR-0001 giữ nguyên.
+
+**Hệ quả:** nếu đo trên tablet không đạt ngưỡng thì phần `adventure/view` có thể phải làm lại sau khi đã có nội dung; ranh giới domain/view giới hạn thiệt hại đó. Không cài thêm package khi chưa được duyệt riêng.
 
 ---
 
