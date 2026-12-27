@@ -1,0 +1,22 @@
+/* Căn phòng 8:5, lớn nhất vừa khung chơi. */
+.room {
+  position: relative;
+  width: min(100cqw, 160cqh);
+  aspect-ratio: 8 / 5;
+}
+
+.room > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.placed {
+  position: absolute;
+  width: 16%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0.5cqmin;
+  background: none;
+  translate: -50% -50%;
+}

@@ -1,6 +1,5 @@
-import type { LearningStatus, Level, MiniGameResult, SaveData } from "../contracts";
+import { LEVELS, type LearningStatus, type Level, type MiniGameResult, type SaveData } from "../contracts";
 
-const LEVELS: Level[] = ["intro", "easy", "medium"];
 const STATUSES: LearningStatus[] = ["tried", "completed-with-help", "completed-independently"];
 const UP_AFTER = 3;
 const DOWN_AFTER = 2;

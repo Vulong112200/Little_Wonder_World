@@ -27,7 +27,7 @@ export function recordSession(save: SaveData, result: MiniGameResult, day: strin
   const recentSessions = [{ sessionId, gameId, day, outcome }, ...save.recentSessions].slice(0, MAX_SESSIONS);
   if (outcome === "exited") return { ...save, recentSessions };
   const game = save.games[gameId] ?? {
-    completedByLevel: { intro: 0, easy: 0, medium: 0 }, currentLevel: "intro" as const, streakUnaided: 0, streakMuchHelp: 0,
+    completedByLevel: { intro: 0, easy: 0, medium: 0, hard: 0 }, currentLevel: "intro" as const, streakUnaided: 0, streakMuchHelp: 0,
   };
   const completedByLevel = { ...game.completedByLevel, [level]: game.completedByLevel[level] + 1 };
   return { ...save, recentSessions, games: { ...save.games, [gameId]: { ...game, completedByLevel } } };

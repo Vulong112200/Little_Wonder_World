@@ -31,7 +31,7 @@ const withFlag = (flag: string): SaveData => {
 test("save hợp lệ đọc lại y nguyên, giữ ID lạ", () => {
   const save = withFlag("khu-da-bi-xoa");
   save.games["trò-cũ"] = {
-    completedByLevel: { intro: 1, easy: 0, medium: 0 }, currentLevel: "easy", streakUnaided: 0, streakMuchHelp: 1,
+    completedByLevel: { intro: 1, easy: 0, medium: 0, hard: 0 }, currentLevel: "easy", streakUnaided: 0, streakMuchHelp: 1,
   };
   expect(parseSave(save)).toEqual({ status: "ok", save });
 });
@@ -50,7 +50,7 @@ test.each([
 test("cài đặt hỏng về mặc định, không bỏ cả save", () => {
   const raw = {
     ...withFlag("a"),
-    settings: { volume: { voice: 9, music: 0.5 }, breakReminderMinutes: -1, lockedLevel: { x: "hard", y: "easy" } },
+    settings: { volume: { voice: 9, music: 0.5 }, breakReminderMinutes: -1, lockedLevel: { x: "expert", y: "easy" } },
     recentSessions: ["rác", { sessionId: "1", gameId: "g", day: "2026-12-27", outcome: "completed" }],
   };
   const parsed = parseSave(raw);
@@ -62,6 +62,26 @@ test("cài đặt hỏng về mặc định, không bỏ cả save", () => {
     lockedLevel: { y: "easy" },
   });
   expect(parsed.save.recentSessions).toHaveLength(1);
+});
+
+test("save version 1 lên version 2: giữ nguyên mọi tiến độ, chỉ thêm mức hard", () => {
+  const { settings } = createDefaultSave();
+  const v1 = {
+    schemaVersion: 1, updatedAt: "2026-12-27T06:07:02.189Z", settings: { ...settings, lockedLevel: { "find-objects": "medium" } },
+    world: { lastAreaId: "carrot-garden", visitedAreaIds: ["home-yard", "carrot-garden"], discoveredObjectIds: ["pond-frog"], flags: ["garden-basket-full"] },
+    games: { "count-carrots": { completedByLevel: { intro: 3, easy: 1, medium: 0 }, currentLevel: "easy", streakUnaided: 1, streakMuchHelp: 0 } },
+    learning: { "math.count-1-5": "completed-independently" },
+    rewards: { stickerIds: ["find-frog", "count-carrots-intro"] },
+    recentSessions: [{ sessionId: "a", gameId: "count-carrots", day: "2026-12-27", outcome: "completed" }],
+  };
+  expect(parseSave(v1)).toEqual({
+    status: "ok",
+    save: {
+      ...v1, schemaVersion: 2,
+      games: { "count-carrots": { ...v1.games["count-carrots"], completedByLevel: { intro: 3, easy: 1, medium: 0, hard: 0 } } },
+    },
+  });
+  expect(parseSave({ ...v1, games: { x: 1 } }).status).toBe("invalid");
 });
 
 test("migrate chạy từng bước, không sửa bản gốc; bước lỗi coi như hỏng", () => {

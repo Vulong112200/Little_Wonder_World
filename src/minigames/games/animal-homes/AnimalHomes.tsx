@@ -3,12 +3,12 @@ import { textOf } from "../../../content";
 import type { MiniGameProps } from "../../../contracts";
 import { Art } from "../../../ui";
 import { dragToTarget, gameStyles as shared, HelpHand, useRounds } from "../../kit";
-import { createRounds, isHome, type Round } from "./rules";
+import { createRounds, hintOf, isHome, promptOf, type Round } from "./rules";
 import styles from "./AnimalHomes.module.css";
 
 export default function AnimalHomes(props: MiniGameProps) {
   const [rounds] = useState(() => createRounds(props.level));
-  const game = useRounds(props, rounds.map(({ animals }) => [animals.length === 1 ? `homes.ask.${animals[0]}` : "homes.instruction"]));
+  const game = useRounds(props, rounds.map((round) => [promptOf(round)]));
   return <HomeRound key={game.round} round={rounds[game.round]!} game={game} audio={props.audio} />;
 }
 
@@ -28,20 +28,20 @@ function HomeRound({ round, game, audio }: { round: Round; game: ReturnType<type
     if (selected === id) return;
     setPicked(id);
     audio.playSfx("tap");
-    audio.speak(`homes.ask.${id}`);
+    void audio.speak(promptOf(round, id));
   }
 
   function goHome(animal: string | null, home: string) {
     if (game.done) return;
     if (animal === null) return game.act();
-    if (!isHome(animal, home)) return game.miss(`homes.wrong.${home}`, `homes.needs.${animal}`);
+    if (!isHome(animal, home)) return game.miss(`homes.wrong.${home}`, hintOf(round, animal));
     setSettled({ ...settled, [animal]: home });
     setPicked(null);
     const line = `homes.right.${animal}.${home}`;
     if (waiting.length === 1) return game.complete(line);
     game.act();
     audio.playSfx("pop");
-    audio.speak(line);
+    void audio.speak(line);
   }
 
   return (

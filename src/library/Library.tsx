@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
 import { stickerIdFor, stickers, text, textOf } from "../content";
-import type { MiniGameDefinition, SkillArea } from "../contracts";
+import { LEVELS, type MiniGameDefinition, type SkillArea } from "../contracts";
 import { Art, IconButton } from "../ui";
 import styles from "./Library.module.css";
 
 const GROUPS: SkillArea[] = ["vietnamese", "math", "logic", "discovery", "english", "creativity"];
-const LEVELS = ["intro", "easy", "medium"] as const;
 
 interface LibraryProps {
   games: MiniGameDefinition[];

@@ -74,11 +74,12 @@ Chung cho cả bốn: tuổi 4 (mở rộng tới 6); mở từ Library bằng t
 | Intro | 1–3 củ, chỉ đếm. 3 lượt |
 | Easy | 1–5 củ, sau đó chọn thẻ số trong 2 thẻ. Thẻ có chấm tròn kèm chữ số. 4 lượt |
 | Medium | "Lấy cho bác 4 củ": tự dừng đúng số lượng (1–5) rồi chạm giỏ. 4 lượt |
+| Hard | 5 lượt: đếm 6–10 rồi chọn 1 trong 3 thẻ; bên nào nhiều hơn; giỏ có sẵn, nhổ thêm 1–3 củ và đếm tiếp; bên nào ít hơn; cho bác 1–3 củ rồi xem còn lại mấy |
 | Đúng | "Mình đếm đủ 3 củ cà rốt!" |
 | Chưa đúng | "Cùng đếm lại từng củ nào." Các củ sáng lên lần lượt; lấy thừa thì chạm củ trong giỏ để trả lại |
 | Hoàn thành | Đủ số lượt |
 
-Phạm vi 6–10 ở backlog. Chạm lại củ đã đếm **không** tăng số đếm.
+Thêm, bớt luôn làm bằng vật, không hiện phép tính. Chạm lại củ đã đếm **không** tăng số đếm.
 
 ### 3.2 `find-objects`: Tìm đồ vật
 
@@ -91,11 +92,12 @@ Phạm vi 6–10 ở backlog. Chạm lại củ đã đếm **không** tăng s�
 | Intro | 2 vật khác hẳn nhau, gọi tên. 4 lượt |
 | Easy | 3 vật, gọi tên. 5 lượt |
 | Medium | 3 vật, có thuộc tính: "quả bóng màu đỏ". Nói rõ "xanh dương", không nói "xanh". Vật phân biệt được cả bằng hình/hoa văn. 5 lượt |
+| Hard | Trong phòng của Cô Vịt, hai món giống nhau ở hai chỗ: "Con tìm giúp cô quả bóng nhé! Con nhìn ở dưới cái bàn nhé." Trên, dưới, trong, bên cạnh. 4 lượt |
 | Đúng | "Đúng là quả bóng rồi!" |
 | Chưa đúng | "Đây là cái ô. Mình tìm quả bóng nhé." Luôn gọi tên vật bé đã chạm: chạm nào cũng học được từ |
 | Hoàn thành | Đủ số lượt |
 
-Nội dung theo chủ đề: đồ dùng, thức ăn, con vật, phương tiện. Tránh từ khác nhau theo vùng miền cho tới khi chốt Q-03 (ô/dù, bát/chén).
+Nội dung theo chủ đề: đồ dùng, thức ăn, con vật, phương tiện, thiên nhiên; 34 vật. Tránh từ khác nhau theo vùng miền cho tới khi chốt Q-03 (ô/dù, bát/chén).
 
 ### 3.3 `jigsaw-puzzle`: Ghép hình
 
@@ -108,6 +110,7 @@ Nội dung theo chủ đề: đồ dùng, thức ăn, con vật, phương tiện
 | Intro | Hình tròn/vuông/tam giác vào bóng, 2–3 bóng. 3 lượt |
 | Easy | Tranh 2–3 mảnh lớn, có hình mẫu mờ bên dưới. 3 lượt |
 | Medium | Tranh 4 mảnh (2×2), hình mẫu để bên cạnh. 2 lượt |
+| Hard | Ba mẫu lặp (AB, AAB, ABC): chọn hình đến tiếp theo; chưa đúng thì cùng đọc lại cả dãy. Rồi một tranh 6 mảnh (3×2) |
 | Đúng | Mảnh hít vào chỗ: "Hình tròn! Vừa khít rồi!" Xong tranh: "Mình ghép được ngôi nhà rồi. Đẹp quá!" |
 | Chưa đúng | Mảnh nhẹ nhàng về khay: "Chỗ này là hình vuông. Mình thử chỗ khác nhé." Sau đó chỗ đúng sáng nhẹ |
 | Hoàn thành | Đủ số lượt; tranh hoàn chỉnh chuyển động một chút |
@@ -125,6 +128,7 @@ Không yêu cầu xoay mảnh.
 | Intro | 1 con vật, 2 nơi khác hẳn (nước / trên cây). 3 lượt |
 | Easy | 1 con vật, 3 nơi. 4 lượt |
 | Medium | 3 con vật, 3 nơi trên cùng màn hình. 2 lượt |
+| Hard | Các bạn ăn gì: ba lượt 1 con vật và 4 món, một lượt 3 con vật và 3 món |
 | Đúng | "Cá bơi dưới nước. Bạn ấy về nhà rồi!" |
 | Chưa đúng | "Đây là tổ ong. Bạn cá cần có nước để bơi." Nêu điều con vật cần, không nói luôn đáp án |
 | Hoàn thành | Đủ số lượt |
@@ -135,7 +139,7 @@ Không yêu cầu xoay mảnh.
 
 Learning System chọn mức khi launch:
 
-1. Mặc định `intro`.
+1. Mặc định `intro`. Thứ tự: `intro`, `easy`, `medium`, `hard`.
 2. **Lên** một mức sau 3 phiên hoàn thành *liên tiếp* ở mức đó với `support: none`.
 3. **Xuống** một mức sau 2 phiên hoàn thành liên tiếp với `support: much`.
 4. Phiên `exited` không ảnh hưởng.

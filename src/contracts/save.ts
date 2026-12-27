@@ -1,9 +1,11 @@
-export type Level = "intro" | "easy" | "medium";
+/** Từ dễ tới khó. */
+export const LEVELS = ["intro", "easy", "medium", "hard"] as const;
+export type Level = (typeof LEVELS)[number];
 export type Outcome = "completed" | "exited";
 
 /** Bản save duy nhất, xem docs/11. Đổi cấu trúc thì tăng schemaVersion và thêm migration. */
 export interface SaveData {
-  schemaVersion: 1;
+  schemaVersion: 2;
   updatedAt: string;
   settings: AppSettings;
   world: WorldProgress;

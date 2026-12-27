@@ -9,11 +9,11 @@
 - Database `little-wonder-world`, object store `save`, hai khóa: `current` và `backup`.
 - Không dùng localStorage: một nơi lưu, một cách xóa.
 
-## 2. Schema (version 1)
+## 2. Schema (version 2)
 
 ```ts
 interface SaveData {
-  schemaVersion: 1;                                  // SaveMetadata
+  schemaVersion: 2;                                  // SaveMetadata
   updatedAt: string;
   settings: AppSettings;
   world: WorldProgress;
@@ -27,7 +27,7 @@ interface AppSettings {
   volume: { voice: number; music: number; sfx: number };   // 0..1
   reducedMotion: boolean | null;                     // null = theo hệ thống
   breakReminderMinutes: number | null;
-  lockedLevel: Record<string, "intro" | "easy" | "medium">;
+  lockedLevel: Record<string, Level>;
   hiddenGameIds: string[];
 }
 
@@ -39,8 +39,8 @@ interface WorldProgress {
 }
 
 interface MiniGameProgress {
-  completedByLevel: { intro: number; easy: number; medium: number };
-  currentLevel: "intro" | "easy" | "medium";
+  completedByLevel: Record<Level, number>;
+  currentLevel: Level;                               // intro, easy, medium, hard
   streakUnaided: number;                             // chỉ để chọn độ khó, không hiển thị
   streakMuchHelp: number;
 }
@@ -51,6 +51,8 @@ interface RewardInventory { stickerIds: string[] }
 
 interface SessionSummary { sessionId: string; gameId: string; day: string; outcome: "completed" | "exited" }
 ```
+
+**Version 2** (P8-08) thêm mức `hard`. Migration từ version 1 chỉ thêm `hard: 0`, mọi tiến độ khác giữ nguyên.
 
 Kỹ năng không có trong `learning` nghĩa là chưa chơi. `completed-independently` cần **ít nhất hai** phiên hoàn thành với `support: none`, theo [02 §7](02_PEDAGOGY_AND_LEARNING.md): đếm bằng `streakUnaided` của trò tương ứng. Trạng thái chỉ đi lên.
 

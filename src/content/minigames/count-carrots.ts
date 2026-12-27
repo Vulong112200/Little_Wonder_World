@@ -8,6 +8,7 @@ export const countCarrotsInfo: MiniGameInfo = {
     intro: ["math.count-1-5", "math.one-to-one"],
     easy: ["math.count-1-5", "math.one-to-one", "math.number-symbol"],
     medium: ["math.count-1-5", "math.one-to-one", "math.number-symbol"],
+    hard: ["math.count-6-10", "math.number-symbol", "math.compare", "math.add-take"],
   },
   ageRange: [4, 6],
   estimatedMinutes: 3,

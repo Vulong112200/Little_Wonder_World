@@ -41,7 +41,7 @@
 **Thêm vật:** một mục `kind: "prop"` với phản ứng, câu thoại, asset.
 
 **Thêm mini-game**
-1. Đặc tả theo mẫu ở [10 §3](10_MINIGAMES.md), có đủ ba mức → được duyệt.
+1. Đặc tả theo mẫu ở [10 §3](10_MINIGAMES.md), có đủ bốn mức → được duyệt.
 2. `minigames/games/<id>/`: component nhận `MiniGameProps`, luật tách thành hàm thuần có test.
 3. `content/minigames/<id>.ts`; đăng ký vào registry; kỹ năng mới vào `skills.ts` và [02 §9](02_PEDAGOGY_AND_LEARNING.md).
 4. Thêm **một** vật `activity` trong một khu; Library tự nhận từ registry.

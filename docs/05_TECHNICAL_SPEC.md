@@ -211,7 +211,7 @@ interface CharacterDefinition { id: string; nameId: string; assetId: string }
 ## 6. Mini-game Runtime
 
 ```ts
-type Level = "intro" | "easy" | "medium";
+type Level = "intro" | "easy" | "medium" | "hard"; // danh sách LEVELS trong contracts/save.ts
 type Support = "none" | "some" | "much";
 type SkillArea = "vietnamese" | "math" | "logic" | "discovery" | "english" | "creativity";
 

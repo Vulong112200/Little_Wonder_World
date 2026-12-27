@@ -3,23 +3,49 @@ import { textOf } from "../../../content";
 import type { MiniGameProps } from "../../../contracts";
 import { Art } from "../../../ui";
 import { dragToTarget, gameStyles as shared, HelpHand, useRounds } from "../../kit";
-import { createRounds, pieceViewBox, type Round } from "./rules";
+import { createRounds, pieceViewBox, type PatternRound, type PuzzleRound } from "./rules";
 import styles from "./JigsawPuzzle.module.css";
 
 export default function JigsawPuzzle(props: MiniGameProps) {
   const [rounds] = useState(() => createRounds(props.level));
-  const game = useRounds(props, rounds.map(() => ["puzzle.ask"]));
-  return <PuzzleRound key={game.round} round={rounds[game.round]!} sampleBeside={props.level === "medium"} game={game} audio={props.audio} />;
+  const game = useRounds(props, rounds.map(({ kind }) => [kind === "pattern" ? "puzzle.pattern" : "puzzle.ask"]));
+  const round = rounds[game.round]!;
+  return round.kind === "pattern"
+    ? <Pattern key={game.round} round={round} game={game} />
+    : <Puzzle key={game.round} round={round} sampleBeside={props.level === "medium" || props.level === "hard"} game={game} audio={props.audio} />;
+}
+
+/** Mẫu lặp: chưa đúng thì cùng đọc lại cả dãy, vì nghe nhịp lặp là cách dễ nhận ra nhất. */
+function Pattern({ round: { shown, answer, choices }, game }: { round: PatternRound; game: ReturnType<typeof useRounds> }) {
+  const choose = (id: string) =>
+    id === answer ? game.complete(`puzzle.next.${id}`) : game.miss("puzzle.pattern-again", ...shown.map((shape) => `puzzle.name.${shape}`));
+  return (
+    <div className={shared.board}>
+      <div className={styles.pattern}>
+        {shown.map((id, i) => <span key={i}><Art id={id} /></span>)}
+        <span className={styles.next}>{game.done && <Art id={answer} />}</span>
+      </div>
+      <div className={`${shared.row} ${styles.tray}`}>
+        {choices.map((id) => (
+          <button key={id} type="button" className={shared.item} data-piece={id} aria-label={textOf(`puzzle.name.${id}`)}
+            data-help={id === answer ? game.help : undefined} onClick={() => choose(id)}>
+            <Art id={id} />
+            <HelpHand show={game.showHand && id === answer} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 interface RoundProps {
-  round: Round;
+  round: PuzzleRound;
   sampleBeside: boolean;
   game: ReturnType<typeof useRounds>;
   audio: MiniGameProps["audio"];
 }
 
-function PuzzleRound({ round, sampleBeside, game, audio }: RoundProps) {
+function Puzzle({ round, sampleBeside, game, audio }: RoundProps) {
   const [placed, setPlaced] = useState<readonly string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const { picture, cols, rows, slots, pieces } = round;

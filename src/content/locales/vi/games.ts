@@ -1,15 +1,20 @@
-import { animalHomes, animals } from "../../minigames/animal-homes";
-import { findItems, paintedShapes, paints } from "../../minigames/find-objects";
+import { animalHomes, animals, foods } from "../../minigames/animal-homes";
+import { findItems, paintedShapes, paints, roomPlaces } from "../../minigames/find-objects";
 import { puzzlePictures, puzzleShapes } from "../../minigames/jigsaw-puzzle";
 
 /** Câu đọc của mini-game. Câu có số hoặc tên vật được ghép từ dữ liệu để không sót. Chờ rà soát (Q-06). */
-const NUMBERS = ["một", "hai", "ba", "bốn", "năm", "sáu", "bảy"];
+const NUMBERS = ["một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"];
 
 const counting = Object.fromEntries(
   NUMBERS.flatMap((word, i) => [
     [`count.${i + 1}`, word[0]!.toUpperCase() + word.slice(1) + "!"],
     [`carrots.done.${i + 1}`, `Mình đếm đủ ${word} củ cà rốt!`],
     [`carrots.take.${i + 1}`, `Lấy cho bác ${word} củ cà rốt nhé!`],
+    [`carrots.have.${i + 1}`, `Ở đây có ${word} củ cà rốt.`],
+    [`carrots.add.${i + 1}`, `Mình nhổ thêm ${word} củ nữa nhé!`],
+    [`carrots.give.${i + 1}`, `Con cho bác ${word} củ nhé!`],
+    [`carrots.left.${i + 1}`, `Đúng rồi, còn lại ${word} củ!`],
+    [`carrots.group.${i + 1}`, `${word[0]!.toUpperCase() + word.slice(1)} củ cà rốt`],
   ]),
 );
 
@@ -28,16 +33,23 @@ const finding = Object.fromEntries(
   ]),
 );
 
+const places = Object.fromEntries(roomPlaces.flatMap(({ id, name }) => [
+  [`find.place.${id}`, name],
+  [`find.where.${id}`, `Con nhìn ${name} nhé.`],
+  [`find.here.${id}`, `Nó ${name}.`],
+]));
+
 const homes = Object.fromEntries([
-  ...animalHomes.flatMap(({ id, name }) => [
+  ...[...animalHomes, ...foods].flatMap(({ id, name }) => [
     [`homes.place.${id}`, capital(name)],
     [`homes.wrong.${id}`, `Đây là ${name}.`],
   ]),
-  ...animals.flatMap(({ id, name, needs, homes: places }) => [
+  ...animals.flatMap(({ id, name, needs, homes: places, likes, eats }) => [
     [`homes.animal.${id}`, capital(name)],
     [`homes.needs.${id}`, needs],
     [`homes.ask.${id}`, `${capital(name)} sống ở đâu nhỉ?`],
-    ...Object.entries(places).map(([home, line]) => [`homes.right.${id}.${home}`, line]),
+    ...(likes ? [[`homes.likes.${id}`, likes], [`homes.eat.${id}`, `${capital(name)} thích ăn gì nhỉ?`]] : []),
+    ...Object.entries({ ...places, ...eats }).map(([home, line]) => [`homes.right.${id}.${home}`, line]),
   ]),
 ]);
 
@@ -46,8 +58,12 @@ const puzzles = Object.fromEntries([
     [`puzzle.name.${id}`, capital(name)],
     [`puzzle.right.${id}`, `${capital(name)}! Vừa khít rồi!`],
     [`puzzle.wrong.${id}`, `Chỗ này là ${name}. Mình thử chỗ khác nhé.`],
+    [`puzzle.next.${id}`, `Đúng rồi, tiếp theo là ${name}!`],
   ]),
-  ...puzzlePictures.map(({ id, name }) => [`puzzle.done.${id}`, `Mình ghép được ${name} rồi. Đẹp quá!`]),
+  ...puzzlePictures.flatMap(({ id, name }) => [
+    [`puzzle.name.${id}`, capital(name)],
+    [`puzzle.done.${id}`, `Mình ghép được ${name} rồi. Đẹp quá!`],
+  ]),
 ]);
 
 export const gameText: Record<string, string> = {
@@ -55,6 +71,12 @@ export const gameText: Record<string, string> = {
   "carrots.instruction": "Mình cùng nhổ cà rốt nhé!",
   "carrots.pick": "Chạm vào từng củ cà rốt nào!",
   "carrots.how-many": "Có mấy củ cà rốt nhỉ?",
+  "carrots.how-many-left": "Còn lại mấy củ nhỉ?",
+  "carrots.more": "Bên nào nhiều cà rốt hơn?",
+  "carrots.fewer": "Bên nào ít cà rốt hơn?",
+  "carrots.more-right": "Đúng rồi, bên này nhiều hơn!",
+  "carrots.fewer-right": "Đúng rồi, bên này ít hơn!",
+  "carrots.compare-again": "Mình đếm thử từng bên nhé.",
   "carrots.recount": "Cùng đếm lại từng củ nào.",
   "carrots.carrot": "Củ cà rốt",
   "carrots.in-basket": "Củ cà rốt trong giỏ",
@@ -64,10 +86,13 @@ export const gameText: Record<string, string> = {
   "game.find-objects": "Tìm đồ vật",
   "find.instruction": "Con nghe kỹ nhé!",
   ...finding,
+  ...places,
 
   "game.jigsaw-puzzle": "Ghép hình",
   "puzzle.instruction": "Mình cùng ghép hình nhé!",
   "puzzle.ask": "Hình này vừa với chỗ nào nhỉ?",
+  "puzzle.pattern": "Hình nào đến tiếp theo nhỉ?",
+  "puzzle.pattern-again": "Mình đọc lại từ đầu nhé.",
   "puzzle.right": "Vừa khít rồi!",
   "puzzle.wrong": "Mình thử chỗ khác nhé.",
   "puzzle.done": "Mình đặt đủ các hình rồi. Giỏi quá!",
@@ -77,5 +102,6 @@ export const gameText: Record<string, string> = {
 
   "game.animal-homes": "Nhà của động vật",
   "homes.instruction": "Mình đưa các bạn về nhà nhé!",
+  "homes.feed": "Mình mời các bạn ăn nhé!",
   ...homes,
 };

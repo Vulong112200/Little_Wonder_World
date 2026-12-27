@@ -36,7 +36,7 @@ async function openGame(gameId, level, options) {
 
 const finished = (page) => page.evaluate("document.body.innerText.includes('Hoan hô!')");
 
-const cases = Object.keys(GAMES).flatMap((gameId) => ["intro", "easy", "medium"].map((level) => [gameId, level]));
+const cases = Object.keys(GAMES).flatMap((gameId) => ["intro", "easy", "medium", "hard"].map((level) => [gameId, level]));
 describe("chơi hết", { concurrency: 6 }, () => {
   for (const [gameId, level] of cases) {
     test(`${gameId} ${level}`, async () => {

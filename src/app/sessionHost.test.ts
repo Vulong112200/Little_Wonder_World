@@ -18,7 +18,7 @@ test("lần đầu xong: sticker, dấu ấn, tiến độ; chơi lại cùng m�
   const first = play(createDefaultSave(), "none");
   expect(first.newStickerIds).toEqual(["count-carrots-intro"]);
   expect(first.save.world.flags).toEqual(["garden-basket-full"]);
-  expect(first.save.games[GAME]!.completedByLevel).toEqual({ intro: 1, easy: 0, medium: 0 });
+  expect(first.save.games[GAME]!.completedByLevel).toEqual({ intro: 1, easy: 0, medium: 0, hard: 0 });
   const again = play(first.save, "none");
   expect(again.newStickerIds).toEqual([]);
   expect(again.save.world.flags).toEqual(["garden-basket-full"]);
@@ -34,7 +34,7 @@ test("lên mức sau 3 phiên liên tiếp tự làm; chuỗi bị ngắt thì �
   expect(pickLevel(playAll(["none", "none"]), GAME)).toBe("intro");
   expect(pickLevel(playAll(["none", "none", "none"]), GAME)).toBe("easy");
   expect(pickLevel(playAll(["none", "none", "some", "none", "none"]), GAME)).toBe("intro");
-  expect(pickLevel(playAll(Array<Support>(12).fill("none")), GAME)).toBe("medium");
+  expect(pickLevel(playAll(Array<Support>(12).fill("none")), GAME)).toBe("hard");
 });
 
 test("xuống mức sau 2 phiên cần làm mẫu, không xuống dưới intro", () => {

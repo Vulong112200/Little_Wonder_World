@@ -10,6 +10,28 @@
   visibility: hidden;
 }
 
+.patch {
+  max-width: calc(var(--per-row, 5) * (max(var(--size), var(--tap-main)) + 3cqmin));
+}
+
+.group {
+  --size: 40cqmin;
+}
+
+.pile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5cqmin;
+  align-content: center;
+  justify-content: center;
+}
+
+.pile .small {
+  width: 10.5cqmin;
+  height: 11cqmin;
+  padding: 0;
+}
+
 .basketRow {
   display: flex;
   align-items: end;
@@ -51,7 +73,8 @@
 }
 
 /* Đếm lại: từng củ sáng lên lần lượt. */
-.inBasket[data-recount] .small {
+.inBasket[data-recount] .small,
+.pile[data-recount] .small {
   animation: count 500ms ease-in-out both;
 }
 
@@ -77,6 +100,5 @@
 
 .card svg {
   width: 16cqmin;
-  height: 4cqmin;
   fill: #b85c00;
 }

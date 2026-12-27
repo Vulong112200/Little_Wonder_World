@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { text, textOf } from "../content";
-import type { AppSettings, Level, MiniGameInfo, SaveData } from "../contracts";
+import { LEVELS, type AppSettings, type Level, type MiniGameInfo, type SaveData } from "../contracts";
 import styles from "./Parent.module.css";
 
 const BREAKS = [10, 15, 20, 30];
@@ -137,7 +137,7 @@ function GameSettings({ id, title, settings, onChange }: GameSettingsProps) {
       <label className={styles.field}>
         {text["parent.level"]}
         <select value={lockedLevel[id] ?? "auto"} onChange={(event) => lock(event.target.value)}>
-          {(["auto", "intro", "easy", "medium"] as const).map((level) => (
+          {(["auto", ...LEVELS] as const).map((level) => (
             <option key={level} value={level}>{text[`parent.level.${level}`]}</option>
           ))}
         </select>

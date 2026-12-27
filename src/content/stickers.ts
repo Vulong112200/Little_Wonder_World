@@ -1,4 +1,4 @@
-import type { Level } from "../contracts";
+import { LEVELS, type Level } from "../contracts";
 
 export interface Sticker {
   id: string;
@@ -8,17 +8,17 @@ export interface Sticker {
 
 export const stickerIdFor = (gameId: string, level: Level) => `${gameId}-${level}`;
 
-const game = (gameId: string, ...assets: [intro: string, easy: string, medium: string]): Sticker[] =>
-  (["intro", "easy", "medium"] as const).map((level, i) => ({
+const game = (gameId: string, ...assets: [intro: string, easy: string, medium: string, hard: string]): Sticker[] =>
+  LEVELS.map((level, i) => ({
     id: stickerIdFor(gameId, level), titleId: `game.${gameId}`, assetId: assets[i]!,
   }));
 
-/** Phần thưởng cố định, biết trước: 12 sticker từ bốn trò và 8 sticker khám phá (docs/04 §7). */
+/** Phần thưởng cố định, biết trước: 16 sticker từ bốn trò và 8 sticker khám phá (docs/04 §7). */
 export const stickers: Sticker[] = [
-  ...game("count-carrots", "carrot", "basket-full", "bear"),
-  ...game("find-objects", "ball", "key", "duck"),
-  ...game("jigsaw-puzzle", "shape-circle", "pic-house", "pic-boat"),
-  ...game("animal-homes", "fish", "bird", "cow"),
+  ...game("count-carrots", "carrot", "basket-full", "bear", "carrot-patch"),
+  ...game("find-objects", "ball", "key", "duck", "star"),
+  ...game("jigsaw-puzzle", "shape-circle", "pic-house", "pic-boat", "pic-tree"),
+  ...game("animal-homes", "fish", "bird", "cow", "dog"),
   { id: "find-house-door", titleId: "object.house-door", assetId: "house-door" },
   { id: "find-flower", titleId: "object.flower-pot", assetId: "flower-pot" },
   { id: "find-watering-can", titleId: "object.watering-can", assetId: "watering-can" },

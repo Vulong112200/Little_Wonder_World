@@ -125,13 +125,21 @@ ID dùng chung trong content và Learning System.
 | `math.count-1-5` | Đếm vật trong phạm vi 5 | `count-carrots` |
 | `math.one-to-one` | Mỗi vật ứng với một số đếm | `count-carrots` |
 | `math.number-symbol` | Nối số lượng với chữ số | `count-carrots` |
+| `math.count-6-10` | Đếm vật trong phạm vi 10 | `count-carrots` |
+| `math.compare` | So sánh nhiều hơn, ít hơn | `count-carrots` |
+| `math.add-take` | Thêm và bớt bằng vật | `count-carrots` |
 | `vi.vocab-objects` | Vốn từ đồ vật quen thuộc | `find-objects` |
 | `vi.listen-follow` | Nghe và làm theo một chỉ dẫn | `find-objects` |
+| `vi.position-words` | Trên, dưới, trong, bên cạnh | `find-objects` |
 | `logic.shapes` | Nhận ra hình cơ bản | `jigsaw-puzzle` |
 | `logic.part-whole` | Ghép phần thành toàn thể | `jigsaw-puzzle` |
 | `logic.spatial` | Vị trí và khớp hình | `jigsaw-puzzle` |
+| `logic.patterns` | Nhận ra mẫu lặp | `jigsaw-puzzle` |
 | `discovery.animals` | Nhận biết con vật | `animal-homes` |
 | `discovery.habitats` | Nơi sống của con vật | `animal-homes` |
+| `discovery.food` | Thức ăn của con vật | `animal-homes` |
+
+Mỗi mức chỉ ghi những kỹ năng thật sự được luyện ở mức đó (`skillIds` trong `content/minigames`).
 
 Trạng thái ở mục 7 chỉ mô tả *đã chơi thế nào trong game*, không đo trí tuệ hay mức phát triển.
 

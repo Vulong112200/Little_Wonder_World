@@ -32,6 +32,7 @@ export const text = {
   "parent.level.intro": "Làm quen",
   "parent.level.easy": "Dễ",
   "parent.level.medium": "Vừa",
+  "parent.level.hard": "Khó",
   "parent.show": "Hiện trong Thư viện",
   "parent.recent": "Hoạt động gần đây",
   "parent.recent.none": "Chưa có hoạt động nào.",

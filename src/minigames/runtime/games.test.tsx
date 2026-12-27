@@ -1,17 +1,16 @@
 import { Suspense } from "react";
 import { renderToReadableStream } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { activityOf, animalHomes, animals, areas, findItems, paintedShapes, paints, puzzlePictures, puzzleShapes, stickers, stickerIdFor, textOf } from "../../content";
-import type { Level } from "../../contracts";
+import { activityOf, animalHomes, animals, foods, areas, findItems, paintedShapes, paints, puzzlePictures, puzzleShapes, stickers, stickerIdFor, textOf } from "../../content";
+import { LEVELS } from "../../contracts";
 import { hasArt } from "../../ui";
 import { helpFor, supportFor } from "../kit";
-import { createRounds as homeRounds, isHome } from "../games/animal-homes/rules";
-import { createRounds as findRounds } from "../games/find-objects/rules";
-import { createRounds as puzzleRounds, pieceViewBox } from "../games/jigsaw-puzzle/rules";
+import { createRounds as homeRounds, hintOf, isHome, promptOf as homePrompt } from "../games/animal-homes/rules";
+import { correctionOf, createRounds as findRounds, praiseOf, promptOf as findPrompt } from "../games/find-objects/rules";
+import { createRounds as puzzleRounds, pieceViewBox, type PuzzleRound } from "../games/jigsaw-puzzle/rules";
 import { miniGames } from "./registry";
 import { createSession } from "./session";
 
-const LEVELS: Level[] = ["intro", "easy", "medium"];
 const REPEAT = Array.from({ length: 40 }, (_, i) => i);
 const audio = { speak: async () => {}, playSfx() {}, stopVoice() {} };
 
@@ -66,12 +65,23 @@ test("tìm đồ vật: đủ lượt, lựa chọn không trùng, luôn có đ�
     for (const [level, rounds, choices] of [["intro", 4, 2], ["easy", 5, 3], ["medium", 5, 3]] as const) {
       const made = findRounds(level);
       expect(made).toHaveLength(rounds);
-      expect(new Set(made.map(({ target }) => target)).size).toBe(rounds);
+      expect(new Set(made.map(({ target }) => target.item)).size).toBe(rounds);
       for (const round of made) {
-        expect(new Set(round.choices).size).toBe(choices);
+        expect(new Set(round.choices.map(({ item }) => item)).size).toBe(choices);
         expect(round.choices).toContain(round.target);
-        if (level === "intro") expect(group(round.choices[0]!)).not.toBe(group(round.choices[1]!));
+        if (level === "intro") expect(group(round.choices[0]!.item)).not.toBe(group(round.choices[1]!.item));
       }
+    }
+  });
+  REPEAT.forEach(() => {
+    const made = findRounds("hard");
+    expect(made).toHaveLength(4);
+    for (const round of made) {
+      expect(new Set(round.choices.map(({ place }) => place)).size).toBe(3);
+      expect(round.choices.filter(({ item }) => item === round.target.item)).toHaveLength(2); // chỉ nghe tên đồ thì chưa đủ
+      [findPrompt(round), praiseOf(round), ...round.choices.map((choice) => correctionOf(round, choice))].flat()
+        .forEach((id) => expect(textOf(id), id).not.toBe(""));
+      round.choices.forEach(({ item }) => expect(hasArt(item), item).toBe(true));
     }
   });
   const ids = [...findItems.map(({ id }) => id), ...paintedShapes.flatMap((s) => paints.map((p) => `${s.id}-${p.id}`))];
@@ -109,12 +119,26 @@ test("gợi ý hiện dần; mức ghi lại thì tính ngay từ lần chưa đ
 test("ghép hình: mảnh khớp chỗ trống, cắt tranh phủ kín không chồng", () => {
   REPEAT.forEach(() => {
     for (const [level, counts] of [["intro", [2, 3, 3]], ["easy", [2, 3, 3]], ["medium", [4, 4]]] as const) {
-      const made = puzzleRounds(level);
+      const made = puzzleRounds(level) as PuzzleRound[];
       expect(made.map(({ slots }) => slots.length)).toEqual(counts);
       made.forEach(({ slots, pieces }) => expect([...pieces].sort()).toEqual([...slots].sort()));
     }
   });
-  const [round] = puzzleRounds("medium");
+  REPEAT.forEach(() => {
+    const made = puzzleRounds("hard");
+    expect(made.map(({ kind }) => kind)).toEqual(["pattern", "pattern", "pattern", "puzzle"]);
+    for (const round of made) {
+      if (round.kind !== "pattern") continue;
+      const all = [...round.shown, round.answer];
+      const lengths = [2, 3].filter((n) => all.every((id, i) => i < n || id === all[i - n]));
+      expect(lengths).toHaveLength(1); // đúng một quy luật
+      expect(round.shown.length).toBeGreaterThanOrEqual(lengths[0]! * 2);
+      expect(round.choices).toContain(round.answer);
+      expect(new Set(round.choices).size).toBeGreaterThanOrEqual(2);
+      expect(textOf(`puzzle.next.${round.answer}`)).not.toBe("");
+    }
+  });
+  const [round] = puzzleRounds("medium") as PuzzleRound[];
   expect(["0", "1", "2", "3"].map((slot) => pieceViewBox(round!, slot))).toEqual(["0 0 200 150", "200 0 200 150", "0 150 200 150", "200 150 200 150"]);
   [...puzzleShapes, ...puzzlePictures].forEach(({ id }) => expect(hasArt(id), id).toBe(true));
   puzzleShapes.forEach(({ id }) => ["name", "right", "wrong"].forEach((line) => expect(textOf(`puzzle.${line}.${id}`)).not.toBe("")));
@@ -122,24 +146,28 @@ test("ghép hình: mảnh khớp chỗ trống, cắt tranh phủ kín không ch
 
 test("nhà của động vật: mỗi con luôn có nhà đúng, nhà sai không lẫn đáp án đúng khác", () => {
   REPEAT.forEach(() => {
-    for (const [level, rounds, homes] of [["intro", 3, 2], ["easy", 4, 3], ["medium", 2, 3]] as const) {
+    for (const [level, rounds, homes] of [["intro", 3, 2], ["easy", 4, 3], ["medium", 2, 3], ["hard", 4, undefined]] as const) {
       const made = homeRounds(level);
       expect(made).toHaveLength(rounds);
       for (const round of made) {
-        expect(new Set(round.homes).size).toBe(homes);
+        expect(new Set(round.homes).size).toBe(homes ?? (round.animals.length === 1 ? 4 : 3));
+        expect(round.animals.length).toBe(level === "medium" || round.homes.length === 3 && level === "hard" ? 3 : 1);
+        [homePrompt(round), ...round.animals.flatMap((id) => [homePrompt(round, id), hintOf(round, id)])].forEach((id) => expect(textOf(id), id).not.toBe(""));
         round.animals.forEach((id) => {
           const right = round.homes.filter((home) => isHome(id, home));
           expect(right.length).toBeGreaterThanOrEqual(1);
-          if (level !== "medium") expect(right).toHaveLength(1);
+          if (round.animals.length === 1) expect(right).toHaveLength(1);
         });
       }
     }
   });
   expect(isHome("bird", "home-tree-hole")).toBe(true); // nhiều đáp án đúng
   // Lời giải thích không được nói lộ tên nơi ở: bé tự nghĩ ra.
-  animals.forEach(({ id, homes }) => animalHomes.filter((home) => home.id in homes)
-    .forEach(({ name }) => expect(textOf(`homes.needs.${id}`)).not.toContain(name)));
-  animals.forEach(({ id, homes }) => Object.keys(homes).forEach((home) => {
+  animals.forEach(({ id, homes, eats }) => {
+    animalHomes.filter((home) => home.id in homes).forEach(({ name }) => expect(textOf(`homes.needs.${id}`)).not.toContain(name));
+    foods.filter((food) => eats && food.id in eats).forEach(({ name }) => expect(textOf(`homes.likes.${id}`)).not.toContain(name));
+  });
+  animals.forEach(({ id, homes, eats }) => Object.keys({ ...homes, ...eats }).forEach((home) => {
     expect(hasArt(home) && hasArt(id)).toBe(true);
     expect(textOf(`homes.right.${id}.${home}`)).not.toBe("");
   }));

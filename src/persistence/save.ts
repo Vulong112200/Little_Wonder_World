@@ -1,6 +1,6 @@
-import type { AppSettings, Level, MiniGameProgress, SaveData, SessionSummary } from "../contracts";
+import { LEVELS, type AppSettings, type Level, type MiniGameProgress, type SaveData, type SessionSummary } from "../contracts";
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export function createDefaultSave(): SaveData {
   return {
@@ -24,7 +24,16 @@ export function createDefaultSave(): SaveData {
 type Json = Record<string, unknown>;
 /** migrations[n] đổi save từ version n sang n + 1. */
 export type Migrations = Record<number, (save: Json) => Json>;
-const migrations: Migrations = {};
+const migrations: Migrations = {
+  // Thêm mức hard. Trò hỏng thì để nguyên cho validate từ chối.
+  1: (save) => ({
+    ...save,
+    games: isObject(save.games)
+      ? Object.fromEntries(Object.entries(save.games).map(([id, game]) =>
+        [id, isObject(game) && isObject(game.completedByLevel) ? { ...game, completedByLevel: { ...game.completedByLevel, hard: 0 } } : game]))
+      : save.games,
+  }),
+};
 
 export type ParsedSave = { status: "ok"; save: SaveData } | { status: "newer" } | { status: "invalid" };
 
@@ -86,14 +95,14 @@ const isObject = (value: unknown): value is Json =>
 const isStrings = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");
 const isCount = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0;
-const isLevel = (value: unknown): value is Level => value === "intro" || value === "easy" || value === "medium";
+const isLevel = (value: unknown): value is Level => LEVELS.some((level) => level === value);
 const isLearningStatus = (value: unknown) =>
   value === "tried" || value === "completed-with-help" || value === "completed-independently";
 
 function isGameProgress(value: unknown): value is MiniGameProgress {
   if (!isObject(value) || !isObject(value.completedByLevel)) return false;
-  const { intro, easy, medium } = value.completedByLevel;
-  return [intro, easy, medium, value.streakUnaided, value.streakMuchHelp].every(isCount) && isLevel(value.currentLevel);
+  const { completedByLevel } = value;
+  return [...LEVELS.map((level) => completedByLevel[level]), value.streakUnaided, value.streakMuchHelp].every(isCount) && isLevel(value.currentLevel);
 }
 
 function isSession(value: unknown): value is SessionSummary {

@@ -113,3 +113,30 @@
   --size: 24cqmin;
   min-height: max(96px, 24cqmin);
 }
+
+/* Dãy hình một hàng, kể cả màn dọc: nhịp lặp phải nhìn liền mạch. */
+.pattern {
+  display: flex;
+  gap: 1cqw;
+  align-items: center;
+  justify-content: center;
+  width: 100cqw;
+}
+
+.pattern > span {
+  box-sizing: border-box;
+  flex: 0 1 18cqmin;
+  aspect-ratio: 1;
+}
+
+.pattern svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pattern .next {
+  border: 4px dashed #7b6a5a;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.75);
+}
