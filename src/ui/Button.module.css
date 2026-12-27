@@ -10,9 +10,13 @@
 }
 
 .big {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   min-width: var(--tap-main);
   min-height: var(--tap-main);
-  padding: var(--gap) 40px;
+  padding: var(--gap) 32px;
   font: 700 var(--text-button) / 1.2 var(--font);
 }
 
@@ -24,9 +28,17 @@
   padding: 0;
 }
 
+.big[data-secondary] {
+  background: #ffffff;
+  color: var(--color-action);
+  box-shadow: inset 0 0 0 4px var(--color-action);
+}
+
+.big svg,
 .icon svg {
   width: 40px;
   height: 40px;
+  flex: none;
   fill: currentColor;
 }
 

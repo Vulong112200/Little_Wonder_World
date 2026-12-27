@@ -2,10 +2,13 @@ import { audio } from "../audio";
 import { text } from "../content";
 import type { DeviceStatus } from "../parent";
 import { createSaveStorage, indexedDbSlots } from "../persistence";
+import { createBreakReminder } from "./breakReminder";
 import { createSaveStore } from "./saveStore";
 
 export { audio };
 export const saveStore = createSaveStore(createSaveStorage(indexedDbSlots));
+
+export const breakReminder = createBreakReminder(() => Date.now());
 
 /** Xin trình duyệt không tự xóa dữ liệu; bị từ chối cũng không sao. */
 export const askPersistence = () => navigator.storage?.persist?.().catch(() => false);

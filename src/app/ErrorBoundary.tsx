@@ -26,7 +26,7 @@ export class ErrorBoundary extends Component<Props, { failed: boolean }> {
       <ScreenFrame>
         <Card>
           <h1>{text["error.title"]}</h1>
-          <BigButton onClick={this.retry}>{text["error.retry"]}</BigButton>
+          <BigButton icon="play" onClick={this.retry}>{text["error.retry"]}</BigButton>
         </Card>
       </ScreenFrame>
     );

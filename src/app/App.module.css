@@ -24,3 +24,42 @@
 .right {
   right: var(--edge-right);
 }
+
+.row {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+}
+
+.hero {
+  width: min(50vw, 32vh);
+  height: min(50vw, 32vh);
+}
+
+.sleepy {
+  width: 160px;
+  height: 200px;
+  animation: yawn 3s ease-in-out infinite;
+}
+
+@keyframes yawn {
+  50% { transform: rotate(6deg) scaleY(0.95); }
+}
+
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.inviteText {
+  display: grid;
+  gap: var(--gap);
+  justify-items: center;
+}
+
+.inviteText h1 {
+  margin: 0;
+}

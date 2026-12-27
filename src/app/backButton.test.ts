@@ -37,12 +37,12 @@ function runApp(initial: Screen) {
 }
 
 test("Back ở thế giới mở Tạm dừng, rồi về thế giới, không bao giờ thoát", () => {
-  const app = runApp("start");
+  const app = runApp({ name: "start" });
   armBackButton();
-  app.screen = "world";
+  app.screen = { name: "world" };
   const seen = [1, 2, 3, 4].map(() => {
     pressBack();
-    return app.screen;
+    return app.screen.name;
   });
   expect(seen).toEqual(["pause", "world", "pause", "world"]);
   expect(index).toBe(1);
@@ -50,7 +50,7 @@ test("Back ở thế giới mở Tạm dừng, rồi về thế giới, không b
 });
 
 test("Back ở màn Bắt đầu thoát app, kể cả sau khi reload còn chốt chặn cũ", () => {
-  runApp("start");
+  runApp({ name: "start" });
   pressBack();
   expect(index).toBe(-1);
 
@@ -74,4 +74,10 @@ test("hủy đăng ký thì không còn nhận Back", () => {
   armBackButton();
   pressBack();
   expect(handler).not.toHaveBeenCalled();
+});
+
+test("Back ở lời mời và mini-game về đúng nơi mở", () => {
+  const game = { name: "game", gameId: "g" } as const;
+  expect(backTarget({ ...game, source: { from: "library" } })).toEqual({ name: "library" });
+  expect(backTarget({ ...game, source: { from: "adventure", objectId: "x" } })).toEqual({ name: "world" });
 });

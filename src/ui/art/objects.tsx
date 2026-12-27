@@ -88,6 +88,7 @@ export const objects: ArtSet = {
       <path d="M22 150q148-34 296 0q-20 26-148 26T22 150z" fill="#b98a5c" stroke="none" />
     </>
   )],
+  basket: [160, 140, basket(null)],
   "basket-full": [160, 140, basket(<>{carrot(52, 44, 0.8, -24)}{carrot(80, 34, 0.8)}{carrot(108, 44, 0.8, 24)}</>)],
   "basket-messy": [230, 170, (
     <>

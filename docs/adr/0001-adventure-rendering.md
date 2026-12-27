@@ -58,7 +58,7 @@ Thiết bị thật, bản build production. Ghi thông số máy **trước khi
 | Chuyển khu (asset đã cache) | ≤ 500 ms, không khựng thấy rõ | chưa đo |
 | Bộ nhớ sau 20 lần đổi khu | Không tăng liên tục; ≤ 250 MB | chưa đo |
 
-Công cụ: Chrome DevTools qua USB debugging (Performance, Memory) và quay chậm màn hình cho độ trễ chạm.
+Công cụ: `node scripts/measure-tablet.mjs` (bản build thật, tablet nối USB). Ngoài ra có thể dùng Chrome DevTools qua USB debugging (Performance, Memory) và quay chậm màn hình cho độ trễ chạm.
 
 ## Gate chuyển đổi
 

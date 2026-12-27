@@ -224,21 +224,19 @@ interface MiniGameDefinition {
   estimatedMinutes: number;
   thumbnailAssetId: string;
   instructionLineId: string;
-  audioIds: string[];                               // preload trước khi chơi
   load: () => Promise<{ default: React.ComponentType<MiniGameProps> }>;
 }
 
 interface MiniGameProps {
   level: Level;
   paused: boolean;
-  reducedMotion: boolean;
   audio: AudioPort;                                 // speak, playSfx, stopVoice
   onRoundComplete: (round: { support: Support }) => void;
   onFinish: () => void;
 }
 
 type LaunchSource =
-  | { from: "adventure"; areaId: string; objectId: string }
+  | { from: "adventure"; objectId: string }
   | { from: "library" };
 
 interface MiniGameResult {
@@ -252,6 +250,7 @@ interface MiniGameResult {
 ```
 
 - Trò chơi chỉ báo từng lượt và lúc xong. Runtime tạo `MiniGameResult`, nên trò không thể tự chế kết quả.
+- Giảm chuyển động áp bằng CSS toàn cục (`data-motion` trên `<html>`), nên trò chơi không cần biết.
 - `LaunchSource` chỉ nằm trong session host, **không** có trong `MiniGameProps`.
 - Trò chơi unmount là phải dọn hết timer/listener; Runtime dừng voice và giải phóng asset của trò.
 
@@ -283,8 +282,7 @@ sequenceDiagram
 ## 7. Learning, Progress, Rewards
 
 ```ts
-applyResult(save: SaveData, result: MiniGameResult, content: Content): { save: SaveData; newRewards: Reward[] }
-applyDiscovery(save: SaveData, event: DiscoveryEvent, content: Content): { save: SaveData; newRewards: Reward[] }
+applyResult(save: SaveData, result: MiniGameResult, skillIds: string[], day: string): { save: SaveData; newStickerIds: string[] } // app/sessionHost.ts
 pickLevel(save: SaveData, gameId: string): Level
 ```
 

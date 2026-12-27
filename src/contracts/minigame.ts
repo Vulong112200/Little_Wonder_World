@@ -1,0 +1,42 @@
+import type { ComponentType } from "react";
+import type { AudioPort } from "./audio";
+import type { Level, Outcome } from "./save";
+
+/** Mức trợ giúp cao nhất đã cần: chọn độ khó, không phải điểm, không hiện cho bé. */
+export type Support = "none" | "some" | "much";
+export type SkillArea = "vietnamese" | "math" | "logic" | "discovery" | "english" | "creativity";
+
+export interface MiniGameInfo {
+  id: string;
+  titleId: string;
+  skillArea: SkillArea;
+  skillIds: string[];
+  ageRange: [number, number];
+  estimatedMinutes: number;
+  thumbnailAssetId: string;
+  instructionLineId: string;
+}
+
+export interface MiniGameDefinition extends MiniGameInfo {
+  load: () => Promise<{ default: ComponentType<MiniGameProps> }>;
+}
+
+/** Trò chơi chỉ biết những thứ này: không biết mở từ đâu, không tự lưu. */
+export interface MiniGameProps {
+  level: Level;
+  paused: boolean;
+  audio: AudioPort;
+  onRoundComplete: (round: { support: Support }) => void;
+  onFinish: () => void;
+}
+
+export type LaunchSource = { from: "adventure"; objectId: string } | { from: "library" };
+
+export interface MiniGameResult {
+  sessionId: string;
+  gameId: string;
+  outcome: Outcome;
+  level: Level;
+  roundsCompleted: number;
+  support: Support;
+}

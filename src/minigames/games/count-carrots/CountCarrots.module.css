@@ -1,0 +1,81 @@
+.field {
+  display: grid;
+  gap: 3cqmin;
+  justify-items: center;
+  align-content: center;
+  --size: 23cqmin;
+}
+
+.field button:disabled {
+  visibility: hidden;
+}
+
+.basketRow {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 3cqmin;
+  --size: 24cqmin;
+}
+
+.inBasket {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1cqmin;
+  min-width: 40cqmin;
+  min-height: 72px;
+  padding: 1cqmin;
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.5);
+}
+
+.small {
+  width: max(64px, 11cqmin);
+  height: max(64px, 11cqmin);
+  padding: 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+}
+
+.small svg,
+.basket svg {
+  width: 100%;
+  height: 100%;
+}
+
+.small[data-help="much"],
+.small[data-help="some"] {
+  outline: 4px solid #b85c00;
+}
+
+/* Đếm lại: từng củ sáng lên lần lượt. */
+.inBasket[data-recount] .small {
+  animation: count 500ms ease-in-out both;
+}
+
+@keyframes count {
+  50% { transform: scale(1.3); background: #fff1a8; }
+}
+
+.basket {
+  width: var(--size);
+  height: var(--size);
+}
+
+.card {
+  display: grid;
+  gap: 1cqmin;
+  justify-items: center;
+  min-width: 18cqmin;
+  padding: 1cqmin;
+  border-radius: 16px;
+  background: #ffffff;
+  font: 700 11cqmin / 1 var(--font);
+}
+
+.card svg {
+  width: 16cqmin;
+  height: 4cqmin;
+  fill: #b85c00;
+}

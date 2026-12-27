@@ -1,7 +1,7 @@
 .frame {
   box-sizing: border-box;
   min-height: 100dvh;
-  padding: var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left);
+  padding: var(--edge-top) var(--edge-right) calc(var(--edge-bottom) + 64px) var(--edge-left);
   display: grid;
   place-content: center;
   justify-items: center;

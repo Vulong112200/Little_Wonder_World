@@ -70,7 +70,7 @@ erDiagram
   LEARNING_PROGRESS }o--|| SKILL : "skillId (content)"
 ```
 
-Chỉ module sở hữu được sửa phần của mình, qua hàm thuần. Chỉ `app` giữ `SaveData` và gọi `persistence`.
+Chỉ module sở hữu được sửa phần của mình, qua hàm thuần. Ngoại lệ: `currentLevel` và hai chuỗi `streak*` trong `MINIGAME_PROGRESS` do `learning` sửa, vì chúng là luật độ khó; flag dấu ấn do `rewards` bật. Chỉ `app` giữ `SaveData` và gọi `persistence`.
 
 ## 4. Khi nào lưu
 

@@ -1,0 +1,62 @@
+.frame {
+  box-sizing: border-box;
+  position: relative;
+  height: 100dvh;
+  padding: var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--gap);
+  background: linear-gradient(#d9f0fa, #dff0c8);
+}
+
+.bar,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.bar {
+  justify-content: space-between;
+}
+
+.play {
+  container-type: size;
+  min-height: 0;
+  padding-bottom: 64px; /* chỗ cho phụ đề */
+}
+
+.intro {
+  display: grid;
+  gap: var(--gap);
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0;
+}
+
+.intro svg {
+  width: min(50vw, 36vh);
+  height: min(50vw, 36vh);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(255 248 236 / 0.8);
+}
+
+.rewards {
+  display: flex;
+  gap: var(--gap);
+}
+
+.rewards svg {
+  width: 140px;
+  height: 140px;
+}

@@ -2,3 +2,4 @@
 export * from "./save";
 export * from "./audio";
 export * from "./world";
+export * from "./minigame";

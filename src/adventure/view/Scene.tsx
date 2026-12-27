@@ -145,7 +145,7 @@ export function Scene(props: SceneProps) {
         <div className={styles.bubble} style={bubblePlace(bubble.speaker)}>
           <p>{textOf(bubble.lineId)}</p>
           {bubble.activityObjectId && (
-            <BigButton onClick={() => send({ type: "tapObject", objectId: bubble.activityObjectId! })}>
+            <BigButton icon="play" onClick={() => send({ type: "tapObject", objectId: bubble.activityObjectId! })}>
               {text["world.invite"]}
             </BigButton>
           )}

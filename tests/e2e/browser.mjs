@@ -76,7 +76,43 @@ export async function launch() {
   };
 }
 
-export async function createPage(send, listen, width, height) {
+/** Nối vào tab đang mở đúng `url` trong Chrome trên tablet, và chỉ điều khiển tab đó. */
+export async function attach(endpoint, url) {
+  let tab;
+  for (let i = 0; i < 50 && !tab; i++) {
+    const tabs = await fetch(`${endpoint}/json/list`).then((r) => r.json()).catch(() => []);
+    tab = tabs.find((t) => t.url === url);
+    if (!tab) await sleep(200);
+  }
+  if (!tab) throw new Error(`Không thấy tab ${url}`);
+  const socket = new WebSocket(tab.webSocketDebuggerUrl);
+  await new Promise((resolve) => socket.addEventListener("open", resolve, { once: true }));
+  let nextId = 0;
+  let sink = () => {};
+  const pending = new Map();
+  socket.addEventListener("message", ({ data }) => {
+    const message = JSON.parse(data);
+    if (!message.id) return sink(message);
+    const { resolve, reject } = pending.get(message.id);
+    pending.delete(message.id);
+    if (message.error) reject(new Error(message.error.message));
+    else resolve(message.result);
+  });
+  const send = (method, params = {}) =>
+    new Promise((resolve, reject) => {
+      pending.set(++nextId, { resolve, reject });
+      socket.send(JSON.stringify({ id: nextId, method, params }));
+    });
+  const page = await createPage(send, (next) => (sink = next));
+  page.touch = true;
+  page.closeTab = async () => {
+    socket.close();
+    await fetch(`${endpoint}/json/close/${tab.id}`);
+  };
+  return page;
+}
+
+async function createPage(send, listen, width, height) {
   const errors = [];
   listen(({ method, params }) => {
     if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
@@ -85,7 +121,7 @@ export async function createPage(send, listen, width, height) {
   });
   await Promise.all(["Page", "Runtime", "Log", "Network"].map((domain) => send(`${domain}.enable`)));
   const resize = (w, h) => send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: false });
-  await resize(width, height);
+  if (width) await resize(width, height);
 
   const page = {
     send, errors, resize, sleep,
@@ -119,7 +155,17 @@ export async function createPage(send, listen, width, height) {
       const at = await page.waitFor(`(() => { const b = ${page.find(label)}; if (!b) return null; b.scrollIntoView({block:'nearest'}); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`, `nút "${label}"`);
       await page.tapAt(at.x, at.y);
     },
+    async tapScene(x, y) {
+      const r = await page.evaluate("(() => { const r = document.querySelector('[data-testid=ground]').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })()");
+      await page.tapAt(r.x + r.w * x, r.y + r.h * y);
+    },
     async tapAt(x, y, holdMs = 0) {
+      if (page.touch) {
+        await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+        await sleep(holdMs || 40);
+        await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        return;
+      }
       await send("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", clickCount: 1 });
       if (holdMs) await sleep(holdMs);
       await send("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });

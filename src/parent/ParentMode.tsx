@@ -72,8 +72,9 @@ function Settings({ save, getStatus, onSettings, onReset, onClose }: Props) {
       </Section>
 
       <Section title={text["parent.data"]}>
-        <Status getStatus={getStatus} />
         <Reset onReset={onReset} />
+        {/* Tải muộn nên để cuối: nằm trên thì đẩy nút xóa chạy chỗ đúng lúc đang chạm. */}
+        <Status getStatus={getStatus} />
       </Section>
     </main>
   );

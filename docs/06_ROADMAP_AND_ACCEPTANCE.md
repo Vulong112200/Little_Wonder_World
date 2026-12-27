@@ -5,7 +5,7 @@
 ## Trạng thái
 
 - **Phase hiện tại:** 2. Q-01 đã trả lời (Tab A7); P0-05 và P1-08 còn mở vì Q-02 (hosting HTTPS).
-- **Task kế tiếp:** P2-09. P1-08 chờ hosting HTTPS và tablet. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
+- **Task kế tiếp:** P4-02. P1-08 chờ hosting HTTPS và tablet. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
 - **Code:** bốn khu đi lại được bằng chạm, NPC, vật phản ứng, gợi ý nhẹ, hướng dẫn lần đầu; lưu tiến độ, audio (chưa có giọng, đang hiện phụ đề), Parent Mode cơ bản, PWA. Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
@@ -113,14 +113,14 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 **Đầu ra:** Runtime, session host, Library, Đếm cà rốt.
 **Phụ thuộc:** gate Phase 2.
 
-- [ ] P3-01 Registry, `MiniGameDefinition`, nạp lười
-- [ ] P3-02 Vòng đời + `MiniGameFrame`: intro, nghe lại, tạm dừng, về, kết thúc
-- [ ] P3-03 Session host: `LaunchSource`, một phiên, tạo kết quả, chống ghi trùng + test
-- [ ] P3-04 `progress.applyResult` cơ bản và lưu
-- [ ] P3-05 Bộ contract test cho mọi trò
-- [ ] P3-06 `count-carrots` ba mức + test luật
-- [ ] P3-07 Mở từ Adventure và quay về; dấu ấn giỏ cà rốt
-- [ ] P3-08 Library: nhóm, thẻ, mở, quay về
+- [x] P3-01 Registry, `MiniGameDefinition`, nạp lười
+- [x] P3-02 Vòng đời + `MiniGameFrame`: intro, nghe lại, tạm dừng, về, kết thúc
+- [x] P3-03 Session host: `LaunchSource`, một phiên, tạo kết quả, chống ghi trùng + test
+- [x] P3-04 `progress.applyResult` cơ bản và lưu
+- [x] P3-05 Bộ contract test cho mọi trò
+- [x] P3-06 `count-carrots` ba mức + test luật
+- [x] P3-07 Mở từ Adventure và quay về; dấu ấn giỏ cà rốt
+- [x] P3-08 Library: nhóm, thẻ, mở, quay về
 
 **Rủi ro:** runtime quá tổng quát; trò rò rỉ phụ thuộc vào Adventure.
 **Kiểm thử:** contract test; E2E luồng 1, 2, 3, 5, 9.
@@ -154,9 +154,9 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 **Đầu ra:** độ khó, sticker, dấu ấn, tủ sticker, Parent Mode đầy đủ.
 **Phụ thuộc:** Phase 4.
 
-- [ ] P5-01 Trạng thái kỹ năng + test
-- [ ] P5-02 `pickLevel` và khóa mức + test
-- [ ] P5-03 Luật phần thưởng, chống trùng + test
+- [x] P5-01 Trạng thái kỹ năng + test
+- [x] P5-02 `pickLevel` và khóa mức + test
+- [x] P5-03 Luật phần thưởng, chống trùng + test
 - [ ] P5-04 Tủ sticker, sticker khám phá
 - [ ] P5-05 Dấu ấn và câu thoại theo tiến trình ở bốn khu
 - [ ] P5-06 Parent Mode: hoạt động gần đây, ẩn trò, khóa mức, nhắc nghỉ
