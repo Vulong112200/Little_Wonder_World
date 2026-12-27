@@ -196,6 +196,7 @@ function Status({ getStatus }: { getStatus: Props["getStatus"] }) {
       <li>{status.saveMessage}</li>
       <li>{text[status.persisted ? "parent.persisted.yes" : "parent.persisted.no"]}</li>
       <li>{text[status.offlineReady ? "parent.offline.yes" : "parent.offline.no"]}</li>
+      <li>{text["parent.credit"]}</li>
     </ul>
   );
 }

@@ -41,7 +41,7 @@ describe("chơi hết", { concurrency: 6 }, () => {
   for (const [gameId, level] of cases) {
     test(`${gameId} ${level}`, async () => {
       const page = await openGame(gameId, level);
-      const until = Date.now() + 30_000;
+      const until = Date.now() + 60_000; // mỗi lượt chờ đọc xong lời khen
       for (let i = 0; !(await finished(page)); i++) {
         if (Date.now() > until) throw new Error(`Kẹt: ${await page.evaluate("document.body.innerText")}`);
         if (gameId === "count-carrots") {

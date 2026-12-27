@@ -5,8 +5,8 @@
 ## Trạng thái
 
 - **Phase hiện tại:** code đã tới hết Phase 5 theo DEC-016 và Phase 8 tới P8-11 theo DEC-019; gate từ Phase 0 vẫn mở. P0-05 chờ duyệt tài liệu; P1-08 chờ thử APK ở chế độ máy bay (DEC-018).
-- **Task kế tiếp:** mọi việc còn lại cần người: chọn giọng (Q-03, P6-01), duyệt hình (Q-04), bé chơi thử (P2-10, P8-12), và kiểm tra tay trên tablet (P1-08, P7-01).
-- **Code:** bốn khu, bốn mini-game (bốn mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, audio (chưa có giọng, đang hiện phụ đề), APK bọc web (DEC-018). Hình là SVG tự vẽ, đang coi là hình tạm.
+- **Task kế tiếp:** mọi việc còn lại cần người: nghe duyệt giọng (Q-06, P6-01), duyệt hình (Q-04), bé chơi thử (P2-10, P8-12), và kiểm tra tay trên tablet (P1-08, P7-01).
+- **Code:** bốn khu, bốn mini-game (bốn mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, giọng nữ tổng hợp đọc mọi câu (chưa có người nghe duyệt) kèm phụ đề, APK bọc web (DEC-018). Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
 Ký hiệu: `[ ]` chưa làm · `[x]` xong · 🔐 cần chủ dự án duyệt trước khi làm · 📱 cần tablet thật.
@@ -175,9 +175,9 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 **Đầu ra:** hình, giọng, âm thanh chính thức.
 **Phụ thuộc:** Phase 5, Q-03, Q-04, Q-06.
 
-- [ ] P6-01 🔐 Chọn giọng nữ; nghe thử trên tablet
+- [ ] P6-01 🔐 Chọn giọng nữ; nghe thử trên tablet. *Đã tạm chọn Piper vais1000 (Q-03); còn nghe thử*
 - [ ] P6-02 🔐 Duyệt character sheet và một cảnh mẫu
-- [ ] P6-03 Thu, xử lý toàn bộ câu thoại
+- [ ] P6-03 Thu, xử lý toàn bộ câu thoại. *Đã tạo và gắn đủ file; còn nghe duyệt từng câu (Q-06)*
 - [ ] P6-04 Hình chính thức bốn khu, nhân vật, bốn trò
 - [ ] P6-05 SFX, nhạc, animation
 - [x] P6-06 Rà soát accessibility theo [12 §4](12_UX_AUDIO_AND_ASSETS.md). *Đạt với hình tạm; chưa thử TalkBack. Đổi hình chính thức ở P6-04 thì xem lại tương phản*

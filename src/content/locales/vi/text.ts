@@ -56,6 +56,7 @@ export const text = {
   "parent.persisted.no": "Máy chưa cam kết giữ dữ liệu. Tiến độ có thể mất nếu máy hết chỗ.",
   "parent.offline.yes": "Sẵn sàng chơi offline.",
   "parent.offline.no": "Chưa sẵn sàng chơi offline.",
+  "parent.credit": "Giọng đọc tổng hợp bằng Piper từ bộ dữ liệu VAIS-1000 (giấy phép CC BY 4.0), đã chỉnh tốc độ và âm lượng.",
   "parent.reset": "Xóa toàn bộ tiến độ",
   "parent.reset.ask": "Xóa sticker, tiến độ và cài đặt? Không thể hoàn tác.",
   "parent.reset.yes": "Xóa hết",

@@ -52,6 +52,18 @@ describe("mini-game", { concurrency: true }, () => {
     assert.deepEqual(page.errors, []);
   });
 
+  test("giọng phát được; giọng bị kẹt thì trò vẫn chơi tiếp", async () => {
+    const page = await enter();
+    await page.evaluate("window.spoken = []; const { play } = HTMLMediaElement.prototype; HTMLMediaElement.prototype.play = function () { this.addEventListener('ended', () => spoken.push(this.duration)); return play.call(this); }");
+    await page.tap("Thư viện");
+    await page.waitFor("spoken.some((seconds) => seconds > 0.3)", "đọc xong một câu thật");
+    await page.evaluate("HTMLMediaElement.prototype.play = () => new Promise(() => {})");
+    await page.tap("Đếm cà rốt");
+    await page.tap("Chơi");
+    await page.tap("Củ cà rốt");
+    await page.waitFor("[...document.querySelectorAll('button')].filter((b) => b.getAttribute('aria-label') === 'Củ cà rốt' && !b.disabled).length > 0", "lượt tiếp theo", 15000);
+  });
+
   test("từ Thư viện: cùng trò, về Thư viện, dấu ấn vẫn có trong thế giới", async () => {
     const page = await enter({ width: 800, height: 1280 });
     await page.tap("Thư viện");

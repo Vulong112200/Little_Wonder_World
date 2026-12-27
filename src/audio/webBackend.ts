@@ -1,6 +1,8 @@
 import type { AudioBackend } from "./player";
 import { playSynthSfx, startMusic } from "./synth";
 
+const START_LIMIT_MS = 4000; // giọng không chịu phát thì bỏ qua câu đó, không để trò chơi đứng chờ
+
 /** Không đụng tới trình duyệt cho tới khi unlock(), vì trình duyệt chặn âm thanh trước cú chạm đầu. */
 export function createWebBackend(): AudioBackend {
   let context: AudioContext | null = null;
@@ -24,17 +26,21 @@ export function createWebBackend(): AudioBackend {
       const element = new Audio(new URL(path, document.baseURI).href);
       element.volume = volume;
       let active = true;
-      const done = () => {
-        if (!active) return;
+      const stop = () => {
         active = false;
-        onDone();
-      };
-      element.onended = element.onerror = done;
-      element.play().catch(done);
-      return () => {
-        active = false;
+        clearTimeout(limit);
         element.pause();
       };
+      const done = () => {
+        if (!active) return;
+        stop();
+        onDone();
+      };
+      const limit = setTimeout(done, START_LIMIT_MS);
+      element.onplaying = () => clearTimeout(limit);
+      element.onended = element.onerror = done;
+      element.play().catch(done);
+      return stop;
     },
     playSfx(id, volume) {
       if (context?.state === "running") playSynthSfx(context, id, volume);

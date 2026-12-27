@@ -15,3 +15,6 @@ const all: Record<string, string> = { ...text, ...worldText, ...gameText };
 
 /** Chữ theo ID nằm trong content. Test content bảo đảm mọi ID được dùng đều có chữ. */
 export const textOf = (id: string): string => all[id] ?? "";
+
+/** Mọi câu cần file giọng; chữ dành cho người lớn không đọc. */
+export const spokenLines = Object.fromEntries(Object.entries(all).filter(([id]) => !/^(parent|start)\./.test(id)));

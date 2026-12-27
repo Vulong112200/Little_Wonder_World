@@ -44,7 +44,7 @@ Component: `BigButton`, `IconButton`, `Card`, `SpeechBubble`, `ActivityInvite`, 
 
 ## 5. Giọng đọc và âm thanh
 
-**Giọng [CHỐT]:** một giọng nữ tiếng Việt cho mọi lời dẫn và thoại. Vùng miền và nguồn: Q-03.
+**Giọng [CHỐT]:** một giọng nữ tiếng Việt cho mọi lời dẫn và thoại. Đang dùng giọng Piper `vi_VN-vais1000-medium` (Q-03).
 
 - Câu ≤ khoảng 10 từ, một yêu cầu mỗi câu. Ấm, rõ, chậm vừa; không giả giọng trẻ con.
 - Dẫn dắt gọi bé là "con" hoặc "mình" **[GIẢ ĐỊNH]**; không gọi tên bé.
@@ -55,6 +55,14 @@ Component: `BigButton`, `IconButton`, `Card`, `SpeechBubble`, `ActivityInvite`, 
 
 **Quy trình một câu thoại:** viết trong `locales/vi` → rà soát câu → thu → kiểm tra khớp chữ, phát âm → chuẩn hóa âm lượng → ghi manifest.
 
+**Tạo giọng:** `npm run build:voice` đọc mọi câu trong `content` (trừ chữ cho người lớn), tạo file cho câu mới hoặc đã đổi và ghi `src/assets/voice.json`. Test báo lỗi nếu quên chạy. Chuẩn bị một lần trên máy phát triển, trong `build/voice/` (không đưa vào git):
+
+1. `python -m venv build/voice/env`, rồi cài `piper-tts==1.9.2` vào đó.
+2. Tải `vi_VN-vais1000-medium.onnx` và `.onnx.json` từ `rhasspy/piper-voices` trên Hugging Face, đổi tên thành `voice.onnx` và `voice.onnx.json`.
+3. Có `ffmpeg` trong PATH.
+
+Từ mượn đọc sai thì thêm vào `SAY` trong `scripts/voice.py` rồi chạy với `-- --all`. Giấy phép: dữ liệu giọng CC BY 4.0, phải giữ dòng ghi nguồn trong Parent Mode; Piper là GPL nhưng chỉ dùng lúc phát triển, không nằm trong app.
+
 **Localization:** chữ và audio dùng chung `lineId`; thêm ngôn ngữ là thêm thư mục `locales/<mã>` và `audio/<mã>`. Bản đầu chỉ có `vi`, không làm UI chọn ngôn ngữ. Nội dung học tiếng Anh sau này là *content*, khác với ngôn ngữ giao diện.
 
 ## 6. Asset pipeline
@@ -63,7 +71,7 @@ Component: `BigButton`, `IconButton`, `Card`, `SpeechBubble`, `ActivityInvite`, 
 |---|---|---|
 | Vật, nhân vật, icon | SVG đã tối ưu | Ít node; bộ phận cần chuyển động là `<g id>` riêng |
 | Nền cảnh | WebP 1600×900 (tối đa 2×), hoặc SVG đơn giản | ≤ 400 KB |
-| Voice | M4A/AAC mono ~64 kbps | `audio/vi/<lineId>.m4a` |
+| Voice | M4A/AAC mono ~64 kbps | `audio/vi/<mã băm của câu>.m4a`, tra qua `voice.json` |
 | SFX, music | M4A/AAC | ≤ 50 KB / ≤ 1 MB |
 | Font | WOFF2 | Subset có đủ ký tự tiếng Việt |
 

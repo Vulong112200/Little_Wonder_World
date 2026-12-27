@@ -56,12 +56,17 @@ export async function launch() {
     });
 
   return {
-    /** Mỗi trang có storage riêng, nên các luồng chạy song song được. */
-    async newPage({ width = 1280, height = 800 } = {}) {
+    /**
+     * Mỗi trang có storage riêng, nên các luồng chạy song song được.
+     * Service worker tắt sẵn như trong APK: mỗi trang tải trước hàng trăm file giọng sẽ làm nghẽn các luồng khác.
+     */
+    async newPage({ width = 1280, height = 800, serviceWorker = false } = {}) {
       const { browserContextId } = await send("Target.createBrowserContext");
       const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId, width, height });
       const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
-      return createPage((method, params) => send(method, params, sessionId), (sink) => sinks.set(sessionId, sink), width, height);
+      const page = await createPage((method, params) => send(method, params, sessionId), (sink) => sinks.set(sessionId, sink), width, height);
+      if (!serviceWorker) await page.send("Page.addScriptToEvaluateOnNewDocument", { source: "delete Navigator.prototype.serviceWorker" });
+      return page;
     },
     async close() {
       const exited = new Promise((resolve) => child.once("exit", resolve));
@@ -130,7 +135,7 @@ async function createPage(send, listen, width, height) {
       if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
       return result.value;
     },
-    async waitFor(expression, what = expression, timeout = 5000) {
+    async waitFor(expression, what = expression, timeout = 10000) {
       const until = Date.now() + timeout;
       while (Date.now() < until) {
         // Trang đang chuyển thì evaluate có thể lỗi; thử lại.

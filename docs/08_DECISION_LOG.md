@@ -67,7 +67,7 @@ Phát triển cân bằng sáu lĩnh vực: Tiếng Việt, Toán, Logic và hì
 
 **Status:** Accepted
 
-- Một giọng **nữ tiếng Việt** nhất quán làm người dẫn chính. Vùng miền chưa chốt (Q-03).
+- Một giọng **nữ tiếng Việt** nhất quán làm người dẫn chính. Giọng đang dùng: xem Q-03.
 - Ưu tiên audio local đã kiểm duyệt; không phụ thuộc Android TTS.
 - Voice, music, SFX có âm lượng riêng.
 
@@ -237,7 +237,7 @@ Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebVie
 
 | ID | Câu hỏi | Cần trước | Khuyến nghị |
 |---|---|---|---|
-| Q-03 | Giọng tổng hợp nào (DEC-019), vùng miền, quyền sử dụng? | P6-01 | Nghe thử 2–3 mẫu trên tablet rồi chọn; giọng Bắc hợp với lời thoại đang dùng "quả" |
+| Q-03 | Giọng tổng hợp nào (DEC-019), vùng miền, quyền sử dụng? | P6-01 | **Tạm chốt 2026-12-27:** chủ dự án giao Claude chọn. Dùng Piper `vi_VN-vais1000-medium`, chậm hơn mặc định (`length_scale` 1.2), dữ liệu CC BY 4.0. Claude không nghe được nên chỉ dựa vào giấy phép, cao độ và kiểu phiên âm; còn chờ người nghe duyệt (Q-06). Đổi giọng chỉ cần chạy lại `npm run build:voice -- --all` |
 | Q-04 | Duyệt tên nhân vật, tên khu, phong cách hình, nguồn asset? | P2 dùng hình tạm; chốt trước Phase 6 | Duyệt đề xuất ở [09](09_ADVENTURE_WORLD.md) |
 | Q-06 | Ai rà soát nội dung giáo dục và phát âm? | Trước khi bé dùng bản Phase 6 | Một người lớn thành thạo tiếng Việt, lý tưởng là giáo viên mầm non |
 

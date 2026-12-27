@@ -4,7 +4,7 @@
 
 Trò chơi phiêu lưu giáo dục cho trẻ khoảng 4 tuổi trên Android tablet. Bé dẫn một bạn nhỏ đi quanh ngôi làng bằng cách chạm, trò chuyện với hàng xóm, phát hiện điều bất ngờ và chơi các mini-game.
 
-> **Trạng thái:** đang phát triển, chưa phát hành. Đã có bốn khu, bốn mini-game, tiến độ, sticker và Parent Mode; chưa có giọng nói, hình là hình tạm. Xem [Roadmap](docs/06_ROADMAP_AND_ACCEPTANCE.md).
+> **Trạng thái:** đang phát triển, chưa phát hành. Đã có bốn khu, bốn mini-game, tiến độ, sticker và Parent Mode; giọng đọc tổng hợp chưa được nghe duyệt, hình là hình tạm. Xem [Roadmap](docs/06_ROADMAP_AND_ACCEPTANCE.md).
 
 ## Quyết định cốt lõi
 

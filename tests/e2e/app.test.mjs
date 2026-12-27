@@ -103,14 +103,16 @@ describe("nền tảng", { concurrency: true }, () => {
 
 test("tắt server vẫn mở lại và chơi được từ cache; không gọi ra ngoài", async () => {
   const own = await serve();
-  const page = await browser.newPage();
+  const page = await browser.newPage({ serviceWorker: true });
   await page.goto(own.url);
   await page.sees("Bắt đầu");
   await page.evaluate("navigator.serviceWorker.ready.then(() => true)");
   await own.close();
   await page.reload();
+  await page.evaluate("window.heard = 0; const { play } = HTMLMediaElement.prototype; HTMLMediaElement.prototype.play = function () { this.addEventListener('ended', () => heard++); return play.call(this); }");
   await page.tap("Bắt đầu");
   await page.appears("Tạm dừng");
+  await page.waitFor("heard > 0", "đọc xong một câu khi đã tắt server");
   const origins = await page.evaluate("[...new Set(performance.getEntriesByType('resource').map((e) => new URL(e.name).origin))]");
   assert.deepEqual(origins, [new URL(own.url).origin]);
   assert.deepEqual(page.errors, []);
