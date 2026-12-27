@@ -1,0 +1,35 @@
+/* Design tokens theo docs/12 §3. Giá trị là [GIẢ ĐỊNH], chốt cùng Q-04. */
+:root {
+  --color-bg: #fff8ec;
+  --color-text: #3b2f2f;
+  --color-action: #2e7d4f;
+  --color-on-action: #ffffff;
+  --color-accent: #f28c38; /* chỉ cho hình, không cho chữ nhỏ */
+
+  --radius: 24px;
+  --gap: 16px;
+  --tap-min: 64px;
+  --tap-main: 96px;
+
+  --font: ui-rounded, system-ui, sans-serif; /* tạm, tới khi có font local được duyệt */
+  --text-body: 24px;
+  --text-button: 32px;
+  --text-parent: 18px;
+
+  --motion-fast: 150ms;
+  --motion-normal: 300ms;
+  --motion-slow: 600ms;
+
+  /* Khoảng cách tới mép, đã tránh tai thỏ và vùng cử chỉ. */
+  --edge-top: max(24px, env(safe-area-inset-top));
+  --edge-right: max(24px, env(safe-area-inset-right));
+  --edge-bottom: max(24px, env(safe-area-inset-bottom));
+  --edge-left: max(24px, env(safe-area-inset-left));
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--text-body) / 1.4 var(--font);
+}

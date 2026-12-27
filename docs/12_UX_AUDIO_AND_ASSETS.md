@@ -17,6 +17,8 @@
 
 ## 3. Design tokens [GIẢ ĐỊNH, chốt cùng Q-04]
 
+Trong code: `src/ui/tokens.css`. Đổi giá trị thì sửa cả hai nơi.
+
 | Token | Giá trị đề xuất |
 |---|---|
 | Nền | Kem ấm `#FFF8EC` |

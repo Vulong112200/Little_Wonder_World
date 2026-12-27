@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { text } from "../content";
+import { BigButton, Card, IconButton, ScreenFrame } from "../ui";
 import { armBackButton, onBackButton } from "./backButton";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { backTarget, type Screen } from "./navigation";
@@ -36,10 +37,10 @@ export function App() {
   return (
     <ErrorBoundary key={screen} onRetry={() => setScreen("world")}>
       {screen === "start" && (
-        <main className={styles.screen}>
+        <ScreenFrame>
           <h1>{text["start.title"]}</h1>
-          <button onClick={start}>{text["start.play"]}</button>
-        </main>
+          <BigButton onClick={start}>{text["start.play"]}</BigButton>
+        </ScreenFrame>
       )}
       {screen === "world" && (
         <main className={styles.world}>
@@ -47,14 +48,18 @@ export function App() {
           <svg className={styles.scene} viewBox="0 0 1600 900" aria-hidden="true">
             <rect width="1600" height="900" fill="#cfe8c4" />
           </svg>
-          <button className={styles.pause} onClick={() => setScreen("pause")}>{text["world.pause"]}</button>
+          <div className={styles.pause}>
+            <IconButton icon="pause" label={text["world.pause"]} onClick={() => setScreen("pause")} />
+          </div>
         </main>
       )}
       {screen === "pause" && (
-        <main className={styles.screen}>
-          <h1>{text["pause.title"]}</h1>
-          <button onClick={() => setScreen("world")}>{text["pause.resume"]}</button>
-        </main>
+        <ScreenFrame>
+          <Card>
+            <h1>{text["pause.title"]}</h1>
+            <BigButton onClick={() => setScreen("world")}>{text["pause.resume"]}</BigButton>
+          </Card>
+        </ScreenFrame>
       )}
     </ErrorBoundary>
   );

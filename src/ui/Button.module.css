@@ -1,0 +1,49 @@
+.big,
+.icon {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--motion-fast) ease-out;
+}
+
+.big {
+  min-width: var(--tap-main);
+  min-height: var(--tap-main);
+  padding: var(--gap) 40px;
+  font: 700 var(--text-button) / 1.2 var(--font);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+}
+
+.icon svg {
+  width: 40px;
+  height: 40px;
+  fill: currentColor;
+}
+
+.big:active,
+.icon:active {
+  transform: scale(0.94);
+}
+
+.big:focus-visible,
+.icon:focus-visible {
+  outline: 4px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .big,
+  .icon {
+    transition: none;
+  }
+}

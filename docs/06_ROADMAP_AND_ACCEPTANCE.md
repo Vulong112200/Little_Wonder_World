@@ -5,8 +5,8 @@
 ## Trạng thái
 
 - **Phase hiện tại:** 1. Tài liệu đã duyệt; P0-05 còn mở vì Q-01, Q-02 chưa trả lời (Q-02 chặn P1-08, Q-01 chặn Phase 2).
-- **Task kế tiếp:** P1-05.
-- **Code:** khung app có Bắt đầu, thế giới trống với khung cảnh 16:9 co giãn, Tạm dừng, nút Back, màn hình lỗi; ranh giới module được lint chặn. Bố cục ngang/dọc mới kiểm tra trên Edge headless; nút Back, xoay máy và safe area **chưa thử trên Android thật** (thử cùng P1-08).
+- **Task kế tiếp:** P1-06.
+- **Code:** khung app có Bắt đầu, thế giới trống với khung cảnh 16:9 co giãn, Tạm dừng, nút Back, màn hình lỗi; token và bốn component trong `src/ui` (font hệ thống tạm, chờ font local được duyệt); ranh giới module được lint chặn. Bố cục ngang/dọc mới kiểm tra trên Edge headless; nút Back, xoay máy và safe area **chưa thử trên Android thật** (thử cùng P1-08).
 - **Cập nhật:** 2026-12-27
 
 Ký hiệu: `[ ]` chưa làm · `[x]` xong · 🔐 cần chủ dự án duyệt trước khi làm · 📱 cần tablet thật.
@@ -67,7 +67,7 @@ Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
 - [x] P1-02 Ranh giới import bằng ESLint, script kiểm tra
 - [x] P1-03 Shell: điều hướng, error boundary, nút Back, xuống nền/quay lại
 - [x] P1-04 Viewport landscape/portrait, khung 1600 × 900
-- [ ] P1-05 Token và `BigButton`, `IconButton`, `Card`, `ScreenFrame`
+- [x] P1-05 Token và `BigButton`, `IconButton`, `Card`, `ScreenFrame`
 - [ ] P1-06 `persistence`: load/save/backup/validate/migrate + test
 - [ ] P1-07 `audio`: speak, replay, SFX, music, ba âm lượng, tạm dừng + test
 - [ ] P1-08 🔐📱 PWA: manifest, precache, CSP; cài và chạy ở chế độ máy bay (theo Q-02)
