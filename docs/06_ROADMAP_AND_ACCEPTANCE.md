@@ -5,7 +5,7 @@
 ## Trạng thái
 
 - **Phase hiện tại:** code đã tới hết Phase 5 theo DEC-016; gate từ Phase 0 vẫn mở. P0-05 chờ duyệt tài liệu; P1-08 chờ thử APK ở chế độ máy bay (DEC-018).
-- **Task kế tiếp:** P2-09, còn chỉ số chạm → phản hồi chưa đạt.
+- **Task kế tiếp:** phần tự động hóa được của Phase 7 đã xong; còn P6-06 và các việc cần người.
 - **Code:** bốn khu, bốn mini-game (ba mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, audio (chưa có giọng, đang hiện phụ đề), APK bọc web (DEC-018). Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
@@ -94,7 +94,7 @@ Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
 - [x] P2-06 NPC, bong bóng thoại, phản ứng của vật
 - [x] P2-07 Lối đi và chuyển khu, giữ vị trí
 - [x] P2-08 Hướng dẫn lần đầu, gợi ý nhẹ, giảm chuyển động
-- [ ] P2-09 🔐📱 Cảnh đo 15 vật, đo theo ADR-0001, ghi kết luận *(chốt ngưỡng trước khi đo). Đã đo hai lần, số ở ADR-0001; chưa kết luận*
+- [x] P2-09 🔐📱 Cảnh đo 15 vật, đo theo ADR-0001, ghi kết luận *(chốt ngưỡng trước khi đo). Đạt đủ ngưỡng trong APK, là bản bé dùng; kết luận ở ADR-0001*
 - [ ] P2-10 🔐📱 Bé chơi thử có người lớn
 
 **Rủi ro:** SVG nặng; bé không hiểu chạm-để-đi; chờ nhân vật đi quá lâu.
@@ -195,10 +195,10 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 **Phụ thuộc:** Phase 6.
 
 - [ ] P7-01 📱 Chạy hết danh sách thiết bị ở [13 §5](13_SAFETY_AND_TESTING.md)
-- [ ] P7-02 📱 Thử cập nhật phiên bản và migration
-- [ ] P7-03 📱 Thử phục hồi: save hỏng, hết chỗ, tắt giữa lúc ghi. *Save hỏng và force-stop đã đạt trên bản APK; còn hết chỗ và tắt giữa lúc ghi*
-- [ ] P7-04 Kiểm tra riêng tư: tab Network, CSP, quyền
-- [ ] P7-05 Hướng dẫn cài, cập nhật, ghim ứng dụng cho phụ huynh
+- [ ] P7-02 📱 Thử cập nhật phiên bản và migration. *Cài đè bản phát hành giữ nguyên toàn bộ save. Chưa có schema 2 nên migration mới có unit test*
+- [ ] P7-03 📱 Thử phục hồi: save hỏng, hết chỗ, tắt giữa lúc ghi. *Save hỏng và force-stop đã đạt trên bản APK; tắt quanh lúc đang ghi 6 lần cũng đạt; còn hết chỗ*
+- [x] P7-04 Kiểm tra riêng tư: tab Network, CSP, quyền. *APK không có quyền nào kể cả Internet; không tải gì ngoài app*
+- [x] P7-05 Hướng dẫn cài, cập nhật, ghim ứng dụng cho phụ huynh: [16](16_PARENT_GUIDE.md). *Chưa có phụ huynh nào làm thử theo*
 - [ ] P7-06 🔐 Duyệt phát hành
 
 **Rủi ro:** mất khóa ký nên không cập nhật được; gỡ app làm mất tiến độ.

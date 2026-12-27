@@ -40,6 +40,7 @@ Lý do và lịch sử: [Decision Log](docs/08_DECISION_LOG.md).
 | UX, design system, audio, bản địa hóa, asset | [12](docs/12_UX_AUDIO_AND_ASSETS.md) |
 | Riêng tư, an toàn, kiểm thử | [13](docs/13_SAFETY_AND_TESTING.md) |
 | Ma trận truy vết | [14](docs/14_TRACEABILITY.md) |
+| Hướng dẫn cài và dùng cho phụ huynh | [16](docs/16_PARENT_GUIDE.md) |
 | Tổng kết chuyển đổi | [15](docs/15_MIGRATION_SUMMARY.md) |
 | Hồ sơ kiến trúc | [ADR-0001: công nghệ vẽ](docs/adr/0001-adventure-rendering.md) |
 

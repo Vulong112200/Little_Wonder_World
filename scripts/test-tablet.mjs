@@ -1,6 +1,8 @@
-// Kiểm tra app thật trên tablet (docs/13 §5). Cần: npm run build:apk -- --debug, adb install, tablet mở khóa.
+// Kiểm tra app thật trên tablet (docs/13 §5). Cần: npm run build:apk và npm run build:apk -- --debug,
+// cài bản debug bằng adb install -r, tablet mở khóa.
 //   node scripts/test-tablet.mjs
 // Xóa tiến độ của BẢN DEBUG trên tablet lúc bắt đầu.
+import { existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { setTimeout as sleep } from "node:timers/promises";
 import { adb, APP, isInFront, key, openApp, release, stopApp } from "./tablet.mjs";
@@ -14,7 +16,8 @@ try {
   await page.sees("Chào con!");
   assert.equal(await page.evaluate("fetch('https://example.com/').then(() => true, () => false)"), false);
   assert.ok(!adb("shell", "dumpsys", "package", APP).includes("android.permission.INTERNET"));
-  check("mở app, không có quyền Internet");
+  assert.deepEqual(await page.evaluate("performance.getEntriesByType('resource').map((e) => e.name).filter((name) => !name.startsWith(location.origin))"), []);
+  check("mở app, không có quyền Internet, không gọi ra ngoài");
 
   await page.tap("Chậu hoa");
   await page.sees("Bông hoa nở rồi!");
@@ -63,6 +66,39 @@ try {
   check("bản lưu hỏng: phục hồi từ bản dự phòng");
 
   assert.deepEqual(page.errors, []);
+
+  // Tắt app ngay lúc đang ghi: mỗi lần đổi khu ghi một lần, giết ở các thời điểm lệch nhau quanh lúc ghi.
+  const kept = (await page.readSave()).rewards;
+  for (let i = 0; i < 6; i++) {
+    const home = await page.has("Về sân nhà");
+    await page.tap(home ? "Về sân nhà" : "Sang Vườn Cà Rốt");
+    await page.appears(home ? "Sang Vườn Cà Rốt" : "Về sân nhà");
+    await sleep(i * 6);
+    stopApp();
+    page = await openApp();
+    await page.appears("Bắt đầu");
+    assert.deepEqual((await page.readSave()).rewards, kept);
+    await page.tap("Bắt đầu");
+    await page.appears("Thư viện");
+  }
+  check("tắt app quanh lúc đang ghi 6 lần: tiến độ còn nguyên");
+
+  const [releaseApk, debugApk] = ["", "-debug"].map((kind) => `build/apk/little-wonder-world${kind}.apk`);
+  assert.ok(existsSync(releaseApk) && existsSync(debugApk), "cần build cả hai bản APK");
+  const beforeUpdate = await page.readSave();
+  await sleep(500);
+  stopApp();
+  adb("install", "-r", releaseApk);
+  adb("shell", "am", "start", "-W", "-n", `${APP}/.MainActivity`);
+  await sleep(2500);
+  assert.ok(isInFront());
+  stopApp();
+  adb("install", "-r", debugApk); // bản phát hành không cho đọc save, nên cài lại bản debug để so
+  page = await openApp();
+  await page.appears("Bắt đầu");
+  assert.ok(beforeUpdate.rewards.stickerIds.length > 0);
+  assert.deepEqual(await page.readSave(), beforeUpdate);
+  check("cài đè bản phát hành: mở được, tiến độ còn");
   stopApp();
   page = await openApp();
   await page.appears("Bắt đầu");

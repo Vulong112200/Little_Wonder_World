@@ -1,6 +1,6 @@
 # ADR-0001: Công nghệ vẽ Adventure
 
-- **Status:** Accepted cho phạm vi ban đầu. Phần đo thực tế: **có hai lần đo, chưa kết luận**.
+- **Status:** Accepted cho phạm vi ban đầu. Phần đo thực tế: **xong ngày 2026-12-27, giữ nguyên quyết định**.
 - **Ngày:** 2026-12-26
 - **Decision Log:** [DEC-011](../08_DECISION_LOG.md)
 
@@ -76,10 +76,22 @@ Công cụ: `node scripts/measure-tablet.mjs` (bản build thật, tablet nối 
 
 ## Kết luận sau khi đo
 
-**Đề xuất: giữ DOM + SVG/CSS.** Độ mượt đạt với khoảng cách lớn. Chỉ số chạm → phản hồi **chưa đạt trọn**, nên P2-09 chờ chủ dự án duyệt kết luận.
+**Giữ DOM + SVG/CSS.** Trong APK, là bản bé dùng (DEC-018), mọi ngưỡng đều đạt. Trong Chrome, riêng chạm → phản hồi có lần vượt; Chrome không còn là cách cài.
 
-Đo ngày 2026-12-27: Tab A7 (SM-T500), Android 12, Chrome 159, màn 60 Hz; 15 vật, 6 animation. Lần 1 đến 3 bằng `scripts/measure-tablet.mjs`; A và B do một phiên làm việc khác đo, B đọc khung hình thật từ SurfaceFlinger.
+**Đo trong APK** (bản debug, `--app`, 15 vật, 5 animation, 62,5 giây):
+
+| Chỉ số | Kết quả |
+|---|---|
+| Đứng yên / đi | 60 / 60 fps; p95 khi đi 16,8 ms |
+| Frame > 50 ms | 0 |
+| Chạm → phản hồi, 120 sự kiện | giữa 48, tối đa 80 ms |
+| 20 lần đổi khu | 58,6 fps, frame dài nhất 33,5 ms |
+| Bộ nhớ sau 20 lần đổi khu | JS heap 10 MB, không tăng; PSS khoảng 199 MB (app 133 + tiến trình vẽ 66) |
+
+Một lần đo trước đó chỉ có 4 animation (chưa đúng điều kiện): 2 frame > 50 ms, chạm tối đa 96 ms, cũng trong ngưỡng. Bảng ngưỡng ở trên ghi số đo trong Chrome.
+
+**Đo trong Chrome** ngày 2026-12-27: Tab A7 (SM-T500), Android 12, Chrome 159, màn 60 Hz; 15 vật, 6 animation. Lần 1 đến 3 bằng `scripts/measure-tablet.mjs`; A và B do một phiên làm việc khác đo, B đọc khung hình thật từ SurfaceFlinger.
 
 - Lần 1 khựng 850 ms một lần lúc đứng yên. Giả thuyết: do script chèn vật ngay trước khi lấy mẫu. Từ lần 2, script chờ 3 giây rồi mới đo; bốn lần sau không gặp lại. Ngưỡng không đổi.
 - Chạm → phản hồi: JavaScript thường chỉ mất 1 đến 8 ms; cú 184 ms không rõ vật đích, mất 43 ms JavaScript. Trang trống trên cùng máy: giữa 32, tối đa 48 ms. Bỏ filter, nền, gợn chạm hay ẩn các vật đều không đổi trung vị 72 ms, nên chưa tìm ra nguyên nhân. Cảnh không thêm vật nhân bản: 32 lần, tối đa 96 ms.
-- Giới hạn: cú chạm giả lập qua DevTools, chưa gồm độ trễ tấm cảm ứng; chưa đo trong WebView của APK.
+- Giới hạn: cú chạm giả lập qua DevTools, chưa gồm độ trễ tấm cảm ứng (trong APK, cú chạm đi qua hệ thống Android). Thời gian từ lúc tới nơi đến khi vẽ khu mới chỉ đo trong Chrome.

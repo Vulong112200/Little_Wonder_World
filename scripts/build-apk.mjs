@@ -16,7 +16,7 @@ const androidJar = path.join(sdk, "platforms", latest("platforms"), "android.jar
 const run = (command, ...args) => execFileSync(command, args, { stdio: ["ignore", "ignore", "inherit"] });
 
 const out = path.resolve("build/apk");
-rmSync(out, { recursive: true, force: true });
+for (const old of ["assets", "classes"]) rmSync(path.join(out, old), { recursive: true, force: true }); // giữ lại APK bản kia
 mkdirSync(path.join(out, "classes"), { recursive: true });
 
 await build({ logLevel: "error", build: { outDir: path.join(out, "assets/www"), emptyOutDir: true } });
