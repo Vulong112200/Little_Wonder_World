@@ -41,7 +41,7 @@ const homes = Object.fromEntries([
 
 export const gameText: Record<string, string> = {
   "game.count-carrots": "Đếm cà rốt",
-  "carrots.instruction": "Mình cùng nhổ cà rốt nhé. Chạm vào từng củ nào!",
+  "carrots.instruction": "Mình cùng nhổ cà rốt nhé!",
   "carrots.pick": "Chạm vào từng củ cà rốt nào!",
   "carrots.how-many": "Có mấy củ cà rốt nhỉ?",
   "carrots.recount": "Cùng đếm lại từng củ nào.",

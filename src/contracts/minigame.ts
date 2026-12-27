@@ -26,6 +26,8 @@ export interface MiniGameDefinition extends MiniGameInfo {
 export interface MiniGameProps {
   level: Level;
   paused: boolean;
+  /** Câu hướng dẫn cho lần chơi đầu, kèm làm mẫu; null khi bé đã chơi xong trò này ít nhất một lần. */
+  instructionLineId: string | null;
   audio: AudioPort;
   onRoundComplete: (round: { support: Support }) => void;
   onFinish: () => void;

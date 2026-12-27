@@ -2,7 +2,7 @@ import { useState } from "react";
 import { textOf } from "../../../content";
 import type { MiniGameProps } from "../../../contracts";
 import { Art } from "../../../ui";
-import { dragToTarget, gameStyles as shared, useRounds } from "../../kit";
+import { dragToTarget, gameStyles as shared, HelpHand, useRounds } from "../../kit";
 import { createRounds, isHome, type Round } from "./rules";
 import styles from "./AnimalHomes.module.css";
 
@@ -18,7 +18,9 @@ function HomeRound({ round, game, audio }: { round: Round; game: ReturnType<type
   const waiting = round.animals.filter((id) => !settled[id]);
   // Chỉ còn một bạn thì chọn sẵn: bé chỉ cần chạm vào nhà.
   const selected = waiting.length === 1 ? waiting[0]! : picked;
-  const { help } = game;
+  const { help, showHand } = game;
+  // Chỉ vào một nơi duy nhất, dù con vật ở được nhiều nơi.
+  const pointAt = selected && round.homes.find((home) => isHome(selected, home));
   const helped = selected ?? waiting[0];
 
   function select(id: string) {
@@ -49,6 +51,7 @@ function HomeRound({ round, game, audio }: { round: Round; game: ReturnType<type
           <button key={home} type="button" className={shared.item} data-target={home} aria-label={textOf(`homes.place.${home}`)}
             data-help={helped && isHome(helped, home) ? help : undefined} onClick={() => goHome(selected, home)}>
             <Art id={home} />
+            <HelpHand show={showHand && home === pointAt} />
             <span className={styles.guests}>
               {round.animals.filter((id) => settled[id] === home).map((id) => <Art key={id} id={id} />)}
             </span>
@@ -58,8 +61,9 @@ function HomeRound({ round, game, audio }: { round: Round; game: ReturnType<type
       <div className={`${shared.row} ${styles.animals}`}>
         {waiting.map((id) => (
           <button key={id} type="button" className={`${shared.item} ${shared.drag}`} data-piece={id} aria-label={textOf(`homes.animal.${id}`)}
-            aria-pressed={selected === id} onClick={() => select(id)} {...dragToTarget(() => select(id), (home) => goHome(id, home))}>
+            aria-pressed={selected === id} data-help={selected === null && id === waiting[0] ? help : undefined} onClick={() => select(id)} {...dragToTarget(() => select(id), (home) => goHome(id, home))}>
             <Art id={id} />
+            <HelpHand show={showHand && selected === null && id === waiting[0]} />
           </button>
         ))}
       </div>

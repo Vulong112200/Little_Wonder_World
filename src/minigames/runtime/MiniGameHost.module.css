@@ -26,23 +26,6 @@
   padding-bottom: 64px; /* chỗ cho phụ đề */
 }
 
-.intro {
-  display: grid;
-  gap: var(--gap);
-  place-content: center;
-  justify-items: center;
-  text-align: center;
-}
-
-.intro h1 {
-  margin: 0;
-}
-
-.intro svg {
-  width: min(50vw, 36vh);
-  height: min(50vw, 36vh);
-}
-
 .overlay {
   position: absolute;
   inset: 0;

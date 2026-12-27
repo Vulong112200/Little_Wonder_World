@@ -19,6 +19,7 @@ import styles from "./App.module.css";
 interface Session {
   id: string;
   level: Level;
+  firstTime: boolean;
   rewardAssetIds: string[];
 }
 
@@ -137,7 +138,9 @@ export function App() {
   };
 
   const launch = (gameId: string, source: LaunchSource) => {
-    setSession({ id: newSessionId(), level: pickLevel(saveStore.getState().save, gameId), rewardAssetIds: [] });
+    const current = saveStore.getState().save;
+    setSession({ id: newSessionId(), level: pickLevel(current, gameId), firstTime: !current.games[gameId], rewardAssetIds: [] });
+    audio.stopVoice(); // câu của lời mời; trò chơi đọc đề ngay khi hiện
     setScreen({ name: "game", gameId, source });
   };
 
@@ -231,6 +234,7 @@ export function App() {
           definition={findMiniGame(screen.gameId)!}
           level={session.level}
           sessionId={session.id}
+          firstTime={session.firstTime}
           audio={audio}
           exitLabel={text[screen.source.from === "library" ? "library.back" : "world.home"]}
           rewardAssetIds={session.rewardAssetIds}

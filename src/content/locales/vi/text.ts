@@ -58,7 +58,6 @@ export const text = {
   "world.after-exit": "Mình đi chơi tiếp nhé!",
   "invite.play": "Chơi",
   "invite.later": "Để sau",
-  "game.start": "Chơi",
   "game.again": "Chơi lại",
   "game.finished": "Hoan hô! Mình làm xong rồi!",
   "game.reward": "Con có sticker mới!",

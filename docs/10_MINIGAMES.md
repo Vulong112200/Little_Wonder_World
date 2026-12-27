@@ -10,13 +10,11 @@ Mini-game là hoạt động bổ trợ **độc lập** trong sản phẩm mà 
 stateDiagram-v2
   [*] --> Registered: registry nạp lúc build
   Registered --> Launching: Adventure hoặc Library gọi launch
-  Launching --> Intro: nạp code, content, asset
+  Launching --> Playing: nạp code, content, asset
   Launching --> Failed: lỗi nạp
-  Intro --> Playing: bé chạm Chơi
   Playing --> Paused: tạm dừng hoặc app xuống nền
   Paused --> Playing
   Playing --> Finished: đủ số lượt
-  Intro --> Exited: về
   Playing --> Exited: về
   Paused --> Exited: về
   Finished --> Reported: MiniGameResult completed
@@ -37,7 +35,8 @@ stateDiagram-v2
 
 ## 2. Luật chung
 
-- Intro: hình + một câu đọc + làm mẫu ngắn. Bé có thể bỏ qua.
+- Lời mời đã giới thiệu trò, nên chạm **Chơi** là vào thẳng lượt đầu; "Chơi lại" cũng vậy.
+- Lần chơi đầu: đọc câu hướng dẫn, và một bàn tay chỉ từng việc cần làm ở lượt đầu. Bàn tay cũng hiện khi bé cần giúp nhiều. Bé luôn là người chạm.
 - Một mục tiêu mỗi lượt; 2–3 lựa chọn ở mức đầu.
 - Luôn có: nghe lại, tạm dừng, về. Không timer, mạng, điểm.
 - Chỉ cần chạm. Kéo-thả là cách phụ: *chạm vật → chạm đích* luôn tương đương.

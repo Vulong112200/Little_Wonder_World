@@ -33,12 +33,13 @@ describe("mini-game", { concurrency: true }, () => {
     await page.tap("Luống cà rốt");
     await page.tap("Để sau");
     await page.tap("Luống cà rốt");
-    await page.tap("Chơi"); // lời mời
-    await page.tap("Chơi"); // màn giới thiệu
+    await page.tap("Chơi"); // lời mời, rồi vào thẳng trò
+    await page.waitFor("Boolean(document.querySelector('[data-hand]'))", "bàn tay làm mẫu lần đầu");
     await playCarrots(page);
     await page.sees("Con có sticker mới!");
     await page.tap("Chơi lại");
-    await page.tap("Chơi");
+    await page.appears("Củ cà rốt");
+    assert.equal(await page.evaluate("Boolean(document.querySelector('[data-hand]'))"), false, "chơi lại thì không làm mẫu nữa");
     await playCarrots(page);
     assert.equal(await page.evaluate("document.body.innerText.includes('sticker mới')"), false);
     await page.tap("Về làng");
@@ -55,7 +56,6 @@ describe("mini-game", { concurrency: true }, () => {
     const page = await enter({ width: 800, height: 1280 });
     await page.tap("Thư viện");
     await page.tap("Đếm cà rốt");
-    await page.tap("Chơi");
     await page.tap("Chơi");
     await playCarrots(page);
     await page.tap("Về thư viện");
@@ -81,7 +81,6 @@ describe("mini-game", { concurrency: true }, () => {
     assert.equal(await page.has("Ghép hình"), false);
     await page.tap("Đếm cà rốt");
     await page.tap("Chơi");
-    await page.tap("Chơi");
     await page.appears("Giỏ cà rốt"); // chỉ mức vừa mới có nút giỏ
     await page.tap("Về thư viện");
     await page.tap("Về làng");
@@ -101,7 +100,6 @@ describe("mini-game", { concurrency: true }, () => {
     await page.tap("Thư viện");
     await page.tap("Đếm cà rốt");
     await page.evaluate(`(() => { const b = ${page.find("Chơi")}; b.click(); b.click(); b.click(); })()`);
-    await page.tap("Chơi");
     await page.tap("Củ cà rốt");
     await page.tap("Tạm dừng");
     assert.equal(await page.has("Củ cà rốt"), false, "đang tạm dừng thì không chạm được trò chơi");

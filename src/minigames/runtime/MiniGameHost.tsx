@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useImperativeHandle, useState, type ReactNode, type Ref } from "react";
-import { text, textOf } from "../../content";
+import { text } from "../../content";
 import type { AudioPort, Level, MiniGameDefinition, MiniGameResult } from "../../contracts";
 import { Art, BigButton, Card, IconButton, ScreenFrame } from "../../ui";
 import { createSession } from "./session";
@@ -14,6 +14,8 @@ interface Props {
   definition: MiniGameDefinition;
   level: Level;
   sessionId: string;
+  /** Bé chưa chơi xong trò này lần nào: có hướng dẫn và làm mẫu. */
+  firstTime: boolean;
   audio: AudioPort & { replay: () => void };
   /** Nhãn nút về do nơi mở quyết định; trò chơi không biết. */
   exitLabel: string;
@@ -25,12 +27,14 @@ interface Props {
   ref?: Ref<MiniGameHandle>;
 }
 
-/** Vòng đời và khung chung của mọi trò: giới thiệu, chơi, tạm dừng, kết thúc, lỗi. Đổi `sessionId` thì phải đổi `key`. */
-export function MiniGameHost({ definition, level, sessionId, audio, exitLabel, rewardAssetIds, onResult, onReplay, onExit, ref }: Props) {
+/** Vòng đời và khung chung của mọi trò: chơi, tạm dừng, kết thúc, lỗi. Lời mời đã giới thiệu trò nên vào là chơi ngay. Đổi `sessionId` thì phải đổi `key`. */
+export function MiniGameHost({ definition, level, sessionId, firstTime, audio, exitLabel, rewardAssetIds, onResult, onReplay, onExit, ref }: Props) {
   const [session] = useState(() => createSession(sessionId, definition.id, level));
   const [Game] = useState(() => lazy(definition.load));
-  const [phase, setPhase] = useState<"intro" | "playing" | "finished">("intro");
+  const [phase, setPhase] = useState<"playing" | "finished">("playing");
   const [paused, setPaused] = useState(false);
+  // Giữ nguyên trong cả phiên, dù kết quả vừa được lưu.
+  const [instructionLineId] = useState(firstTime ? definition.instructionLineId : null);
 
   const report = (result: MiniGameResult | null) => result && onResult(result);
   const exit = () => {
@@ -38,10 +42,6 @@ export function MiniGameHost({ definition, level, sessionId, audio, exitLabel, r
     onExit();
   };
   useImperativeHandle(ref, () => ({ exit }));
-
-  useEffect(() => {
-    audio.speak(definition.instructionLineId); // nơi gọi lo việc im lặng khi rời trò
-  }, [audio, definition]);
 
   useEffect(() => {
     const onHide = () => document.hidden && setPaused(true);
@@ -53,7 +53,7 @@ export function MiniGameHost({ definition, level, sessionId, audio, exitLabel, r
     report(session.finish());
     setPhase("finished");
     audio.playSfx("sparkle");
-    audio.speak("game.finished");
+    void audio.speak("game.finished");
   };
 
   if (phase === "finished") {
@@ -82,7 +82,6 @@ export function MiniGameHost({ definition, level, sessionId, audio, exitLabel, r
       </Card>
     </ScreenFrame>
   );
-  const showPause = paused && phase === "playing";
 
   return (
     <GameBoundary fallback={sorry}>
@@ -94,20 +93,13 @@ export function MiniGameHost({ definition, level, sessionId, audio, exitLabel, r
             <IconButton icon="pause" label={text["world.pause"]} onClick={() => { audio.stopVoice(); setPaused(true); }} />
           </span>
         </header>
-        {phase === "intro" ? (
-          <div className={styles.intro}>
-            <h1>{textOf(definition.titleId)}</h1>
-            <Art id={definition.thumbnailAssetId} />
-            <BigButton icon="play" onClick={() => { setPaused(false); setPhase("playing"); }}>{text["game.start"]}</BigButton>
-          </div>
-        ) : (
-          <div className={styles.play} inert={showPause}>
-            <Suspense>
-              <Game level={level} paused={showPause} audio={audio} onRoundComplete={session.roundComplete} onFinish={finish} />
-            </Suspense>
-          </div>
-        )}
-        {showPause && (
+        <div className={styles.play} inert={paused}>
+          <Suspense>
+            <Game level={level} paused={paused} instructionLineId={instructionLineId} audio={audio}
+              onRoundComplete={session.roundComplete} onFinish={finish} />
+          </Suspense>
+        </div>
+        {paused && (
           <div className={styles.overlay}>
             <Card>
               <h1>{text["pause.title"]}</h1>

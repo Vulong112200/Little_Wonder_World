@@ -213,9 +213,9 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 Đợt 1, sửa cách dạy của bốn trò:
 - [x] P8-01 Chạm đoán không được tính là tự làm được
 - [x] P8-02 Chỉ ghi kỹ năng thật sự có ở mức vừa chơi
-- [ ] P8-03 Lượt sau chờ đọc xong lời khen
-- [ ] P8-04 Từ lời mời vào thẳng trò, bỏ màn giới thiệu thứ hai
-- [ ] P8-05 Làm mẫu bằng bàn tay ở lần đầu và khi bé cần giúp nhiều
+- [x] P8-03 Lượt sau chờ đọc xong lời khen
+- [x] P8-04 Từ lời mời vào thẳng trò, bỏ màn giới thiệu thứ hai
+- [x] P8-05 Làm mẫu bằng bàn tay ở lần đầu và khi bé cần giúp nhiều
 - [ ] P8-06 Gọi tên hình và tranh, giải thích khi chưa đúng, bỏ chữ mơ hồ
 - [ ] P8-07 Nhân vật và cảnh của khu có mặt trong trò
 

@@ -26,6 +26,7 @@ export interface AudioPlayer extends AudioPort {
 const DUCKING = 0.3;
 const CAPTION_AFTER_VOICE_MS = 1500;
 const CAPTION_PER_LINE_MS = 4000; // khi không có file giọng
+const READ_PER_LINE_MS = 1300; // không có giọng: coi như đọc xong sau chừng này, phụ đề vẫn ở lại
 
 export function createAudioPlayer(backend: AudioBackend, voicePath: (lineId: string) => string | null): AudioPlayer {
   let volume: Volume = { voice: 1, music: 0, sfx: 1 };
@@ -33,6 +34,8 @@ export function createAudioPlayer(backend: AudioBackend, voicePath: (lineId: str
   let caption: readonly string[] | null = null;
   let stopCurrent: (() => void) | null = null;
   let captionTimer: ReturnType<typeof setTimeout> | undefined;
+  let readTimer: ReturnType<typeof setTimeout> | undefined;
+  let waiting: (() => void)[] = [];
   let suspended = false;
   const listeners = new Set<() => void>();
 
@@ -42,7 +45,13 @@ export function createAudioPlayer(backend: AudioBackend, voicePath: (lineId: str
     caption = next;
     listeners.forEach((listener) => listener());
   };
+  const quiet = () => {
+    const done = waiting;
+    waiting = [];
+    done.forEach((resolve) => resolve());
+  };
   const halt = () => {
+    clearTimeout(readTimer);
     stopCurrent?.();
     stopCurrent = null;
   };
@@ -52,33 +61,40 @@ export function createAudioPlayer(backend: AudioBackend, voicePath: (lineId: str
     if (path === undefined) {
       stopCurrent = null;
       captionTimer = setTimeout(() => setCaption(null), CAPTION_AFTER_VOICE_MS);
+      quiet();
     } else {
       stopCurrent = backend.playVoice(path, volume.voice, () => playNext(rest));
     }
     applyMusic();
   }
 
-  function speak(...lineIds: string[]) {
+  function speak(...lineIds: string[]): Promise<void> {
     last = lineIds;
-    if (suspended) return;
+    if (suspended) return Promise.resolve();
+    const done = new Promise<void>((resolve) => waiting.push(resolve));
     halt();
     setCaption(lineIds);
     const paths = lineIds.map(voicePath).filter((path) => path !== null);
     if (paths.length > 0) playNext(paths);
-    else captionTimer = setTimeout(() => setCaption(null), CAPTION_PER_LINE_MS * lineIds.length);
+    else {
+      captionTimer = setTimeout(() => setCaption(null), CAPTION_PER_LINE_MS * lineIds.length);
+      readTimer = setTimeout(quiet, READ_PER_LINE_MS * lineIds.length);
+    }
+    return done;
   }
 
   function stopVoice() {
     halt();
     applyMusic();
     setCaption(null);
+    quiet();
   }
 
   return {
     speak,
     stopVoice,
     replay: () => {
-      if (last.length > 0) speak(...last);
+      if (last.length > 0) void speak(...last);
     },
     playSfx: (id) => {
       if (!suspended && volume.sfx > 0) backend.playSfx(id, volume.sfx);

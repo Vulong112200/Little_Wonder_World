@@ -29,7 +29,6 @@ try {
   await page.tap("Sang Vườn Cà Rốt");
   await page.tap("Luống cà rốt");
   await page.tap("Chơi");
-  await page.tap("Chơi");
   await page.tap("Củ cà rốt");
   key("3");
   await sleep(1200);

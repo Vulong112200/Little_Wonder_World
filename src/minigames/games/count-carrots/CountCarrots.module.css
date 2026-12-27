@@ -30,6 +30,7 @@
 }
 
 .small {
+  position: relative;
   width: max(64px, 11cqmin);
   height: max(64px, 11cqmin);
   padding: 4px;

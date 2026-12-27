@@ -13,7 +13,7 @@ import { createSession } from "./session";
 
 const LEVELS: Level[] = ["intro", "easy", "medium"];
 const REPEAT = Array.from({ length: 40 }, (_, i) => i);
-const audio = { speak() {}, playSfx() {}, stopVoice() {} };
+const audio = { speak: async () => {}, playSfx() {}, stopVoice() {} };
 
 // Hợp đồng chung, tự chạy cho mọi trò trong registry. Chơi hết, thoát, tạm dừng: tests/e2e/minigames.test.mjs.
 describe.each(miniGames)("hợp đồng: $id", (game) => {
@@ -27,13 +27,20 @@ describe.each(miniGames)("hợp đồng: $id", (game) => {
     for (const level of LEVELS) expect(game.skillIds[level].length, level).toBeGreaterThan(0);
   });
 
-  test.each(LEVELS)("render được ở mức %s, mọi nút có nhãn", async (level) => {
+  test.each(LEVELS)("render được ở mức %s, mọi nút có nhãn; chỉ lần đầu có đúng một bàn tay làm mẫu", async (level) => {
     const { default: Game } = await game.load();
-    const stream = await renderToReadableStream(
-      <Suspense><Game level={level} paused={false} audio={audio} onRoundComplete={() => {}} onFinish={() => {}} /></Suspense>,
-      { onError: (error) => { throw error; } },
-    );
-    const html = await new Response(stream).text();
+    const render = async (instructionLineId: string | null) => {
+      const stream = await renderToReadableStream(
+        <Suspense>
+          <Game level={level} paused={false} instructionLineId={instructionLineId} audio={audio} onRoundComplete={() => {}} onFinish={() => {}} />
+        </Suspense>,
+        { onError: (error) => { throw error; } },
+      );
+      return new Response(stream).text();
+    };
+    expect((await render(game.instructionLineId)).match(/data-hand/g)).toHaveLength(1);
+    const html = await render(null);
+    expect(html).not.toContain("data-hand");
     const buttons = html.match(/<button[^>]*>/g) ?? [];
     expect(buttons.length).toBeGreaterThan(0);
     buttons.forEach((button) => expect(button).toMatch(/aria-label="[^"]+"/));

@@ -31,7 +31,6 @@ async function openGame(gameId, level, options) {
   await page.tap("Thư viện");
   await page.tap(GAMES[gameId]);
   await page.tap("Chơi");
-  await page.tap("Chơi");
   return page;
 }
 

@@ -88,3 +88,27 @@
 @keyframes show {
   50% { transform: scale(1.07); }
 }
+
+/* Bàn tay làm mẫu. Hiện sau một nhịp để bé nghe đề trước. */
+.hand {
+  position: absolute;
+  z-index: 4;
+  right: -2cqmin;
+  bottom: -5cqmin;
+  width: 13cqmin;
+  height: 15cqmin;
+  pointer-events: none;
+  animation: point 1.4s ease-in-out 1.2s infinite backwards;
+}
+
+.item .hand svg,
+.hand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes point {
+  0%, 100% { opacity: 0.95; transform: none; }
+  50% { opacity: 0.95; transform: translate(-1cqmin, -4cqmin) scale(0.92); }
+}

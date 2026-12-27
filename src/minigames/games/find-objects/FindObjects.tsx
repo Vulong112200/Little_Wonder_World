@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from "react";
 import { textOf } from "../../../content";
 import type { MiniGameProps } from "../../../contracts";
 import { Art } from "../../../ui";
-import { gameStyles as shared, useRounds } from "../../kit";
+import { gameStyles as shared, HelpHand, useRounds } from "../../kit";
 import { createRounds } from "./rules";
 
 const SIZE = { "--size": "40cqmin" } as CSSProperties;
@@ -24,6 +24,7 @@ export default function FindObjects(props: MiniGameProps) {
           <button key={id} type="button" className={shared.item} data-piece={id} aria-label={textOf(`find.name.${id}`)}
             aria-pressed={game.done && id === target} data-help={id === target ? game.help : undefined} onClick={() => choose(id)}>
             <Art id={id} />
+            <HelpHand show={game.showHand && id === target} />
           </button>
         ))}
       </div>

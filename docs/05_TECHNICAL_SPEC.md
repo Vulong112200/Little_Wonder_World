@@ -230,6 +230,7 @@ interface MiniGameDefinition {
 interface MiniGameProps {
   level: Level;
   paused: boolean;
+  instructionLineId: string | null;                 // chỉ có ở lần chơi đầu, kèm làm mẫu
   audio: AudioPort;                                 // speak, playSfx, stopVoice
   onRoundComplete: (round: { support: Support }) => void;
   onFinish: () => void;
@@ -291,7 +292,7 @@ pickLevel(save: SaveData, gameId: string): Level
 ## 8. Audio, asset, offline
 
 **Audio**
-- `speak(lineId)` dừng câu đang nói rồi phát câu mới. Không bao giờ có hai voice cùng lúc. `replay()` phát lại câu gần nhất.
+- `speak(lineId)` dừng câu đang nói rồi phát câu mới. Không bao giờ có hai voice cùng lúc. Nó trả về Promise xong khi đã yên lặng; mini-game chờ Promise này rồi mới sang lượt, nên lời khen không bị cắt. `replay()` phát lại câu gần nhất.
 - Khi có voice, music giảm âm lượng. Ba âm lượng độc lập.
 - App xuống nền (`visibilitychange`): dừng tất cả.
 - Thiếu file voice: hiện phụ đề ngắn và gợi ý hình, không crash. Không tự dùng TTS (DEC-004).

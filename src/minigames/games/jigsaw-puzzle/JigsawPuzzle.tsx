@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from "react";
 import { textOf } from "../../../content";
 import type { MiniGameProps } from "../../../contracts";
 import { Art } from "../../../ui";
-import { dragToTarget, gameStyles as shared, useRounds } from "../../kit";
+import { dragToTarget, gameStyles as shared, HelpHand, useRounds } from "../../kit";
 import { createRounds, pieceViewBox, type Round } from "./rules";
 import styles from "./JigsawPuzzle.module.css";
 
@@ -23,7 +23,7 @@ function PuzzleRound({ round, sampleBeside, game, audio }: RoundProps) {
   const [placed, setPlaced] = useState<readonly string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const { picture, cols, rows, slots, pieces } = round;
-  const { help } = game;
+  const { help, showHand } = game;
   const firstLeft = pieces.find((id) => !placed.includes(id));
 
   function select(id: string) {
@@ -65,6 +65,7 @@ function PuzzleRound({ round, sampleBeside, game, audio }: RoundProps) {
                 onClick={() => place(selected, slot)}>
                 {/* Bóng hình: hình cơ bản luôn có; tranh ở mức easy có mẫu mờ, mức medium để mẫu bên cạnh. */}
                 {(filled || !picture || !sampleBeside) && <span className={filled ? styles.full : styles.shadow}>{pieceArt(slot)}</span>}
+                <HelpHand show={showHand && selected === slot} />
               </button>
             );
           })}
@@ -78,6 +79,7 @@ function PuzzleRound({ round, sampleBeside, game, audio }: RoundProps) {
             aria-pressed={selected === id} data-help={selected === null && id === firstLeft ? help : undefined}
             onClick={() => select(id)} {...dragToTarget(() => select(id), (slot) => place(id, slot))}>
             {pieceArt(id)}
+            <HelpHand show={showHand && selected === null && id === firstLeft} />
           </button>
         ))}
       </div>

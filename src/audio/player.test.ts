@@ -75,6 +75,32 @@ test("ba âm lượng độc lập, SFX tắt thì không phát", () => {
   expect(log).toEqual(["pop@0.6", "a@0.8"]);
 });
 
+test("speak báo xong khi thật sự yên lặng: chờ đủ mọi câu, kể cả câu chen vào; bị dừng cũng báo", async () => {
+  const { player, finish } = setup();
+  const done = vi.fn();
+  void player.speak("a", "b").then(done);
+  finish();
+  await vi.advanceTimersByTimeAsync(10_000);
+  expect(done).not.toHaveBeenCalled(); // còn câu b
+  player.replay();
+  await vi.advanceTimersByTimeAsync(0);
+  expect(done).not.toHaveBeenCalled(); // bé bấm nghe lại
+  finish();
+  finish();
+  await vi.advanceTimersByTimeAsync(0);
+  expect(done).toHaveBeenCalledTimes(1);
+
+  void player.speak("a").then(done);
+  player.stopVoice();
+  await vi.advanceTimersByTimeAsync(0);
+  expect(done).toHaveBeenCalledTimes(2);
+
+  void player.speak("missing").then(done);
+  await vi.advanceTimersByTimeAsync(1300);
+  expect(done).toHaveBeenCalledTimes(3);
+  expect(player.getCaption()).toEqual(["missing"]);
+});
+
 test("xuống nền thì dừng hết và im lặng cho tới khi quay lại; nghe lại vẫn được", () => {
   const { player, playing, log } = setup();
   player.speak("a");
