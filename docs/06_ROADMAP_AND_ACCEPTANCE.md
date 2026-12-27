@@ -5,7 +5,7 @@
 ## Trạng thái
 
 - **Phase hiện tại:** code đã tới hết Phase 5 theo DEC-016; gate từ Phase 0 vẫn mở. P0-05 chờ duyệt tài liệu; P1-08 chờ thử APK ở chế độ máy bay (DEC-018).
-- **Task kế tiếp:** phần tự động hóa được của Phase 7 đã xong; còn P6-06 và các việc cần người.
+- **Task kế tiếp:** mọi việc còn lại cần người: chọn giọng (Q-03), duyệt hình (Q-04), bé chơi thử (P2-10), và kiểm tra tay trên tablet (P1-08, P7-01).
 - **Code:** bốn khu, bốn mini-game (ba mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, audio (chưa có giọng, đang hiện phụ đề), APK bọc web (DEC-018). Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
@@ -180,7 +180,7 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 - [ ] P6-03 Thu, xử lý toàn bộ câu thoại
 - [ ] P6-04 Hình chính thức bốn khu, nhân vật, bốn trò
 - [ ] P6-05 SFX, nhạc, animation
-- [ ] P6-06 Rà soát accessibility
+- [x] P6-06 Rà soát accessibility theo [12 §4](12_UX_AUDIO_AND_ASSETS.md). *Đạt với hình tạm; chưa thử TalkBack. Đổi hình chính thức ở P6-04 thì xem lại tương phản*
 - [ ] P6-07 🔐 Rà soát nội dung, license
 - [ ] P6-08 📱 Chơi thử lần hai, chỉnh sửa
 
