@@ -66,6 +66,36 @@ describe("mini-game", { concurrency: true }, () => {
     assert.deepEqual(page.errors, []);
   });
 
+  test("phụ huynh ẩn trò, khóa mức, xem hoạt động; nhắc nghỉ chỉ hiện sau khi xong việc", async () => {
+    const page = await enter();
+    await page.tap("Tạm dừng");
+    await page.hold("Người lớn: giữ 3 giây", 3200);
+    await page.tap("Cài đặt");
+    await page.sees("Chưa có hoạt động nào.");
+    const set = (label, selector, change) => page.evaluate(`(() => { const box = [...document.querySelectorAll('fieldset')].find((f) => f.textContent.includes(${JSON.stringify(label)})); const e = box.querySelector(${JSON.stringify(selector)}); ${change} })()`);
+    await set("Ghép hình", "input", "e.click()");
+    await set("Đếm cà rốt", "select", "Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(e, 'medium'); e.dispatchEvent(new Event('change', { bubbles: true }))");
+    await page.tap("Về làng");
+    await page.tap("Thư viện");
+    await page.appears("Đếm cà rốt");
+    assert.equal(await page.has("Ghép hình"), false);
+    await page.tap("Đếm cà rốt");
+    await page.tap("Chơi");
+    await page.tap("Chơi");
+    await page.appears("Giỏ cà rốt"); // chỉ mức vừa mới có nút giỏ
+    await page.tap("Về thư viện");
+    await page.tap("Về làng");
+
+    await page.evaluate("window.realNow = Date.now; Date.now = () => window.realNow() + 16 * 60000");
+    await page.tap("Chậu hoa");
+    await page.sees("Bông hoa nở rồi!"); // đang chơi thì không cắt ngang
+    await page.tap("Sang Vườn Cà Rốt");
+    await page.sees("Mình nghỉ một chút nhé!");
+    await page.tap("Chơi thêm");
+    await page.appears("Bác Gấu");
+    assert.deepEqual(page.errors, []);
+  });
+
   test("thoát giữa chừng từ cả hai lối vào, kể cả bằng nút Back; chạm liên tục chỉ mở một phiên", async () => {
     const page = await enter();
     await page.tap("Thư viện");

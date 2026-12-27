@@ -76,6 +76,29 @@
   accent-color: var(--color-action);
 }
 
+.field input[type="checkbox"] {
+  width: 32px;
+  height: 32px;
+  accent-color: var(--color-action);
+}
+
+.section p {
+  margin: 0;
+}
+
+.game {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 4px 16px;
+  border: 2px solid #d8cdbb;
+  border-radius: 12px;
+}
+
+.game legend {
+  font-weight: 700;
+}
+
 .hold {
   min-height: var(--tap-min);
   padding: 12px 28px;

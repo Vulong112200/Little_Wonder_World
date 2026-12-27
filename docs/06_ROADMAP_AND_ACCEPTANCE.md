@@ -5,7 +5,7 @@
 ## Trạng thái
 
 - **Phase hiện tại:** 2. Q-01 đã trả lời (Tab A7); Q-02 đã trả lời (PWA, DEC-017). P0-05 chờ duyệt tài liệu; P1-08 chờ bật GitHub Pages và thử trên tablet.
-- **Task kế tiếp:** P5-06. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
+- **Task kế tiếp:** APK (DEC-017), rồi đo trên tablet. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
 - **Code:** bốn khu đi lại được bằng chạm, NPC, vật phản ứng, gợi ý nhẹ, hướng dẫn lần đầu; lưu tiến độ, audio (chưa có giọng, đang hiện phụ đề), Parent Mode cơ bản, PWA. Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
@@ -157,10 +157,10 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 - [x] P5-01 Trạng thái kỹ năng + test
 - [x] P5-02 `pickLevel` và khóa mức + test
 - [x] P5-03 Luật phần thưởng, chống trùng + test
-- [ ] P5-04 Tủ sticker, sticker khám phá
-- [ ] P5-05 Dấu ấn và câu thoại theo tiến trình ở bốn khu
-- [ ] P5-06 Parent Mode: hoạt động gần đây, ẩn trò, khóa mức, nhắc nghỉ
-- [ ] P5-07 Migration save nếu cấu trúc đổi
+- [x] P5-04 Tủ sticker, sticker khám phá
+- [x] P5-05 Dấu ấn và câu thoại theo tiến trình ở bốn khu
+- [x] P5-06 Parent Mode: hoạt động gần đây, ẩn trò, khóa mức, nhắc nghỉ
+- [x] P5-07 Migration save nếu cấu trúc đổi. *Cấu trúc không đổi, vẫn version 1; cơ chế migrate đã có test*
 
 **Rủi ro:** phần thưởng thành áp lực; số liệu bị hiểu là đánh giá trẻ.
 **Kiểm thử:** unit `applyResult`; E2E luồng 2, 6, 7.

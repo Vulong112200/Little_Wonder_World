@@ -1,7 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { text } from "../content";
-import type { AppSettings, SaveData } from "../contracts";
+import { text, textOf } from "../content";
+import type { AppSettings, Level, MiniGameInfo, SaveData } from "../contracts";
 import styles from "./Parent.module.css";
+
+const BREAKS = [10, 15, 20, 30];
 
 export interface DeviceStatus {
   saveMessage: string;
@@ -11,6 +13,7 @@ export interface DeviceStatus {
 
 interface Props {
   save: SaveData;
+  games: MiniGameInfo[];
   getStatus: () => Promise<DeviceStatus>;
   onSettings: (settings: AppSettings) => void;
   onReset: () => void;
@@ -33,7 +36,7 @@ export function ParentMode(props: Props) {
   );
 }
 
-function Settings({ save, getStatus, onSettings, onReset, onClose }: Props) {
+function Settings({ save, games, getStatus, onSettings, onReset, onClose }: Props) {
   const { settings } = save;
   const change = (part: Partial<AppSettings>) => onSettings({ ...settings, ...part });
 
@@ -69,6 +72,40 @@ function Settings({ save, getStatus, onSettings, onReset, onClose }: Props) {
             <option value="false">{text["parent.motion.off"]}</option>
           </select>
         </label>
+        <label className={styles.field}>
+          {text["parent.break"]}
+          <select
+            value={String(settings.breakReminderMinutes)}
+            onChange={(event) => change({ breakReminderMinutes: JSON.parse(event.target.value) as number | null })}
+          >
+            {BREAKS.map((minutes) => (
+              <option key={minutes} value={minutes}>{`${minutes} ${text["parent.break.minutes"]}`}</option>
+            ))}
+            <option value="null">{text["parent.break.off"]}</option>
+          </select>
+        </label>
+      </Section>
+
+      <Section title={text["parent.games"]}>
+        <p>{text["parent.games.help"]}</p>
+        {games.map(({ id, titleId }) => (
+          <GameSettings key={id} id={id} title={textOf(titleId)} settings={settings} onChange={change} />
+        ))}
+      </Section>
+
+      <Section title={text["parent.recent"]}>
+        {save.recentSessions.length === 0 ? <p>{text["parent.recent.none"]}</p> : (
+          <>
+            <p>{text["parent.recent.note"]}</p>
+            <ul>
+              {save.recentSessions.map(({ sessionId, gameId, day, outcome }) => {
+                const game = games.find(({ id }) => id === gameId);
+                // Trò không còn trong content: bỏ qua, save vẫn giữ.
+                return game && <li key={sessionId}>{`${formatDay(day)}: ${textOf(game.titleId)}, ${text[`parent.recent.${outcome}`]}`}</li>;
+              })}
+            </ul>
+          </>
+        )}
       </Section>
 
       <Section title={text["parent.data"]}>
@@ -79,6 +116,46 @@ function Settings({ save, getStatus, onSettings, onReset, onClose }: Props) {
     </main>
   );
 }
+
+interface GameSettingsProps {
+  id: string;
+  title: string;
+  settings: AppSettings;
+  onChange: (part: Partial<AppSettings>) => void;
+}
+
+function GameSettings({ id, title, settings, onChange }: GameSettingsProps) {
+  const { hiddenGameIds, lockedLevel } = settings;
+  const lock = (value: string) => {
+    const others = { ...lockedLevel };
+    delete others[id];
+    onChange({ lockedLevel: value === "auto" ? others : { ...others, [id]: value as Level } });
+  };
+  return (
+    <fieldset className={styles.game}>
+      <legend>{title}</legend>
+      <label className={styles.field}>
+        {text["parent.level"]}
+        <select value={lockedLevel[id] ?? "auto"} onChange={(event) => lock(event.target.value)}>
+          {(["auto", "intro", "easy", "medium"] as const).map((level) => (
+            <option key={level} value={level}>{text[`parent.level.${level}`]}</option>
+          ))}
+        </select>
+      </label>
+      <label className={styles.field}>
+        {text["parent.show"]}
+        <input
+          type="checkbox"
+          checked={!hiddenGameIds.includes(id)}
+          onChange={(event) =>
+            onChange({ hiddenGameIds: event.target.checked ? hiddenGameIds.filter((other) => other !== id) : [...hiddenGameIds, id] })}
+        />
+      </label>
+    </fieldset>
+  );
+}
+
+const formatDay = (day: string) => day.split("-").reverse().join("/");
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (

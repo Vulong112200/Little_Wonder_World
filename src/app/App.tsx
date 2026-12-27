@@ -276,6 +276,7 @@ export function App() {
       {screen.name === "parent" && (
         <ParentMode
           save={save}
+          games={miniGames}
           getStatus={getDeviceStatus}
           onSettings={(settings) => saveStore.update((current) => ({ ...current, settings }))}
           onReset={reset}
