@@ -21,7 +21,7 @@ try {
     window.frames = []; let last = 0;
     requestAnimationFrame(function tick(t) { if (last) frames.push(t - last); last = t; requestAnimationFrame(tick); });
     window.latency = [];
-    new PerformanceObserver((l) => l.getEntries().forEach((e) => ['pointerdown', 'click'].includes(e.name) && latency.push(e.duration))).observe({ type: 'event', durationThreshold: 16 });
+    new PerformanceObserver((l) => l.getEntries().forEach((e) => ['pointerdown', 'click'].includes(e.name) && latency.push({ tới: e.target?.getAttribute?.('aria-label') ?? e.target?.tagName, loại: e.name, tổng: e.duration, chờ: Math.round(e.processingStart - e.startTime), xửLý: Math.round(e.processingEnd - e.processingStart), vẽ: Math.round(e.startTime + e.duration - e.processingEnd) }))).observe({ type: 'event', durationThreshold: 16 });
     // Thêm vật cho đủ 15 và đủ 5 animation môi trường, bằng bản sao thật của các vật trong cảnh.
     window.fill = () => {
       const all = [...document.querySelectorAll('[aria-label]')].filter((b) => b.hasAttribute('style'));
@@ -46,10 +46,10 @@ try {
 
   const animations = await page.evaluate("fill()");
   await sleep(3000); // chèn vật hàng loạt làm khựng một lần, không phải lỗi của cảnh
-  const idle = await sample(() => sleep(8000));
+  const idle = await sample(() => sleep(5000));
   const walking = await sample(async () => {
     // Chạm qua lại hai bên sân, luôn đổi đích trước khi tới nơi.
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 44; i++) {
       await page.tapScene(i % 2 ? 0.15 : 0.85, 0.8 + (i % 3) * 0.05);
       await sleep(900);
     }
@@ -72,7 +72,8 @@ try {
   const latency = await page.evaluate("latency");
   console.log(JSON.stringify({
     size, animations, idle, walking, "20 lần đổi khu": changing, "bộ nhớ trước": before, "bộ nhớ sau": await heap(),
-    "chạm -> vẽ (ms)": { lần: latency.length, max: Math.max(0, ...latency) }, lỗi: page.errors,
+    "khung>50ms cả buổi": idle["khung>50ms"] + walking["khung>50ms"] + changing["khung>50ms"],
+    "chạm -> vẽ (ms)": { lần: latency.length, giữa: latency.map((e) => e.tổng).sort((a, b) => a - b)[latency.length >> 1], "vượt 100": latency.filter((e) => e.tổng > 100).length, "chậm nhất": latency.sort((a, b) => b.tổng - a.tổng).slice(0, 8).map((e) => JSON.stringify(e)) }, lỗi: page.errors,
   }, null, 1));
 } finally {
   await page?.closeTab();

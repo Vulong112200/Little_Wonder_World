@@ -50,13 +50,13 @@ Thiết bị thật, bản build production. Ghi thông số máy **trước khi
 
 | Chỉ số | Ngưỡng đề xuất | Kết quả |
 |---|---|---|
-| FPS trung bình khi đứng yên | ≥ 55 (màn 60 Hz) | lần 1: 53,5 (**không đạt**); lần 2: 60 |
-| FPS trung bình khi nhân vật đi | ≥ 50 | 59,9; 60 |
-| Frame time p95 khi đi | ≤ 25 ms | 16,8 ms cả hai lần |
-| Frame > 50 ms trong 60 giây chơi | ≤ 3 | chưa đo đủ 60 giây |
-| Chạm → phản hồi nhìn thấy | ≤ 100 ms | lần 1: tối đa 1008 ms; lần 2: tối đa 184 ms (**không đạt**) |
-| Chuyển khu (asset đã cache) | ≤ 500 ms, không khựng thấy rõ | chưa đo riêng thời gian; 20 lần đổi khu: 57,6 và 58,2 fps, 1 frame > 50 ms mỗi lần đo |
-| Bộ nhớ sau 20 lần đổi khu | Không tăng liên tục; ≤ 250 MB | JS heap 10 MB, không tăng; chưa đo tổng bộ nhớ |
+| FPS trung bình khi đứng yên | ≥ 55 (màn 60 Hz) | lần 1: 53,5 (**không đạt**, xem dưới); lần 2, 3, A: 60; B: 59,9 |
+| FPS trung bình khi nhân vật đi | ≥ 50 | 59,8 đến 60 ở cả năm lần |
+| Frame time p95 khi đi | ≤ 25 ms | 16,8 ms; B: 17,1 ms |
+| Frame > 50 ms trong 60 giây chơi | ≤ 3 | lần 3: 1 trong 63,7 giây |
+| Chạm → phản hồi nhìn thấy | ≤ 100 ms | giữa 72 đến 80 ms, nhưng **có lần vượt**: lần 3 là 13/129 lần, tối đa 184; A tối đa 112; B tối đa 104 |
+| Chuyển khu (asset đã cache) | ≤ 500 ms, không khựng thấy rõ | A: từ lúc tới nơi đến khi vẽ khu mới, giữa 28 ms, tối đa 53 ms |
+| Bộ nhớ sau 20 lần đổi khu | Không tăng liên tục; ≤ 250 MB | JS heap không tăng (10 MB; A: 2,3 MB); **chưa đo tổng RAM** |
 
 Công cụ: `node scripts/measure-tablet.mjs` (bản build thật, tablet nối USB). Ngoài ra có thể dùng Chrome DevTools qua USB debugging (Performance, Memory) và quay chậm màn hình cho độ trễ chạm.
 
@@ -76,8 +76,10 @@ Công cụ: `node scripts/measure-tablet.mjs` (bản build thật, tablet nối 
 
 ## Kết luận sau khi đo
 
-**Chưa kết luận.** Đo ngày 2026-12-27 bằng `scripts/measure-tablet.mjs`: Tab A7 (SM-T500), Android 12, Chrome 159, 2000 × 1200 60 Hz; 15 vật, 6 animation.
+**Đề xuất: giữ DOM + SVG/CSS.** Độ mượt đạt với khoảng cách lớn. Chỉ số chạm → phản hồi **chưa đạt trọn**, nên P2-09 chờ chủ dự án duyệt kết luận.
 
-- Lần 1 có một lần khựng 850 ms lúc đứng yên. Giả thuyết: do script chèn vật ngay trước khi lấy mẫu. Vì vậy lần 2 chờ 3 giây (trước là 0,5) rồi mới đo; đây là đổi cách đo, không đổi ngưỡng.
-- Chạm → phản hồi còn vượt ngưỡng. Số tối đa gồm cả cú chạm Bắt đầu; cần tách riêng cú chạm trong thế giới.
-- Còn thiếu: 60 giây chơi liên tục, thời gian chuyển khu, tổng bộ nhớ.
+Đo ngày 2026-12-27: Tab A7 (SM-T500), Android 12, Chrome 159, màn 60 Hz; 15 vật, 6 animation. Lần 1 đến 3 bằng `scripts/measure-tablet.mjs`; A và B do một phiên làm việc khác đo, B đọc khung hình thật từ SurfaceFlinger.
+
+- Lần 1 khựng 850 ms một lần lúc đứng yên. Giả thuyết: do script chèn vật ngay trước khi lấy mẫu. Từ lần 2, script chờ 3 giây rồi mới đo; bốn lần sau không gặp lại. Ngưỡng không đổi.
+- Chạm → phản hồi: JavaScript thường chỉ mất 1 đến 8 ms; cú 184 ms không rõ vật đích, mất 43 ms JavaScript. Trang trống trên cùng máy: giữa 32, tối đa 48 ms. Bỏ filter, nền, gợn chạm hay ẩn các vật đều không đổi trung vị 72 ms, nên chưa tìm ra nguyên nhân. Cảnh không thêm vật nhân bản: 32 lần, tối đa 96 ms.
+- Giới hạn: cú chạm giả lập qua DevTools, chưa gồm độ trễ tấm cảm ứng; chưa đo trong WebView của APK.
