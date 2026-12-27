@@ -4,8 +4,8 @@
 
 ## Trạng thái
 
-- **Phase hiện tại:** 2. Q-01 đã trả lời (Tab A7); P0-05 và P1-08 còn mở vì Q-02 (hosting HTTPS).
-- **Task kế tiếp:** P4-02. P1-08 chờ hosting HTTPS và tablet. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
+- **Phase hiện tại:** 2. Q-01 đã trả lời (Tab A7); Q-02 đã trả lời (PWA, DEC-017). P0-05 chờ duyệt tài liệu; P1-08 chờ bật GitHub Pages và thử trên tablet.
+- **Task kế tiếp:** P4-02. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
 - **Code:** bốn khu đi lại được bằng chạm, NPC, vật phản ứng, gợi ý nhẹ, hướng dẫn lần đầu; lưu tiến độ, audio (chưa có giọng, đang hiện phụ đề), Parent Mode cơ bản, PWA. Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
-- **Thử PWA trên tablet ở Phase 1**, vì cách cài (Q-02) có thể đổi kiến trúc đóng gói.
+- **Thử PWA trên tablet ở Phase 1**, vì cách cài (DEC-017) có thể đổi kiến trúc đóng gói.
 - **Đếm cà rốt ở Phase 3**, vì runtime chỉ được chứng minh khi có một trò thật chạy từ hai lối vào.
 - Lưu cơ bản có từ Phase 1; Phase 5 hoàn thiện luật chứ không làm lại.
 
@@ -70,7 +70,7 @@ Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
 - [x] P1-05 Token và `BigButton`, `IconButton`, `Card`, `ScreenFrame`
 - [x] P1-06 `persistence`: load/save/backup/validate/migrate + test
 - [x] P1-07 `audio`: speak, replay, SFX, music, ba âm lượng, tạm dừng + test
-- [ ] P1-08 🔐📱 PWA: manifest, precache, CSP; cài và chạy ở chế độ máy bay (theo Q-02). *Code đã xong và mở được khi tắt server trên Edge; còn chờ hosting HTTPS và thử trên tablet*
+- [ ] P1-08 🔐📱 PWA: manifest, precache, CSP; cài và chạy ở chế độ máy bay (theo DEC-017). *Code đã xong và mở được khi tắt server trên Edge; workflow `pages.yml` đã có nhưng chưa chạy. Còn chờ bật GitHub Pages, cài và thử trên tablet*
 - [x] P1-09 Khung Parent Mode: vào bằng giữ 3 giây, âm lượng, reset
 
 **Rủi ro:** không có HTTPS để cài; trình duyệt chặn audio trước cú chạm đầu; hệ thống xóa storage.

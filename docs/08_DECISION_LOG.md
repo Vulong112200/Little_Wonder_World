@@ -33,6 +33,7 @@ Mục không có nhãn là đặc tả thiết kế suy ra từ các quyết đ�
 | DEC-014 | Bộ tài liệu chuẩn ở `docs/` | Accepted |
 | DEC-015 | Git và remote GitHub | Accepted |
 | DEC-016 | Làm code liên tục qua các phase, gate thiết bị để mở | Accepted |
+| DEC-017 | Giữ web, cài bằng PWA cho tablet trong nhà | Accepted |
 
 DEC-007 đến DEC-015 được chủ dự án duyệt ngày 2026-12-26.
 
@@ -52,7 +53,7 @@ Nội dung cũ: Little Wonder World là mini-game collection; bé chọn trò t�
 
 - Android tablet là nền tảng ưu tiên; tablet-first, hỗ trợ landscape và portrait.
 - MVP ưu tiên PWA cài từ Chrome Android.
-- Chưa làm APK/native hoặc phát hành Google Play nếu chưa có quyết định riêng (xem Q-02).
+- Chưa làm APK/native hoặc phát hành Google Play nếu chưa có quyết định riêng (xem DEC-017).
 
 ## DEC-003: Learning balance
 
@@ -167,15 +168,40 @@ Dùng git, remote `https://github.com/Vulong112200/Little_Wonder_World.git`, nh�
 
 **Hệ quả:** nếu đo trên tablet không đạt ngưỡng thì phần `adventure/view` có thể phải làm lại sau khi đã có nội dung; ranh giới domain/view giới hạn thiệt hại đó. Không cài thêm package khi chưa được duyệt riêng.
 
+## DEC-017: Giữ web, cài bằng PWA cho tablet trong nhà
+
+**Status:** Accepted   **Ngày:** 2026-12-27
+
+**Quyết định:** game chỉ dùng trên tablet trong nhà. Giữ công nghệ web (DEC-005) và cài bằng PWA từ một địa chỉ static hosting HTTPS chỉ chứa file app. Hosting đầu tiên là GitHub Pages, đưa bản mới lên bằng tay.
+
+**Lý do:** game 2D nhẹ, chỉ chạm, offline, không cần camera, mic, vị trí hay tài khoản, nên lợi thế của native ít có giá trị. Code PWA đã có sẵn. "Viết bằng web" và "phân phối bằng PWA" là hai lựa chọn riêng: đổi cách phân phối không phải viết lại game.
+
+**Phương án khác:**
+- **APK bọc web bằng Capacitor:** không cần hosting, dữ liệu tách khỏi Chrome; thêm dependency, Android SDK, ký và cài lại APK. Là đường lui.
+- **Flutter, Kotlin, Godot, Unity:** phải viết lại; chưa có số đo nào cho thấy cần.
+
+**Xét lại, ưu tiên Capacitor, khi** (cần DEC mới):
+- Chrome trên Tab A7 từ chối `navigator.storage.persist()`.
+- PWA không cài được hoặc không chạy offline ổn định trên Tab A7.
+- Không muốn giữ hosting, hoặc muốn phát hành Google Play.
+
+Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebView cũng dùng Chromium: đi theo gate [ADR-0001](adr/0001-adventure-rendering.md).
+
+**Hệ quả:**
+- Trang game công khai với ai biết link; tiến độ của bé chỉ nằm trên tablet.
+- Save gắn với địa chỉ web và không tự chuyển sang địa chỉ khác hay sang APK. Phải chốt cách cài và địa chỉ trước khi bé chơi lâu dài.
+- P1-08 vẫn mở cho tới khi thử đạt trên tablet thật.
+
 ---
 
 **Q-01 đã trả lời (2026-12-27):** máy chuẩn là Galaxy Tab A7 (SM-T500), Android 12, khoảng 2,8 GB RAM, màn 2000 × 1200 60 Hz, chủ dự án đã kết nối để thử.
+
+**Q-02 đã trả lời (2026-12-27):** PWA qua static hosting HTTPS, xem DEC-017.
 
 ## Câu hỏi mở
 
 | ID | Câu hỏi | Cần trước | Khuyến nghị |
 |---|---|---|---|
-| Q-02 | Cài lên tablet bằng cách nào? PWA cần địa chỉ **HTTPS** để cài và cache offline | P1-08 | (a) Static hosting HTTPS chỉ chứa file app, giữ đúng DEC-002. (b) APK bằng Capacitor cài trực tiếp: không cần host nhưng phải sửa DEC-002/005. Nên bắt đầu với (a) |
 | Q-03 | Giọng nữ vùng miền nào, nguồn thu âm, quyền sử dụng? | P6-01 | Nghe thử 2–3 mẫu trên tablet rồi chọn |
 | Q-04 | Duyệt tên nhân vật, tên khu, phong cách hình, nguồn asset? | P2 dùng hình tạm; chốt trước Phase 6 | Duyệt đề xuất ở [09](09_ADVENTURE_WORLD.md) |
 | Q-06 | Ai rà soát nội dung giáo dục và phát âm? | Trước khi bé dùng bản Phase 6 | Một người lớn thành thạo tiếng Việt, lý tưởng là giáo viên mầm non |
