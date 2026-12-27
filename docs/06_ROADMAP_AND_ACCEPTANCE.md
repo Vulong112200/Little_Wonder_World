@@ -4,9 +4,9 @@
 
 ## Trạng thái
 
-- **Phase hiện tại:** 2. Q-01 đã trả lời (Tab A7); Q-02 đã trả lời (PWA, DEC-017). P0-05 chờ duyệt tài liệu; P1-08 chờ bật GitHub Pages và thử trên tablet.
-- **Task kế tiếp:** P2-09. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
-- **Code:** bốn khu đi lại được bằng chạm, NPC, vật phản ứng, gợi ý nhẹ, hướng dẫn lần đầu; lưu tiến độ, audio (chưa có giọng, đang hiện phụ đề), Parent Mode cơ bản, PWA. Hình là SVG tự vẽ, đang coi là hình tạm.
+- **Phase hiện tại:** code đã tới hết Phase 5 theo DEC-016; gate từ Phase 0 vẫn mở. P0-05 chờ duyệt tài liệu; P1-08 chờ bật GitHub Pages và thử PWA trên tablet.
+- **Task kế tiếp:** P2-09, còn chỉ số chạm → phản hồi chưa đạt.
+- **Code:** bốn khu, bốn mini-game (ba mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, audio (chưa có giọng, đang hiện phụ đề), PWA. Có bản APK thử, **chưa được duyệt** (Q-07). Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
 Ký hiệu: `[ ]` chưa làm · `[x]` xong · 🔐 cần chủ dự án duyệt trước khi làm · 📱 cần tablet thật.
@@ -70,7 +70,7 @@ Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
 - [x] P1-05 Token và `BigButton`, `IconButton`, `Card`, `ScreenFrame`
 - [x] P1-06 `persistence`: load/save/backup/validate/migrate + test
 - [x] P1-07 `audio`: speak, replay, SFX, music, ba âm lượng, tạm dừng + test
-- [ ] P1-08 🔐📱 PWA: manifest, precache, CSP; cài và chạy ở chế độ máy bay (theo DEC-017). *Code đã xong và mở được khi tắt server trên Edge; workflow `pages.yml` đã có nhưng chưa chạy. Còn chờ bật GitHub Pages, cài và thử trên tablet*
+- [ ] P1-08 🔐📱 PWA: manifest, precache, CSP; cài và chạy ở chế độ máy bay (theo DEC-017). *Code đã xong và mở được khi tắt server trên Edge; workflow `pages.yml` đã có nhưng chưa chạy. Còn chờ bật GitHub Pages, cài và thử trên tablet. APK thử đã chạy trên Tab A7 nhưng không thay cho việc này*
 - [x] P1-09 Khung Parent Mode: vào bằng giữ 3 giây, âm lượng, reset
 
 **Rủi ro:** không có HTTPS để cài; trình duyệt chặn audio trước cú chạm đầu; hệ thống xóa storage.
@@ -94,7 +94,7 @@ Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
 - [x] P2-06 NPC, bong bóng thoại, phản ứng của vật
 - [x] P2-07 Lối đi và chuyển khu, giữ vị trí
 - [x] P2-08 Hướng dẫn lần đầu, gợi ý nhẹ, giảm chuyển động
-- [ ] P2-09 🔐📱 Cảnh đo 15 vật, đo theo ADR-0001, ghi kết luận *(chốt ngưỡng trước khi đo)*
+- [ ] P2-09 🔐📱 Cảnh đo 15 vật, đo theo ADR-0001, ghi kết luận *(chốt ngưỡng trước khi đo). Đã đo hai lần, số ở ADR-0001; chưa kết luận*
 - [ ] P2-10 🔐📱 Bé chơi thử có người lớn
 
 **Rủi ro:** SVG nặng; bé không hiểu chạm-để-đi; chờ nhân vật đi quá lâu.
@@ -196,7 +196,7 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 
 - [ ] P7-01 📱 Chạy hết danh sách thiết bị ở [13 §5](13_SAFETY_AND_TESTING.md)
 - [ ] P7-02 📱 Thử cập nhật phiên bản và migration
-- [ ] P7-03 📱 Thử phục hồi: save hỏng, hết chỗ, tắt giữa lúc ghi
+- [ ] P7-03 📱 Thử phục hồi: save hỏng, hết chỗ, tắt giữa lúc ghi. *Save hỏng và force-stop đã đạt trên bản APK thử; còn hết chỗ, tắt giữa lúc ghi, và PWA*
 - [ ] P7-04 Kiểm tra riêng tư: tab Network, CSP, quyền
 - [ ] P7-05 Hướng dẫn cài, cập nhật, ghim ứng dụng cho phụ huynh
 - [ ] P7-06 🔐 Duyệt phát hành

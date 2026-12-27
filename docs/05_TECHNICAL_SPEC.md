@@ -23,7 +23,7 @@ Phiên bản đã cài: xem `package.json` (ghim chính xác). TypeScript giữ 
 
 | Nhu cầu | Đáp ứng? |
 |---|---|
-| Android tablet, offline | Có qua PWA. **Cần HTTPS để cài**: GitHub Pages (DEC-017), phải thử thật ở Phase 1 |
+| Android tablet, offline | Có qua PWA. **Cần HTTPS để cài**: GitHub Pages (DEC-017), phải thử thật ở Phase 1. Có thêm bản APK thử, chưa duyệt (Q-07) |
 | Chạm, di chuyển, animation nhẹ | Có, với cảnh nhỏ. Kiểm chứng ở gate Phase 2 |
 | Vẽ Adventure 2D | DOM + SVG/CSS. So sánh với Canvas, PixiJS, Phaser: [ADR-0001](adr/0001-adventure-rendering.md) |
 | Audio | Có; phải có cú chạm đầu tiên trước khi phát |

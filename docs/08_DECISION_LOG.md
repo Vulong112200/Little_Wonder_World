@@ -204,6 +204,7 @@ Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebVie
 |---|---|---|---|
 | Q-03 | Giọng nữ vùng miền nào, nguồn thu âm, quyền sử dụng? | P6-01 | Nghe thử 2–3 mẫu trên tablet rồi chọn |
 | Q-04 | Duyệt tên nhân vật, tên khu, phong cách hình, nguồn asset? | P2 dùng hình tạm; chốt trước Phase 6 | Duyệt đề xuất ở [09](09_ADVENTURE_WORLD.md) |
+| Q-07 | Có dùng APK bọc web thay PWA không? Bản thử đã chạy trên Tab A7 (`npm run build:apk`, không Capacitor, không quyền Internet), nhưng **chưa được duyệt** và không thay DEC-017. Tiến độ không chuyển giữa PWA và APK | Trước khi bé chơi lâu dài | Không muốn dùng hosting thì chọn APK; đã chọn thì cần DEC mới sửa DEC-002 và DEC-017. Không chọn thì xóa `android/` và `scripts/build-apk.mjs` |
 | Q-06 | Ai rà soát nội dung giáo dục và phát âm? | Trước khi bé dùng bản Phase 6 | Một người lớn thành thạo tiếng Việt, lý tưởng là giáo viên mầm non |
 
 ## Thứ tự ưu tiên khi mâu thuẫn

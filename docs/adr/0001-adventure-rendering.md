@@ -1,6 +1,6 @@
 # ADR-0001: Công nghệ vẽ Adventure
 
-- **Status:** Accepted cho phạm vi ban đầu. Phần đo thực tế: **chưa có, chờ Phase 2**.
+- **Status:** Accepted cho phạm vi ban đầu. Phần đo thực tế: **có hai lần đo, chưa kết luận**.
 - **Ngày:** 2026-12-26
 - **Decision Log:** [DEC-011](../08_DECISION_LOG.md)
 
@@ -50,13 +50,13 @@ Thiết bị thật, bản build production. Ghi thông số máy **trước khi
 
 | Chỉ số | Ngưỡng đề xuất | Kết quả |
 |---|---|---|
-| FPS trung bình khi đứng yên | ≥ 55 (màn 60 Hz) | chưa đo |
-| FPS trung bình khi nhân vật đi | ≥ 50 | chưa đo |
-| Frame time p95 khi đi | ≤ 25 ms | chưa đo |
-| Frame > 50 ms trong 60 giây chơi | ≤ 3 | chưa đo |
-| Chạm → phản hồi nhìn thấy | ≤ 100 ms | chưa đo |
-| Chuyển khu (asset đã cache) | ≤ 500 ms, không khựng thấy rõ | chưa đo |
-| Bộ nhớ sau 20 lần đổi khu | Không tăng liên tục; ≤ 250 MB | chưa đo |
+| FPS trung bình khi đứng yên | ≥ 55 (màn 60 Hz) | lần 1: 53,5 (**không đạt**); lần 2: 60 |
+| FPS trung bình khi nhân vật đi | ≥ 50 | 59,9; 60 |
+| Frame time p95 khi đi | ≤ 25 ms | 16,8 ms cả hai lần |
+| Frame > 50 ms trong 60 giây chơi | ≤ 3 | chưa đo đủ 60 giây |
+| Chạm → phản hồi nhìn thấy | ≤ 100 ms | lần 1: tối đa 1008 ms; lần 2: tối đa 184 ms (**không đạt**) |
+| Chuyển khu (asset đã cache) | ≤ 500 ms, không khựng thấy rõ | chưa đo riêng thời gian; 20 lần đổi khu: 57,6 và 58,2 fps, 1 frame > 50 ms mỗi lần đo |
+| Bộ nhớ sau 20 lần đổi khu | Không tăng liên tục; ≤ 250 MB | JS heap 10 MB, không tăng; chưa đo tổng bộ nhớ |
 
 Công cụ: `node scripts/measure-tablet.mjs` (bản build thật, tablet nối USB). Ngoài ra có thể dùng Chrome DevTools qua USB debugging (Performance, Memory) và quay chậm màn hình cho độ trễ chạm.
 
@@ -76,4 +76,8 @@ Công cụ: `node scripts/measure-tablet.mjs` (bản build thật, tablet nối 
 
 ## Kết luận sau khi đo
 
-_Chưa có. Điền ở task P2-09: số đo, trade-off, quyết định cuối._
+**Chưa kết luận.** Đo ngày 2026-12-27 bằng `scripts/measure-tablet.mjs`: Tab A7 (SM-T500), Android 12, Chrome 159, 2000 × 1200 60 Hz; 15 vật, 6 animation.
+
+- Lần 1 có một lần khựng 850 ms lúc đứng yên. Giả thuyết: do script chèn vật ngay trước khi lấy mẫu. Vì vậy lần 2 chờ 3 giây (trước là 0,5) rồi mới đo; đây là đổi cách đo, không đổi ngưỡng.
+- Chạm → phản hồi còn vượt ngưỡng. Số tối đa gồm cả cú chạm Bắt đầu; cần tách riêng cú chạm trong thế giới.
+- Còn thiếu: 60 giây chơi liên tục, thời gian chuyển khu, tổng bộ nhớ.

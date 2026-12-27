@@ -75,6 +75,7 @@ Windows 11, PowerShell 5.1 và Git Bash. Có Node 24, npm 11, Git, JDK 17.
 | `npm run check` | Bắt buộc trước khi báo xong: `typecheck`, `lint`, `test`, `build` |
 | `npm run test:e2e` | Build rồi chạy luồng thật trên Edge/Chrome headless |
 | `npm run preview` | Xem bản build |
+| `npm run build:apk` | Bản APK **thử**, chưa duyệt (Q-07); cách cài chính thức vẫn là PWA (DEC-017). `-- --debug` để test trên tablet |
 
 - Chạy test bằng `npm run test`, không gọi `vitest` trực tiếp: `scripts/vitest.mjs` sửa lỗi ổ đĩa `d:`/`D:` trên Windows.
 - Ranh giới module nằm ở `scripts/boundaries.js`. Bị lint chặn thì sửa code; chỉ nới bảng khi [05 §3](docs/05_TECHNICAL_SPEC.md) đổi theo.

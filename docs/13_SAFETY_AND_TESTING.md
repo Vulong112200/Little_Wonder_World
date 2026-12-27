@@ -59,6 +59,8 @@ Mỗi logic quan trọng có test. Không skip test hoặc hạ ngưỡng để 
 - Âm thanh qua loa tablet; các mức âm lượng.
 - Hiệu năng theo [ADR-0001](adr/0001-adventure-rendering.md); kiểm tra lại với nội dung thật ở Phase 7.
 
+**Test tự động trên tablet cắm USB:** `npm run build:apk -- --debug`, cài APK bằng `adb install -r`, rồi `node scripts/test-tablet.mjs`. Script **xóa dữ liệu của app APK** (không đụng Chrome hay app khác), nên không chạy trên bản bé đang chơi. Script chỉ kiểm tra bản APK thử (Q-07), không thay việc thử PWA.
+
 ## 6. Chơi thử với bé
 
 - Có người lớn; ngắn; bé dừng lúc nào cũng được.
