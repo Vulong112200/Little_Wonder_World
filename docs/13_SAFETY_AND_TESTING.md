@@ -34,6 +34,8 @@ Muốn bé không thoát khỏi app, phụ huynh dùng tính năng **ghim ứng 
 | Thiết bị | Mục 5, trên tablet thật |
 | Chơi thử | Mục 6 |
 
+E2E chạy bằng `npm run test:e2e` (`tests/e2e/`): build thật trên Edge hoặc Chrome headless qua DevTools Protocol, không cần Playwright. Đây là kiểm tra trên máy tính, **không thay** kiểm tra trên tablet.
+
 Mỗi logic quan trọng có test. Không skip test hoặc hạ ngưỡng để qua gate. Báo cáo chỉ ghi kết quả đã chạy thật.
 
 ## 4. Luồng E2E bắt buộc

@@ -43,6 +43,7 @@ flowchart TD
   par["parent"]
   rt["minigames/runtime + registry"]
   games["minigames/games/*"]
+  kit["minigames/kit"]
   learn["learning"]
   prog["progress"]
   rew["rewards"]
@@ -55,11 +56,12 @@ flowchart TD
   app --> adv & lib & par & rt
   app --> learn & prog & rew & per & aud & ast
   app --> con & ui
-  rt --> games & ui
+  rt --> games & con & ui
   adv --> ui
   lib --> ui
-  par --> ui
-  games --> con & ui
+  par --> con & ui
+  games --> kit & con & ui
+  kit --> ui
   adv --> con
   lib --> con
   lib -->|"danh sách trò từ registry"| rt
@@ -68,7 +70,7 @@ flowchart TD
   aud --> ast
 ```
 
-Mũi tên nghĩa là "được phụ thuộc vào". Mọi module được import kiểu dữ liệu từ `contracts`. Những gì không có mũi tên là **không được phép**, và `npm run lint` chặn theo bảng trong `scripts/boundaries.js`. Cần thêm hướng mới thì sửa sơ đồ này và bảng đó cùng lúc, kèm lý do.
+Mũi tên nghĩa là "được phụ thuộc vào". Mọi module được import kiểu dữ liệu từ `contracts`. Những gì không có mũi tên là **không được phép**, và `npm run lint` chặn theo bảng trong `scripts/boundaries.js`. `parent` và `minigames/runtime` đọc `content` để lấy chữ giao diện. Cần thêm hướng mới thì sửa sơ đồ này và bảng đó cùng lúc, kèm lý do.
 
 | Module (`src/`) | Trách nhiệm | Không được |
 |---|---|---|
@@ -77,6 +79,7 @@ Mũi tên nghĩa là "được phụ thuộc vào". Mọi module được import
 | `content` | Định nghĩa thế giới, khu, vật, nhân vật, thoại, nội dung trò, sticker, kỹ năng | Chứa logic chạy |
 | `minigames/runtime` | Registry, vòng đời, khung UI chung, tạo kết quả, dọn dẹp | Biết nơi mở; lưu dữ liệu |
 | `minigames/games/*` | Luật và hình của từng trò | Import `adventure`, `progress`, `rewards`, `persistence`, trò khác |
+| `minigames/kit` | Hook dùng chung cho các trò: lượt chơi, thang hỗ trợ, kéo phụ | Luật của một trò cụ thể |
 | `library` | Liệt kê, nhóm, mở trò, hiện sticker | Có implementation trò riêng |
 | `learning` | Kỹ năng, trạng thái tiếp xúc, chọn độ khó | Kết luận về năng lực trẻ |
 | `progress` | Tiến độ thế giới và mini-game, lịch sử phiên ngắn | Ghi IndexedDB trực tiếp |
