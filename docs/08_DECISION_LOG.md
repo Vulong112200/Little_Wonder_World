@@ -199,7 +199,7 @@ Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebVie
 
 **Quyết định:** cách cài chính trên tablet trong nhà là APK tạo bằng `npm run build:apk` và cài trực tiếp. APK là một vỏ Android mỏng hiện bản build web trong WebView, tự viết, không dùng Capacitor hay Gradle. Không dùng GitHub Pages hay hosting khác. Chưa phát hành Google Play.
 
-**Lý do:** không cần hosting nên game không công khai; app không xin quyền nào, kể cả Internet; xóa dữ liệu Chrome không làm mất tiến độ. Bản thử đã chạy được trên Tab A7 và toàn bộ code game được giữ nguyên.
+**Lý do:** không cần hosting nên game không công khai; app không xin quyền nào, kể cả Internet; xóa dữ liệu Chrome không làm mất tiến độ. Bản thử đã chạy được trên Tab A7 và toàn bộ code game được giữ nguyên. Chrome trên Tab A7 cũng từ chối `navigator.storage.persist()` (đo ngày 2026-12-27 qua localhost, chưa cài PWA), đúng một điều kiện xét lại của DEC-017.
 
 **Phương án khác:** PWA qua GitHub Pages (DEC-017): cập nhật tiện hơn nhưng cần hosting công khai, và dữ liệu phụ thuộc Chrome. Capacitor: thêm dependency mà chưa cần tới.
 
