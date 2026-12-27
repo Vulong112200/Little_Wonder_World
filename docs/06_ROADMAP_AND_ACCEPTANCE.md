@@ -5,7 +5,7 @@
 ## Trạng thái
 
 - **Phase hiện tại:** 1. Tài liệu đã duyệt; P0-05 còn mở vì Q-01, Q-02 chưa trả lời (Q-02 chặn P1-08, Q-01 chặn Phase 2).
-- **Task kế tiếp:** P1-08 (phần cần tablet). Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
+- **Task kế tiếp:** P2-01. P1-08 chờ hosting HTTPS và tablet. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
 - **Code:** khung app có Bắt đầu, thế giới trống với khung cảnh 16:9 co giãn, Tạm dừng, nút Back, màn hình lỗi; token và bốn component trong `src/ui` (font hệ thống tạm, chờ font local được duyệt); ranh giới module được lint chặn. Bố cục ngang/dọc mới kiểm tra trên Edge headless; nút Back, xoay máy và safe area **chưa thử trên Android thật** (thử cùng P1-08).
 - **Cập nhật:** 2026-12-27
 
@@ -70,7 +70,7 @@ Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
 - [x] P1-05 Token và `BigButton`, `IconButton`, `Card`, `ScreenFrame`
 - [x] P1-06 `persistence`: load/save/backup/validate/migrate + test
 - [x] P1-07 `audio`: speak, replay, SFX, music, ba âm lượng, tạm dừng + test
-- [ ] P1-08 🔐📱 PWA: manifest, precache, CSP; cài và chạy ở chế độ máy bay (theo Q-02)
+- [ ] P1-08 🔐📱 PWA: manifest, precache, CSP; cài và chạy ở chế độ máy bay (theo Q-02). *Code đã xong và mở được khi tắt server trên Edge; còn chờ hosting HTTPS và thử trên tablet*
 - [x] P1-09 Khung Parent Mode: vào bằng giữ 3 giây, âm lượng, reset
 
 **Rủi ro:** không có HTTPS để cài; trình duyệt chặn audio trước cú chạm đầu; hệ thống xóa storage.

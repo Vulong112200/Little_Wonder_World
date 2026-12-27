@@ -10,14 +10,14 @@
 | Ngôn ngữ | TypeScript strict | Contract và content có kiểu |
 | Build | Vite | DEC-005 |
 | CSS | CSS Modules | Có sẵn trong Vite, không thêm dependency |
-| Offline | `vite-plugin-pwa` (Workbox) | Precache và cập nhật có phiên bản |
+| Offline | Service worker tự viết: `scripts/sw.js`, `scripts/pwa.js` | Chỉ cần precache toàn bộ theo phiên bản, khoảng 60 dòng; không thêm dependency |
 | Lưu trữ | IndexedDB, wrapper nhỏ tự viết | Chỉ cần get/put một bản save |
 | Audio | HTMLAudioElement cho voice/music; Web Audio cho SFX nếu cần | Đơn giản, đủ dùng |
 | Animation | CSS, Web Animations API | Có sẵn, chạy ngoài React render |
 | State | React `useReducer`/context, reducer thuần | Không cần thư viện state |
-| Test | Vitest, Testing Library, Playwright | Unit, component, luồng |
+| Test | Vitest; `node:test` + DevTools Protocol trên Edge/Chrome có sẵn | Unit; luồng trên bản build thật, không thêm dependency |
 
-Phiên bản đã cài: xem `package.json` (ghim chính xác). TypeScript giữ dưới 6.1 vì `typescript-eslint` chưa hỗ trợ bản mới hơn. `vite-plugin-pwa`, Testing Library và Playwright chưa cài, cần duyệt khi tới task dùng.
+Phiên bản đã cài: xem `package.json` (ghim chính xác). TypeScript giữ dưới 6.1 vì `typescript-eslint` chưa hỗ trợ bản mới hơn. Không dùng `vite-plugin-pwa`, Testing Library, Playwright; muốn thêm thì phải duyệt.
 
 ## 2. Đánh giá stack cũ
 
@@ -343,4 +343,4 @@ Bé không bao giờ thấy mã lỗi hay stack trace. Log chỉ ở console má
 
 ## 12. Script
 
-Đã có: `dev`, `build`, `preview`, `typecheck`, `lint`, `test`, `check` (chạy lần lượt typecheck, lint, test, build). Thêm `test:e2e` khi có Playwright.
+Đã có: `dev`, `build`, `preview`, `typecheck`, `lint`, `test`, `check` (chạy lần lượt typecheck, lint, test, build). `test:e2e` build rồi chạy `tests/e2e/`; cần Edge hoặc Chrome, đường dẫn khác thì đặt `BROWSER_PATH`.

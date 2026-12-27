@@ -73,6 +73,7 @@ Windows 11, PowerShell 5.1 và Git Bash. Có Node 24, npm 11, Git, JDK 17.
 |---|---|
 | `npm run dev` | Dev server |
 | `npm run check` | Bắt buộc trước khi báo xong: `typecheck`, `lint`, `test`, `build` |
+| `npm run test:e2e` | Build rồi chạy luồng thật trên Edge/Chrome headless |
 | `npm run preview` | Xem bản build |
 
 - Chạy test bằng `npm run test`, không gọi `vitest` trực tiếp: `scripts/vitest.mjs` sửa lỗi ổ đĩa `d:`/`D:` trên Windows.
