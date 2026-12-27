@@ -51,7 +51,7 @@ Hướng "Mini-game Collection" cũ **đã bị thay thế** (DEC-001). `docs/ar
 
 ## Kiến trúc tóm tắt
 
-React + TypeScript strict + Vite + PWA + IndexedDB. Thế giới vẽ bằng **React DOM + SVG/CSS**, không engine.
+React + TypeScript strict + Vite + IndexedDB, đóng gói APK bọc web. Thế giới vẽ bằng **React DOM + SVG/CSS**, không engine.
 
 - `adventure/domain` thuần TypeScript: không React, DOM, pixel. `adventure/view` chỉ vẽ và gửi intent; không render React theo frame.
 - Mini-game không import `adventure`, `progress`, `rewards`, `persistence` hay trò khác, và không biết nơi mở.
@@ -75,7 +75,7 @@ Windows 11, PowerShell 5.1 và Git Bash. Có Node 24, npm 11, Git, JDK 17.
 | `npm run check` | Bắt buộc trước khi báo xong: `typecheck`, `lint`, `test`, `build` |
 | `npm run test:e2e` | Build rồi chạy luồng thật trên Edge/Chrome headless |
 | `npm run preview` | Xem bản build |
-| `npm run build:apk` | Bản APK **thử**, chưa duyệt (Q-07); cách cài chính thức vẫn là PWA (DEC-017). `-- --debug` để test trên tablet |
+| `npm run build:apk` | Tạo APK, cách cài chính thức (DEC-018). `-- --debug` để test trên tablet |
 
 - Chạy test bằng `npm run test`, không gọi `vitest` trực tiếp: `scripts/vitest.mjs` sửa lỗi ổ đĩa `d:`/`D:` trên Windows.
 - Ranh giới module nằm ở `scripts/boundaries.js`. Bị lint chặn thì sửa code; chỉ nới bảng khi [05 §3](docs/05_TECHNICAL_SPEC.md) đổi theo.

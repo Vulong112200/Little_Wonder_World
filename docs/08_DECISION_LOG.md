@@ -21,7 +21,7 @@ Mục không có nhãn là đặc tả thiết kế suy ra từ các quyết đ�
 | DEC-002 | Android tablet trước | Accepted |
 | DEC-003 | Cân bằng sáu lĩnh vực | Accepted |
 | DEC-004 | Giọng nữ tiếng Việt | Accepted |
-| DEC-005 | React + TypeScript + Vite + PWA, local-only | Accepted, bổ sung bởi DEC-011 |
+| DEC-005 | React + TypeScript + Vite + PWA, local-only | Accepted, bổ sung bởi DEC-011; cách cài theo DEC-018 |
 | DEC-006 | An toàn trẻ em | Accepted |
 | DEC-007 | Hybrid Adventure là hướng sản phẩm | Accepted |
 | DEC-008 | Khám phá kiểu Hybrid | Accepted |
@@ -33,7 +33,8 @@ Mục không có nhãn là đặc tả thiết kế suy ra từ các quyết đ�
 | DEC-014 | Bộ tài liệu chuẩn ở `docs/` | Accepted |
 | DEC-015 | Git và remote GitHub | Accepted |
 | DEC-016 | Làm code liên tục qua các phase, gate thiết bị để mở | Accepted |
-| DEC-017 | Giữ web, cài bằng PWA cho tablet trong nhà | Accepted |
+| DEC-017 | Giữ web, cài bằng PWA cho tablet trong nhà | Phần giữ web: Accepted. Phần cài PWA: **Superseded** bởi DEC-018 |
+| DEC-018 | Cài bằng APK bọc web | Accepted |
 
 DEC-007 đến DEC-015 được chủ dự án duyệt ngày 2026-12-26.
 
@@ -52,8 +53,8 @@ Nội dung cũ: Little Wonder World là mini-game collection; bé chọn trò t�
 **Status:** Accepted
 
 - Android tablet là nền tảng ưu tiên; tablet-first, hỗ trợ landscape và portrait.
-- MVP ưu tiên PWA cài từ Chrome Android.
-- Chưa làm APK/native hoặc phát hành Google Play nếu chưa có quyết định riêng (xem DEC-017).
+- Cài bằng APK bọc web (DEC-018, thay cho PWA cài từ Chrome).
+- Chưa viết lại bằng native hoặc phát hành Google Play nếu chưa có quyết định riêng.
 
 ## DEC-003: Learning balance
 
@@ -170,7 +171,7 @@ Dùng git, remote `https://github.com/Vulong112200/Little_Wonder_World.git`, nh�
 
 ## DEC-017: Giữ web, cài bằng PWA cho tablet trong nhà
 
-**Status:** Accepted   **Ngày:** 2026-12-27
+**Status:** Giữ web: Accepted. Cài bằng PWA và GitHub Pages: SUPERSEDED bởi DEC-018.   **Ngày:** 2026-12-27
 
 **Quyết định:** game chỉ dùng trên tablet trong nhà. Giữ công nghệ web (DEC-005) và cài bằng PWA từ một địa chỉ static hosting HTTPS chỉ chứa file app. Hosting đầu tiên là GitHub Pages, đưa bản mới lên bằng tay.
 
@@ -192,11 +193,29 @@ Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebVie
 - Save gắn với địa chỉ web và không tự chuyển sang địa chỉ khác hay sang APK. Phải chốt cách cài và địa chỉ trước khi bé chơi lâu dài.
 - P1-08 vẫn mở cho tới khi thử đạt trên tablet thật.
 
+## DEC-018: Cài bằng APK bọc web
+
+**Status:** Accepted. Thay cách cài ở DEC-017 và DEC-002; phần giữ công nghệ web vẫn hiệu lực.   **Ngày:** 2026-12-27
+
+**Quyết định:** cách cài chính trên tablet trong nhà là APK tạo bằng `npm run build:apk` và cài trực tiếp. APK là một vỏ Android mỏng hiện bản build web trong WebView, tự viết, không dùng Capacitor hay Gradle. Không dùng GitHub Pages hay hosting khác. Chưa phát hành Google Play.
+
+**Lý do:** không cần hosting nên game không công khai; app không xin quyền nào, kể cả Internet; xóa dữ liệu Chrome không làm mất tiến độ. Bản thử đã chạy được trên Tab A7 và toàn bộ code game được giữ nguyên.
+
+**Phương án khác:** PWA qua GitHub Pages (DEC-017): cập nhật tiện hơn nhưng cần hosting công khai, và dữ liệu phụ thuộc Chrome. Capacitor: thêm dependency mà chưa cần tới.
+
+**Hệ quả:**
+- Mỗi lần cập nhật phải build và cài đè APK mới. Không gỡ app trước khi cập nhật: gỡ app hoặc xóa dữ liệu app là mất tiến độ.
+- Khóa ký ở `android/signing/` nằm ngoài git và **phải được sao lưu riêng**. Mất khóa thì không cài đè được, phải gỡ app và mất tiến độ.
+- Không đổi package name `vn.littlewonderworld.app` hay địa chỉ nội bộ trong `MainActivity`: đổi là mất tiến độ.
+- Hiệu năng phải được đo cả trong WebView của APK, theo ADR-0001.
+- Code PWA (`scripts/pwa.js`, `scripts/sw.js`) còn dùng cho bản chạy trên trình duyệt và test, không phải cách cài được hỗ trợ.
+- P1-08 vẫn mở cho tới khi thử APK ở chế độ máy bay và sau khi khởi động lại máy.
+
 ---
 
 **Q-01 đã trả lời (2026-12-27):** máy chuẩn là Galaxy Tab A7 (SM-T500), Android 12, khoảng 2,8 GB RAM, màn 2000 × 1200 60 Hz, chủ dự án đã kết nối để thử.
 
-**Q-02 đã trả lời (2026-12-27):** PWA qua static hosting HTTPS, xem DEC-017.
+**Q-02 đã trả lời (2026-12-27):** APK bọc web cài trực tiếp, xem DEC-018. Q-07 (có dùng APK thay PWA không) đóng cùng lúc.
 
 ## Câu hỏi mở
 
@@ -204,7 +223,6 @@ Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebVie
 |---|---|---|---|
 | Q-03 | Giọng nữ vùng miền nào, nguồn thu âm, quyền sử dụng? | P6-01 | Nghe thử 2–3 mẫu trên tablet rồi chọn |
 | Q-04 | Duyệt tên nhân vật, tên khu, phong cách hình, nguồn asset? | P2 dùng hình tạm; chốt trước Phase 6 | Duyệt đề xuất ở [09](09_ADVENTURE_WORLD.md) |
-| Q-07 | Có dùng APK bọc web thay PWA không? Bản thử đã chạy trên Tab A7 (`npm run build:apk`, không Capacitor, không quyền Internet), nhưng **chưa được duyệt** và không thay DEC-017. Tiến độ không chuyển giữa PWA và APK | Trước khi bé chơi lâu dài | Không muốn dùng hosting thì chọn APK; đã chọn thì cần DEC mới sửa DEC-002 và DEC-017. Không chọn thì xóa `android/` và `scripts/build-apk.mjs` |
 | Q-06 | Ai rà soát nội dung giáo dục và phát âm? | Trước khi bé dùng bản Phase 6 | Một người lớn thành thạo tiếng Việt, lý tưởng là giáo viên mầm non |
 
 ## Thứ tự ưu tiên khi mâu thuẫn

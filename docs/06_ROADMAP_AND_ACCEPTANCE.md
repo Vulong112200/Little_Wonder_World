@@ -4,9 +4,9 @@
 
 ## Trạng thái
 
-- **Phase hiện tại:** code đã tới hết Phase 5 theo DEC-016; gate từ Phase 0 vẫn mở. P0-05 chờ duyệt tài liệu; P1-08 chờ bật GitHub Pages và thử PWA trên tablet.
+- **Phase hiện tại:** code đã tới hết Phase 5 theo DEC-016; gate từ Phase 0 vẫn mở. P0-05 chờ duyệt tài liệu; P1-08 chờ thử APK ở chế độ máy bay (DEC-018).
 - **Task kế tiếp:** P2-09, còn chỉ số chạm → phản hồi chưa đạt.
-- **Code:** bốn khu, bốn mini-game (ba mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, audio (chưa có giọng, đang hiện phụ đề), PWA. Có bản APK thử, **chưa được duyệt** (Q-07). Hình là SVG tự vẽ, đang coi là hình tạm.
+- **Code:** bốn khu, bốn mini-game (ba mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, audio (chưa có giọng, đang hiện phụ đề), APK bọc web (DEC-018). Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
 Ký hiệu: `[ ]` chưa làm · `[x]` xong · 🔐 cần chủ dự án duyệt trước khi làm · 📱 cần tablet thật.
@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
-- **Thử PWA trên tablet ở Phase 1**, vì cách cài (DEC-017) có thể đổi kiến trúc đóng gói.
+- **Thử cài trên tablet ở Phase 1**, vì cách cài (DEC-018) có thể đổi kiến trúc đóng gói.
 - **Đếm cà rốt ở Phase 3**, vì runtime chỉ được chứng minh khi có một trò thật chạy từ hai lối vào.
 - Lưu cơ bản có từ Phase 1; Phase 5 hoàn thiện luật chứ không làm lại.
 
@@ -70,10 +70,10 @@ Khác với thứ tự gợi ý ban đầu, vì phụ thuộc thực tế:
 - [x] P1-05 Token và `BigButton`, `IconButton`, `Card`, `ScreenFrame`
 - [x] P1-06 `persistence`: load/save/backup/validate/migrate + test
 - [x] P1-07 `audio`: speak, replay, SFX, music, ba âm lượng, tạm dừng + test
-- [ ] P1-08 🔐📱 PWA: manifest, precache, CSP; cài và chạy ở chế độ máy bay (theo DEC-017). *Code đã xong và mở được khi tắt server trên Edge; workflow `pages.yml` đã có nhưng chưa chạy. Còn chờ bật GitHub Pages, cài và thử trên tablet. APK thử đã chạy trên Tab A7 nhưng không thay cho việc này*
+- [ ] P1-08 🔐📱 Đóng gói: APK bọc web, CSP; cài và chạy ở chế độ máy bay (theo DEC-018). *APK đã build và chạy được trên Tab A7; còn chờ thử ở chế độ máy bay và sau khi khởi động lại máy*
 - [x] P1-09 Khung Parent Mode: vào bằng giữ 3 giây, âm lượng, reset
 
-**Rủi ro:** không có HTTPS để cài; trình duyệt chặn audio trước cú chạm đầu; hệ thống xóa storage.
+**Rủi ro:** trình duyệt chặn audio trước cú chạm đầu; hệ thống xóa storage.
 **Kiểm thử:** unit cho persistence và audio; kiểm tra tay trên tablet.
 **Tiêu chí:**
 - App cài và mở được khi máy bay trên tablet thật.
@@ -196,12 +196,12 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 
 - [ ] P7-01 📱 Chạy hết danh sách thiết bị ở [13 §5](13_SAFETY_AND_TESTING.md)
 - [ ] P7-02 📱 Thử cập nhật phiên bản và migration
-- [ ] P7-03 📱 Thử phục hồi: save hỏng, hết chỗ, tắt giữa lúc ghi. *Save hỏng và force-stop đã đạt trên bản APK thử; còn hết chỗ, tắt giữa lúc ghi, và PWA*
+- [ ] P7-03 📱 Thử phục hồi: save hỏng, hết chỗ, tắt giữa lúc ghi. *Save hỏng và force-stop đã đạt trên bản APK; còn hết chỗ và tắt giữa lúc ghi*
 - [ ] P7-04 Kiểm tra riêng tư: tab Network, CSP, quyền
 - [ ] P7-05 Hướng dẫn cài, cập nhật, ghim ứng dụng cho phụ huynh
 - [ ] P7-06 🔐 Duyệt phát hành
 
-**Rủi ro:** service worker trộn code mới với asset cũ; storage bị xóa.
+**Rủi ro:** mất khóa ký nên không cập nhật được; gỡ app làm mất tiến độ.
 **Kiểm thử:** toàn bộ E2E + thiết bị.
 **Tiêu chí:** tiêu chí tổng thể bên dưới đạt trên tablet mục tiêu.
 
@@ -235,7 +235,7 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 | Trượt về thư viện mini-game | DEC-007, AC-01, Phase 2 trước Phase 3 |
 | Thế giới thành menu có hình | Prop phản ứng, NPC, dấu ấn; chơi thử ở gate 2 |
 | DOM/SVG không đủ mượt | Đo sớm, ranh giới view/domain, ADR-0001 |
-| PWA không cài/offline được như mong muốn | P1-08 trước khi xây nội dung |
+| APK không cài/offline được như mong muốn | P1-08 trước khi xây nội dung |
 | Giọng và hình là nút thắt | Hình tạm tới Phase 5, chốt Q-03, Q-04 sớm |
 | Phạm vi phình to | Gate từng phase, backlog |
 
@@ -257,6 +257,6 @@ Chưa duyệt để làm; mỗi mục cần đồng ý trước:
 - Khu mới, ngày/đêm, thời tiết, trang trí nhà.
 - Khu rộng hơn một màn hình (camera), waypoint.
 - Xuất/nhập save; nhiều hồ sơ trẻ trên một máy.
-- APK, Google Play; iPad.
+- Google Play; iPad.
 
 **Không làm:** AI trò chuyện, nhận dạng giọng nói, multiplayer, cloud, tài khoản, thanh toán, leaderboard, thế giới 3D, phân tích phát triển trẻ.

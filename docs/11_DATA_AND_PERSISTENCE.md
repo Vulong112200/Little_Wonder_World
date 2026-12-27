@@ -105,7 +105,7 @@ flowchart TD
 ## 6. Độ bền
 
 - Gọi `navigator.storage.persist()` sau lần lưu đầu và hiện kết quả trong Parent Mode. Trình duyệt có thể từ chối; khi đó dữ liệu có thể bị xóa nếu máy hết chỗ.
-- Phụ huynh xóa dữ liệu Chrome thì tiến độ mất. Ghi rõ trong hướng dẫn cài.
+- Gỡ app hoặc xóa dữ liệu app thì tiến độ mất; cập nhật bằng cách cài đè APK (DEC-018). Ghi rõ trong hướng dẫn cài.
 - Xuất/nhập save bằng file: backlog.
 
 ## 7. Toàn vẹn

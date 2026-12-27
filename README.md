@@ -17,7 +17,7 @@ Trò chơi phiêu lưu giáo dục cho trẻ khoảng 4 tuổi trên Android tab
 | Bản đầu | 1 sân nhà + 3 khu, 4 mini-game |
 | Học tập | Cân bằng sáu lĩnh vực, không chấm điểm |
 | Giọng | Nữ, tiếng Việt |
-| Kỹ thuật | React, TypeScript, Vite, PWA; thế giới bằng DOM + SVG/CSS |
+| Kỹ thuật | React, TypeScript, Vite, đóng gói APK bọc web; thế giới bằng DOM + SVG/CSS |
 | Dữ liệu | Trên máy, offline, không tài khoản |
 
 Lý do và lịch sử: [Decision Log](docs/08_DECISION_LOG.md).

@@ -52,14 +52,14 @@ Mỗi logic quan trọng có test. Không skip test hoặc hạ ngưỡng để 
 
 ## 5. Kiểm tra trên thiết bị
 
-- Cài PWA; bật chế độ máy bay; khởi động lại máy; mở và chơi cả bốn trò.
+- Cài APK (DEC-018); bật chế độ máy bay; khởi động lại máy; mở và chơi cả bốn trò.
 - Landscape, portrait, xoay giữa chừng.
 - Xuống nền và quay lại; khóa màn hình lúc đang có voice; nút Back.
 - Cập nhật bản mới giữ được tiến độ.
 - Âm thanh qua loa tablet; các mức âm lượng.
 - Hiệu năng theo [ADR-0001](adr/0001-adventure-rendering.md); kiểm tra lại với nội dung thật ở Phase 7.
 
-**Test tự động trên tablet cắm USB:** `npm run build:apk -- --debug`, cài APK bằng `adb install -r`, rồi `node scripts/test-tablet.mjs`. Script **xóa dữ liệu của app APK** (không đụng Chrome hay app khác), nên không chạy trên bản bé đang chơi. Script chỉ kiểm tra bản APK thử (Q-07), không thay việc thử PWA.
+**Test tự động trên tablet cắm USB:** `npm run build:apk -- --debug`, cài APK bằng `adb install -r`, rồi `node scripts/test-tablet.mjs`. Script **xóa dữ liệu của app APK** (không đụng Chrome hay app khác), nên không chạy trên bản bé đang chơi.
 
 ## 6. Chơi thử với bé
 

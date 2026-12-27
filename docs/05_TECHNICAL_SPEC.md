@@ -10,7 +10,7 @@
 | Ngôn ngữ | TypeScript strict | Contract và content có kiểu |
 | Build | Vite | DEC-005 |
 | CSS | CSS Modules | Có sẵn trong Vite, không thêm dependency |
-| Offline | Service worker tự viết: `scripts/sw.js`, `scripts/pwa.js` | Chỉ cần precache toàn bộ theo phiên bản, khoảng 60 dòng; không thêm dependency |
+| Đóng gói, offline | APK tự viết: `android/`, `scripts/build-apk.mjs` (DEC-018). Bản trình duyệt dùng service worker: `scripts/sw.js`, `scripts/pwa.js` | Vỏ WebView mỏng, công cụ sẵn có của Android SDK; không thêm dependency |
 | Lưu trữ | IndexedDB, wrapper nhỏ tự viết | Chỉ cần get/put một bản save |
 | Audio | HTMLAudioElement cho voice/music; Web Audio cho SFX nếu cần | Đơn giản, đủ dùng |
 | Animation | CSS, Web Animations API | Có sẵn, chạy ngoài React render |
@@ -23,7 +23,7 @@ Phiên bản đã cài: xem `package.json` (ghim chính xác). TypeScript giữ 
 
 | Nhu cầu | Đáp ứng? |
 |---|---|
-| Android tablet, offline | Có qua PWA. **Cần HTTPS để cài**: GitHub Pages (DEC-017), phải thử thật ở Phase 1. Có thêm bản APK thử, chưa duyệt (Q-07) |
+| Android tablet, offline | Có, qua APK bọc web: file nằm sẵn trong app (DEC-018). Phải thử thật ở Phase 1 |
 | Chạm, di chuyển, animation nhẹ | Có, với cảnh nhỏ. Kiểm chứng ở gate Phase 2 |
 | Vẽ Adventure 2D | DOM + SVG/CSS. So sánh với Canvas, PixiJS, Phaser: [ADR-0001](adr/0001-adventure-rendering.md) |
 | Audio | Có; phải có cú chạm đầu tiên trước khi phát |
