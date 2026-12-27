@@ -24,7 +24,9 @@ export function createSaveStore(storage: SaveStorage) {
       return () => void listeners.delete(listener);
     },
     async load() {
-      set(await storage.load());
+      const loaded = await storage.load();
+      set(loaded);
+      if (loaded.status === "restored") void storage.save(loaded.save); // để lại có đủ hai bản tốt
     },
     update(change: (save: SaveData) => SaveData) {
       const save = change(state.save);

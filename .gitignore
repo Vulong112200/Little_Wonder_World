@@ -6,3 +6,6 @@ playwright-report/
 *.local
 .env*
 .claude/settings.local.json
+
+build/
+android/signing/

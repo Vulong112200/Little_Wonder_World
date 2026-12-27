@@ -5,7 +5,7 @@
 ## Trạng thái
 
 - **Phase hiện tại:** 2. Q-01 đã trả lời (Tab A7); Q-02 đã trả lời (PWA, DEC-017). P0-05 chờ duyệt tài liệu; P1-08 chờ bật GitHub Pages và thử trên tablet.
-- **Task kế tiếp:** APK (DEC-017), rồi đo trên tablet. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
+- **Task kế tiếp:** P2-09. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
 - **Code:** bốn khu đi lại được bằng chạm, NPC, vật phản ứng, gợi ý nhẹ, hướng dẫn lần đầu; lưu tiến độ, audio (chưa có giọng, đang hiện phụ đề), Parent Mode cơ bản, PWA. Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 

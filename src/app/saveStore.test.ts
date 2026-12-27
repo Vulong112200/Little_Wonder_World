@@ -47,6 +47,12 @@ test("save của app mới hơn: chơi trong bộ nhớ, không ghi", async () =
   expect(written).toHaveLength(0);
 });
 
+test("dùng bản dự phòng thì ghi lại bản chính ngay", async () => {
+  const { store, written } = setup("restored");
+  await store.load();
+  expect(written).toHaveLength(1);
+});
+
 test("reset về lần đầu, kể cả cài đặt", async () => {
   const { store } = setup("ok");
   await store.load();

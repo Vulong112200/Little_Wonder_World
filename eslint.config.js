@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 import boundaries from "./scripts/boundaries.js";
 
 export default defineConfig([
-  globalIgnores(["dist", "coverage"]),
+  globalIgnores(["dist", "build", "coverage"]),
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {

@@ -10,6 +10,9 @@ export const saveStore = createSaveStore(createSaveStorage(indexedDbSlots));
 
 export const breakReminder = createBreakReminder(() => Date.now());
 
+/** Đang chạy trong app Android (android/): mọi file nằm sẵn trong máy. */
+export const isPackaged = () => location.hostname === "appassets.androidplatform.net";
+
 /** Xin trình duyệt không tự xóa dữ liệu; bị từ chối cũng không sao. */
 export const askPersistence = () => navigator.storage?.persist?.().catch(() => false);
 
@@ -20,6 +23,6 @@ export async function getDeviceStatus(): Promise<DeviceStatus> {
   return {
     saveMessage: text[`parent.save.${key}`],
     persisted: (await navigator.storage?.persisted?.().catch(() => false)) ?? false,
-    offlineReady: Boolean(registration?.active),
+    offlineReady: isPackaged() || Boolean(registration?.active),
   };
 }

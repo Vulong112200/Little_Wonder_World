@@ -97,6 +97,7 @@ flowchart TD
 
 - **Kiểm tra hợp lệ:** hàm viết tay kiểm tra kiểu và miền giá trị. ID không còn trong content thì **giữ lại nhưng bỏ qua**, phòng khi content quay lại.
 - **Trường tùy chọn hỏng** (ví dụ âm lượng ngoài 0..1): về mặc định, không bỏ cả save.
+- **Dùng backup** thì ghi lại `current` ngay, để luôn có hai bản tốt.
 - **Migrate:** `migrations[n]` đổi từ version n sang n+1, hàm thuần, có test với save mẫu. Bản gốc chỉ bị thay khi migrate xong.
 - **IndexedDB không mở được** (lỗi hoặc quá 3 giây): chơi bình thường trong bộ nhớ, không ghi.
 - Phần bắt buộc là `world`, `games`, `learning`, `rewards`: sai kiểu thì coi là save hỏng. `settings` và `recentSessions` hỏng thì tự sửa về mặc định.
