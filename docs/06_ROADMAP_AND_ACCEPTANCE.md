@@ -5,7 +5,7 @@
 ## Trạng thái
 
 - **Phase hiện tại:** 2. Q-01 đã trả lời (Tab A7); Q-02 đã trả lời (PWA, DEC-017). P0-05 chờ duyệt tài liệu; P1-08 chờ bật GitHub Pages và thử trên tablet.
-- **Task kế tiếp:** P4-02. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
+- **Task kế tiếp:** P5-06. Làm liên tục theo DEC-016; gate cần tablet hoặc người duyệt vẫn mở.
 - **Code:** bốn khu đi lại được bằng chạm, NPC, vật phản ứng, gợi ý nhẹ, hướng dẫn lần đầu; lưu tiến độ, audio (chưa có giọng, đang hiện phụ đề), Parent Mode cơ bản, PWA. Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
@@ -136,10 +136,10 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 **Phụ thuộc:** Phase 3.
 
 - [x] P4-01 `little-village` (content + hình tạm)
-- [ ] P4-02 `find-objects`
-- [ ] P4-03 `jigsaw-puzzle`: intro bóng hình; easy, medium ghép tranh
+- [x] P4-02 `find-objects`
+- [x] P4-03 `jigsaw-puzzle`: intro bóng hình; easy, medium ghép tranh
 - [x] P4-04 `pond-forest`
-- [ ] P4-05 `animal-homes`, hỗ trợ nhiều đáp án đúng
+- [x] P4-05 `animal-homes`, hỗ trợ nhiều đáp án đúng
 - [ ] P4-06 🔐 Rà soát đáp án và câu thoại (Q-06)
 
 **Rủi ro:** mỗi trò một kiểu UX; sai kiến thức tự nhiên; từ vựng vùng miền.

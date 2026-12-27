@@ -1,0 +1,25 @@
+.homes {
+  --size: 38cqmin;
+}
+
+.animals {
+  --size: 26cqmin;
+  min-height: max(96px, 26cqmin);
+}
+
+.guests {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  display: flex;
+  width: 50%;
+  pointer-events: none;
+}
+
+.guests svg {
+  animation: arrive 500ms ease-out;
+}
+
+@keyframes arrive {
+  from { transform: translateY(60%) scale(0.5); }
+}

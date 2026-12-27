@@ -159,6 +159,21 @@ async function createPage(send, listen, width, height) {
       const r = await page.evaluate("(() => { const r = document.querySelector('[data-testid=ground]').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })()");
       await page.tapAt(r.x + r.w * x, r.y + r.h * y);
     },
+    /** Tâm của phần tử thứ `index` (quay vòng) khớp selector và còn chạm được; null nếu không có. */
+    center: (selector, index = 0) => page.evaluate(`(() => { const all = [...document.querySelectorAll(${JSON.stringify(selector)})].filter((e) => !e.disabled); const e = all[${index} % (all.length || 1)]; if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`),
+    async tapSelector(selector, index) {
+      const at = await page.center(selector, index);
+      if (at) await page.tapAt(at.x, at.y);
+      return Boolean(at);
+    },
+    async drag(from, to) {
+      await send("Input.dispatchMouseEvent", { type: "mousePressed", ...from, button: "left", clickCount: 1 });
+      for (const t of [0.3, 0.7, 1]) {
+        await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t, button: "left", buttons: 1 });
+        await sleep(30);
+      }
+      await send("Input.dispatchMouseEvent", { type: "mouseReleased", ...to, button: "left", clickCount: 1 });
+    },
     async tapAt(x, y, holdMs = 0) {
       if (page.touch) {
         await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });

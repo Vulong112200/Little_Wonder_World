@@ -63,7 +63,7 @@ function CarrotRound({ round: { target, field, cards }, free, game, audio }: Rou
         {counted && cards ? (
           <div className={shared.row}>
             {cards.map((count) => (
-              <button key={count} type="button" className={shared.item} aria-label={textOf(`count.${count}`)}
+              <button key={count} type="button" className={shared.item} data-card={count} aria-label={textOf(`count.${count}`)}
                 data-help={count === target ? help : undefined} onClick={() => answer(count)}>
                 <NumberCard count={count} />
               </button>
