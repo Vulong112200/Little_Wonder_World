@@ -50,7 +50,7 @@ export interface AreaDefinition {
   spawn: Point;
   objects: WorldObject[];
   hints: { lineId: string; targetObjectId: string }[];
-  /** Dấu ấn: hình chỉ hiện khi flag đã bật, không chạm được. */
+  /** Dấu ấn: hình chỉ hiện khi flag đã bật hoặc đã có sticker cùng ID, không chạm được. */
   marks: { flag: string; assetId: string; position: Point; size: { w: number; h: number } }[];
 }
 

@@ -73,6 +73,12 @@ describe("nền tảng", { concurrency: true }, () => {
     assert.equal(await page.has("Sang Bờ Ao"), true, "không được sang Xóm Nhỏ");
     const save = await page.readSave();
     assert.deepEqual(save.world.discoveredObjectIds, ["yard-flower-pot"]);
+    await page.tap("Chậu hoa");
+    await page.sees("Bông hoa đung đưa trong gió."); // phản ứng thay phiên
+    await page.tap("Tủ sticker");
+    await page.waitFor("Boolean(document.querySelector('li[data-earned]'))", "tủ sticker mở"); // nhân vật phải đi tới tủ trước
+    await page.tap("Chậu hoa"); // sticker vừa nhận: chạm để nghe tên
+    await page.sees("Chậu hoa");
     assert.equal(save.world.visitedAreaIds.length, 4);
     assert.deepEqual(page.errors, []);
   });

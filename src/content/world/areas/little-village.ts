@@ -23,13 +23,19 @@ export const littleVillage: AreaDefinition = {
       id: "village-doorbell", kind: "prop", labelId: "object.doorbell", assetId: "doorbell",
       position: { x: 1005, y: 420 }, hitSize: { w: 150, h: 190 }, standAt: { x: 1005, y: 590 },
       stickerId: "find-doorbell",
-      reactions: [{ animation: "peek", lineId: "say.doorbell", sfxId: "bell" }],
+      reactions: [
+        { animation: "peek", lineId: "say.doorbell", sfxId: "bell" },
+        { animation: "peek", lineId: "say.doorbell-2", sfxId: "bell" },
+      ],
     },
     {
       id: "village-mailbox", kind: "prop", labelId: "object.mailbox", assetId: "mailbox",
       position: { x: 1270, y: 560 }, hitSize: { w: 140, h: 210 }, standAt: { x: 1160, y: 700 },
       stickerId: "find-mailbox",
-      reactions: [{ animation: "peek", lineId: "say.mailbox", sfxId: "paper" }],
+      reactions: [
+        { animation: "peek", lineId: "say.mailbox", sfxId: "paper" },
+        { animation: "peek", lineId: "say.mailbox-2", sfxId: "paper" },
+      ],
     },
     {
       id: "exit-to-home-yard", kind: "exit", toAreaId: "home-yard", arriveAt: { x: 270, y: 780 },
@@ -38,5 +44,9 @@ export const littleVillage: AreaDefinition = {
     },
   ],
   hints: [{ lineId: "duck.help", targetObjectId: "village-lost-basket" }],
-  marks: [{ flag: "village-basket-tidy", assetId: "basket-tidy", position: { x: 150, y: 620 }, size: { w: 160, h: 140 } }],
+  marks: [
+    { flag: "village-basket-tidy", assetId: "basket-tidy", position: { x: 150, y: 620 }, size: { w: 160, h: 140 } },
+    { flag: "find-objects-medium", assetId: "flower", position: { x: 510, y: 500 }, size: { w: 80, h: 100 } },
+    { flag: "find-objects-hard", assetId: "bird", position: { x: 300, y: 102 }, size: { w: 84, h: 84 } },
+  ],
 };

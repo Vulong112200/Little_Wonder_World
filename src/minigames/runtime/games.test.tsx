@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { renderToReadableStream } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { activityOf, animalHomes, animals, foods, areas, findItems, paintedShapes, paints, puzzlePictures, puzzleShapes, stickers, stickerIdFor, textOf } from "../../content";
+import { activityOf, animalHomes, animals, foods, areas, findItems, paintedShapes, paints, puzzlePictures, puzzleShapes, skills, stickers, stickerIdFor, textOf } from "../../content";
 import { LEVELS } from "../../contracts";
 import { hasArt } from "../../ui";
 import { helpFor, supportFor } from "../kit";
@@ -23,7 +23,10 @@ describe.each(miniGames)("hợp đồng: $id", (game) => {
     const entries = areas.flatMap(({ objects }) => objects).filter((o) => o.kind === "activity" && o.gameId === game.id);
     expect(entries).toHaveLength(1);
     expect(activityOf(game.id)?.thanksLineId).toBeTruthy();
-    for (const level of LEVELS) expect(game.skillIds[level].length, level).toBeGreaterThan(0);
+    for (const level of LEVELS) {
+      expect(game.skillIds[level].length, level).toBeGreaterThan(0);
+      game.skillIds[level].forEach((id) => expect(skills.map((skill) => skill.id)).toContain(id));
+    }
   });
 
   test.each(LEVELS)("render được ở mức %s, mọi nút có nhãn; chỉ lần đầu có đúng một bàn tay làm mẫu", async (level) => {
@@ -53,6 +56,11 @@ test("mọi hoạt động trong thế giới đều có trò", () => {
   stickers.forEach(({ assetId, titleId }) => {
     expect(hasArt(assetId), assetId).toBe(true);
     expect(textOf(titleId), titleId).not.toBe("");
+  });
+  // Dấu ấn thêm theo mức dùng ID sticker, nên phải trùng một sticker có thật.
+  areas.forEach(({ objects, marks }) => {
+    const flags = objects.flatMap((o) => (o.kind === "activity" ? o.completedFlag : []));
+    marks.filter(({ flag }) => !flags.includes(flag)).forEach(({ flag }) => expect(stickers.map((s) => s.id)).toContain(flag));
   });
   const found = areas.flatMap(({ objects }) => objects).flatMap((o) => (o.kind === "prop" && o.stickerId) || []);
   expect(found).toHaveLength(8);

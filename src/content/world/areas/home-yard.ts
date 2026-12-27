@@ -11,7 +11,10 @@ export const homeYard: AreaDefinition = {
       id: "yard-house-door", kind: "prop", labelId: "object.house-door", assetId: "house-door",
       position: { x: 800, y: 405 }, hitSize: { w: 150, h: 210 }, standAt: { x: 800, y: 575 },
       stickerId: "find-house-door",
-      reactions: [{ animation: "open", lineId: "say.house-door", sfxId: "door" }],
+      reactions: [
+        { animation: "open", lineId: "say.house-door", sfxId: "door" },
+        { animation: "open", lineId: "say.house-door-2", sfxId: "door" },
+      ],
     },
     {
       id: "yard-sticker-cabinet", kind: "screen", screen: "stickers", labelId: "object.sticker-cabinet", assetId: "sticker-cabinet",
@@ -40,6 +43,7 @@ export const homeYard: AreaDefinition = {
       reactions: [
         { animation: "bloom", lineId: "say.flower-pot", sfxId: "sparkle" },
         { animation: "wobble", lineId: "say.flower-pot-2", sfxId: "leaf" },
+        { animation: "bloom", lineId: "say.flower-pot-3", sfxId: "sparkle" },
       ],
     },
     {
@@ -62,5 +66,9 @@ export const homeYard: AreaDefinition = {
     { lineId: "cat.garden", targetObjectId: "exit-to-carrot-garden" },
     { lineId: "cat.puzzle", targetObjectId: "yard-puzzle-table" },
   ],
-  marks: [{ flag: "yard-picture-hung", assetId: "mark-picture", position: { x: 690, y: 330 }, size: { w: 76, h: 76 } }],
+  marks: [
+    { flag: "yard-picture-hung", assetId: "mark-picture", position: { x: 690, y: 330 }, size: { w: 76, h: 76 } },
+    { flag: "jigsaw-puzzle-medium", assetId: "flower", position: { x: 1400, y: 600 }, size: { w: 80, h: 100 } },
+    { flag: "jigsaw-puzzle-hard", assetId: "bird", position: { x: 620, y: 92 }, size: { w: 84, h: 84 } },
+  ],
 };

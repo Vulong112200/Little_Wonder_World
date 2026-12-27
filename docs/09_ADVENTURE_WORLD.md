@@ -88,8 +88,10 @@ Dấu ấn: các con vật xuất hiện trong khu (`flag: pond-animals-home`).
 
 ## 5. Khám phá
 
+- Dấu ấn lớn dần: ngoài dấu ấn lần đầu xong trò, mỗi khu có thêm một hình khi xong mức vừa và một hình khi xong mức khó.
+
 - Vật chưa chạm có chuyển động mời gọi nhẹ hơn; đã chạm vẫn phản ứng, không "hết tác dụng".
-- Mỗi `prop` có 1–3 phản ứng thay phiên **theo thứ tự**, không ngẫu nhiên, để bé đoán được.
+- Mỗi `prop` có 2–3 phản ứng, phản ứng sau thêm một điều thú vị ("Hồi còn bé, bướm là một chú sâu đấy"), thay phiên **theo thứ tự**, không ngẫu nhiên, để bé đoán được.
 - Hoạt động được phát hiện bằng ba cách: thấy vật nhún, NPC mời, hoặc tự chạm.
 
 ## 6. Đi vào và ra khỏi mini-game

@@ -11,7 +11,10 @@ export const pondForest: AreaDefinition = {
       id: "forest-bush", kind: "prop", labelId: "object.bush", assetId: "bush",
       position: { x: 320, y: 520 }, hitSize: { w: 210, h: 170 }, standAt: { x: 330, y: 670 },
       stickerId: "find-hedgehog",
-      reactions: [{ animation: "peek", lineId: "say.bush", sfxId: "leaf" }],
+      reactions: [
+        { animation: "peek", lineId: "say.bush", sfxId: "leaf" },
+        { animation: "peek", lineId: "say.bush-2", sfxId: "leaf" },
+      ],
     },
     {
       id: "pond-animal-sign", kind: "activity", gameId: "animal-homes", labelId: "object.animal-sign", assetId: "animal-sign",
@@ -29,7 +32,11 @@ export const pondForest: AreaDefinition = {
       id: "pond-frog", kind: "prop", labelId: "object.frog", assetId: "frog",
       position: { x: 1150, y: 690 }, hitSize: { w: 180, h: 160 }, standAt: { x: 930, y: 750 },
       stickerId: "find-frog",
-      reactions: [{ animation: "jump", lineId: "say.frog", sfxId: "water" }],
+      reactions: [
+        { animation: "jump", lineId: "say.frog", sfxId: "water" },
+        { animation: "bounce", lineId: "say.frog-2", sfxId: "pop" },
+        { animation: "jump", lineId: "say.frog-3", sfxId: "water" },
+      ],
     },
     {
       id: "exit-to-home-yard", kind: "exit", toAreaId: "home-yard", arriveAt: { x: 1330, y: 780 },
@@ -38,5 +45,9 @@ export const pondForest: AreaDefinition = {
     },
   ],
   hints: [{ lineId: "turtle.homes", targetObjectId: "pond-animal-sign" }],
-  marks: [{ flag: "pond-animals-home", assetId: "mark-animals", position: { x: 1360, y: 560 }, size: { w: 300, h: 200 } }],
+  marks: [
+    { flag: "pond-animals-home", assetId: "mark-animals", position: { x: 1360, y: 560 }, size: { w: 300, h: 200 } },
+    { flag: "animal-homes-medium", assetId: "flower", position: { x: 712, y: 610 }, size: { w: 70, h: 88 } },
+    { flag: "animal-homes-hard", assetId: "butterfly", position: { x: 990, y: 420 }, size: { w: 90, h: 90 } },
+  ],
 };

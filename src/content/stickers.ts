@@ -8,17 +8,18 @@ export interface Sticker {
 
 export const stickerIdFor = (gameId: string, level: Level) => `${gameId}-${level}`;
 
-const game = (gameId: string, ...assets: [intro: string, easy: string, medium: string, hard: string]): Sticker[] =>
+type Picture = [assetId: string, titleId: string];
+const game = (gameId: string, ...pictures: [intro: Picture, easy: Picture, medium: Picture, hard: Picture]): Sticker[] =>
   LEVELS.map((level, i) => ({
-    id: stickerIdFor(gameId, level), titleId: `game.${gameId}`, assetId: assets[i]!,
+    id: stickerIdFor(gameId, level), assetId: pictures[i]![0], titleId: pictures[i]![1],
   }));
 
 /** Phần thưởng cố định, biết trước: 16 sticker từ bốn trò và 8 sticker khám phá (docs/04 §7). */
 export const stickers: Sticker[] = [
-  ...game("count-carrots", "carrot", "basket-full", "bear", "carrot-patch"),
-  ...game("find-objects", "ball", "key", "duck", "star"),
-  ...game("jigsaw-puzzle", "shape-circle", "pic-house", "pic-boat", "pic-tree"),
-  ...game("animal-homes", "fish", "bird", "cow", "dog"),
+  ...game("count-carrots", ["carrot", "find.name.carrot"], ["basket-full", "carrots.basket"], ["bear", "character.npc-bear"], ["carrot-patch", "object.carrot-patch"]),
+  ...game("find-objects", ["ball", "find.name.ball"], ["key", "find.name.key"], ["duck", "character.npc-duck"], ["star", "find.name.star"]),
+  ...game("jigsaw-puzzle", ["shape-circle", "puzzle.name.shape-circle"], ["pic-house", "puzzle.name.pic-house"], ["pic-boat", "puzzle.name.pic-boat"], ["pic-tree", "puzzle.name.pic-tree"]),
+  ...game("animal-homes", ["fish", "homes.animal.fish"], ["bird", "homes.animal.bird"], ["cow", "homes.animal.cow"], ["dog", "homes.animal.dog"]),
   { id: "find-house-door", titleId: "object.house-door", assetId: "house-door" },
   { id: "find-flower", titleId: "object.flower-pot", assetId: "flower-pot" },
   { id: "find-watering-can", titleId: "object.watering-can", assetId: "watering-can" },

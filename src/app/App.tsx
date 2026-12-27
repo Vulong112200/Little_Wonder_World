@@ -189,7 +189,7 @@ export function App() {
             key={world.areaId}
             area={getArea(world.areaId)}
             world={world}
-            flags={save.world.flags}
+            flags={[...save.world.flags, ...save.rewards.stickerIds]}
             visitedAreaIds={save.world.visitedAreaIds}
             discoveredObjectIds={save.world.discoveredObjectIds}
             reducedMotion={reducedMotion}
@@ -254,7 +254,7 @@ export function App() {
         />
       )}
 
-      {screen.name === "stickers" && <StickerAlbum stickerIds={save.rewards.stickerIds} onClose={toWorld} />}
+      {screen.name === "stickers" && <StickerAlbum stickerIds={save.rewards.stickerIds} onSpeak={audio.speak} onClose={toWorld} />}
 
       {screen.name === "break" && (
         <ScreenFrame>

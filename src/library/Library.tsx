@@ -54,8 +54,14 @@ export function Library({ games, stickerIds, lastGameId, onOpen, onClose }: Libr
   );
 }
 
-/** Bộ sưu tập tĩnh. Ô trống chỉ là chỗ dán, không đếm số còn thiếu. */
-export function StickerAlbum({ stickerIds, onClose }: { stickerIds: readonly string[]; onClose: () => void }) {
+interface AlbumProps {
+  stickerIds: readonly string[];
+  onSpeak: (lineId: string) => void;
+  onClose: () => void;
+}
+
+/** Bộ sưu tập: chạm sticker để nghe tên. Ô trống chỉ là chỗ dán, không đếm số còn thiếu. */
+export function StickerAlbum({ stickerIds, onSpeak, onClose }: AlbumProps) {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
@@ -65,11 +71,11 @@ export function StickerAlbum({ stickerIds, onClose }: { stickerIds: readonly str
       <ul className={styles.album}>
         {stickers.map(({ id, assetId, titleId }) => {
           const earned = stickerIds.includes(id);
-          return (
-            <li key={id} data-earned={earned || undefined} role="img" aria-label={earned ? textOf(titleId) : text["stickers.hidden"]}>
-              {earned && <Art id={assetId} />}
+          return earned ? (
+            <li key={id} data-earned>
+              <button type="button" aria-label={textOf(titleId)} onClick={() => onSpeak(titleId)}><Art id={assetId} /></button>
             </li>
-          );
+          ) : <li key={id} role="img" aria-label={text["stickers.hidden"]} />;
         })}
       </ul>
     </main>

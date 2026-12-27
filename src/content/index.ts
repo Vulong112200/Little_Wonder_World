@@ -7,6 +7,7 @@ export { countCarrotsInfo } from "./minigames/count-carrots";
 export { animalHomes, animalHomesInfo, animals, foods } from "./minigames/animal-homes";
 export { findItems, findObjectsInfo, paintedShapes, paints, roomItems, roomPlaces } from "./minigames/find-objects";
 export { jigsawPuzzleInfo, puzzlePictures, puzzleShapes } from "./minigames/jigsaw-puzzle";
+export { skills } from "./skills";
 export { stickers, stickerIdFor, stickerAsset } from "./stickers";
 export { activityOf, areas, characters, getArea, HOME_AREA_ID } from "./world";
 

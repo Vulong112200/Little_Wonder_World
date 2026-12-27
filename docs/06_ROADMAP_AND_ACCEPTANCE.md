@@ -222,8 +222,8 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 Đợt 3, chiều sâu:
 - [x] P8-08 Mức `hard`, save version 2 và migration
 - [x] P8-09 Nội dung mới cho bốn trò
-- [ ] P8-10 Thế giới phản ứng phong phú hơn; chạm sticker nghe tên
-- [ ] P8-11 Phụ huynh xem kỹ năng và gợi ý chơi ngoài màn hình
+- [x] P8-10 Thế giới phản ứng phong phú hơn; chạm sticker nghe tên
+- [x] P8-11 Phụ huynh xem kỹ năng và gợi ý chơi ngoài màn hình
 - [ ] P8-12 📱 Bé chơi thử có người lớn, rồi mới chọn trò mở rộng
 
 **Kiểm thử:** mô phỏng bé chạm đoán; E2E mọi mức; chụp màn hình ngang và dọc.

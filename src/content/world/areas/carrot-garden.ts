@@ -23,13 +23,20 @@ export const carrotGarden: AreaDefinition = {
       id: "garden-watering-can", kind: "prop", labelId: "object.watering-can", assetId: "watering-can",
       position: { x: 430, y: 580 }, hitSize: { w: 170, h: 170 }, standAt: { x: 480, y: 720 },
       stickerId: "find-watering-can",
-      reactions: [{ animation: "pour", lineId: "say.watering-can", sfxId: "water" }],
+      reactions: [
+        { animation: "pour", lineId: "say.watering-can", sfxId: "water" },
+        { animation: "pour", lineId: "say.watering-can-2", sfxId: "water" },
+      ],
     },
     {
       id: "garden-butterfly", kind: "prop", labelId: "object.butterfly", assetId: "butterfly",
       position: { x: 640, y: 390 }, hitSize: { w: 150, h: 150 }, standAt: { x: 640, y: 570 },
       stickerId: "find-butterfly",
-      reactions: [{ animation: "fly", lineId: "say.butterfly", sfxId: "sparkle" }],
+      reactions: [
+        { animation: "fly", lineId: "say.butterfly", sfxId: "sparkle" },
+        { animation: "fly", lineId: "say.butterfly-2", sfxId: "sparkle" },
+        { animation: "wobble", lineId: "say.butterfly-3", sfxId: "leaf" },
+      ],
     },
     {
       id: "exit-to-home-yard", kind: "exit", toAreaId: "home-yard", arriveAt: { x: 780, y: 760 },
@@ -38,5 +45,9 @@ export const carrotGarden: AreaDefinition = {
     },
   ],
   hints: [{ lineId: "bear.count", targetObjectId: "garden-carrot-patch" }],
-  marks: [{ flag: "garden-basket-full", assetId: "basket-full", position: { x: 1450, y: 640 }, size: { w: 150, h: 130 } }],
+  marks: [
+    { flag: "garden-basket-full", assetId: "basket-full", position: { x: 1450, y: 640 }, size: { w: 150, h: 130 } },
+    { flag: "count-carrots-medium", assetId: "basket-full", position: { x: 1370, y: 760 }, size: { w: 150, h: 130 } },
+    { flag: "count-carrots-hard", assetId: "bird", position: { x: 1080, y: 380 }, size: { w: 84, h: 84 } },
+  ],
 };

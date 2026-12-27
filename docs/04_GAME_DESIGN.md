@@ -66,7 +66,7 @@ flowchart TD
 | Lời mời hoạt động | Hình trò chơi, nút Chơi, nút Để sau, nghe lại | Chơi / về thế giới |
 | Mini-game | Luật chung ở [10](10_MINIGAMES.md) | Kết thúc hoặc nút về |
 | Thư viện | Thẻ trò lớn, nhóm theo lĩnh vực | Chơi / về thế giới |
-| Tủ sticker | Bộ sưu tập tĩnh | Về thế giới |
+| Tủ sticker | Bộ sưu tập; chạm sticker để nghe tên | Về thế giới |
 | Tạm dừng | Tiếp tục, về thế giới | |
 | Parent Mode | Cài đặt người lớn | Về thế giới |
 
@@ -115,5 +115,5 @@ Phần thưởng cố định và biết trước, không ngẫu nhiên; không 
 ## 9. Parent Mode
 
 - Mở bằng **giữ 3 giây** trên nút trong màn hình Tạm dừng, sau đó xác nhận bằng một câu đọc chữ ngắn dành cho người lớn. Không dùng phép toán. Đây là rào tránh chạm nhầm, **không phải** cơ chế bảo mật.
-- Tính năng: âm lượng voice/music/SFX, giảm chuyển động, nhắc nghỉ, khóa mức độ khó, ẩn/hiện trò trong Library, hoạt động gần đây ở mức khái quát, xóa toàn bộ tiến độ (xác nhận hai bước).
+- Tính năng: âm lượng voice/music/SFX, giảm chuyển động, nhắc nghỉ, khóa mức độ khó, ẩn/hiện trò trong Library, hoạt động gần đây ở mức khái quát, kỹ năng bé đã làm quen kèm gợi ý chơi ngoài màn hình, xóa toàn bộ tiến độ (xác nhận hai bước).
 - Nhắc nghỉ: nhân vật ngáp và rủ nghỉ sau khi bé xong việc đang làm. Không cắt ngang, không khóa máy. Mặc định 15 phút **[GIẢ ĐỊNH]**.

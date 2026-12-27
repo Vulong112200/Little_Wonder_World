@@ -84,6 +84,11 @@ describe("mini-game", { concurrency: true }, () => {
     await page.appears("Giỏ cà rốt"); // chỉ mức vừa mới có nút giỏ
     await page.tap("Về thư viện");
     await page.tap("Về làng");
+    await page.tap("Tạm dừng");
+    await page.hold("Người lớn: giữ 3 giây", 3200);
+    await page.tap("Cài đặt");
+    await page.sees("Mỗi vật một số đếm: đã thử");
+    await page.tap("Về làng");
 
     await page.evaluate("window.realNow = Date.now; Date.now = () => window.realNow() + 16 * 60000");
     await page.tap("Chậu hoa");

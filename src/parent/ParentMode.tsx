@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { text, textOf } from "../content";
+import { skills, text, textOf } from "../content";
 import { LEVELS, type AppSettings, type Level, type MiniGameInfo, type SaveData } from "../contracts";
 import styles from "./Parent.module.css";
 
@@ -106,6 +106,21 @@ function Settings({ save, games, getStatus, onSettings, onReset, onClose }: Prop
             </ul>
           </>
         )}
+      </Section>
+
+      <Section title={text["parent.skills"]}>
+        <p>{text["parent.skills.note"]}</p>
+        <ul>
+          {skills.map(({ id, name, tip }) => {
+            const status = save.learning[id];
+            return status && (
+              <li key={id}>
+                <strong>{name}</strong>{`: ${text[`parent.skills.${status}`]}. `}
+                <span className={styles.tip}>{`${text["parent.skills.tip"]} ${tip}`}</span>
+              </li>
+            );
+          })}
+        </ul>
       </Section>
 
       <Section title={text["parent.data"]}>
