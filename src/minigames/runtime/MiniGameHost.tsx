@@ -5,6 +5,8 @@ import { Art, BigButton, Card, IconButton, ScreenFrame } from "../../ui";
 import { createSession } from "./session";
 import styles from "./MiniGameHost.module.css";
 
+const SETTLE_MS = 700; // bé đang chạm dở khi màn kết thúc hiện ra: chưa nhận chạm để không lỡ bấm Chơi lại
+
 export interface MiniGameHandle {
   /** Nút Back của máy: giống nút về. */
   exit: () => void;
@@ -33,6 +35,7 @@ export function MiniGameHost({ definition, level, sessionId, firstTime, audio, e
   const [Game] = useState(() => lazy(definition.load));
   const [phase, setPhase] = useState<"playing" | "finished">("playing");
   const [paused, setPaused] = useState(false);
+  const [settled, setSettled] = useState(false);
   // Giữ nguyên trong cả phiên, dù kết quả vừa được lưu.
   const [instructionLineId] = useState(firstTime ? definition.instructionLineId : null);
 
@@ -48,6 +51,12 @@ export function MiniGameHost({ definition, level, sessionId, firstTime, audio, e
     document.addEventListener("visibilitychange", onHide);
     return () => document.removeEventListener("visibilitychange", onHide);
   }, []);
+
+  useEffect(() => {
+    if (phase !== "finished") return;
+    const timer = setTimeout(() => setSettled(true), SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [phase]);
 
   const finish = () => {
     report(session.finish());
@@ -65,7 +74,7 @@ export function MiniGameHost({ definition, level, sessionId, firstTime, audio, e
             {(rewardAssetIds.length > 0 ? rewardAssetIds : [definition.thumbnailAssetId]).map((id) => <Art key={id} id={id} />)}
           </div>
           {rewardAssetIds.length > 0 && <p>{text["game.reward"]}</p>}
-          <div className={styles.row}>
+          <div className={styles.row} inert={!settled}>
             <BigButton icon="again" onClick={onReplay}>{text["game.again"]}</BigButton>
             <BigButton icon="back" secondary onClick={exit}>{exitLabel}</BigButton>
           </div>

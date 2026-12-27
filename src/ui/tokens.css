@@ -32,6 +32,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font: var(--text-body) / 1.4 var(--font);
+  -webkit-tap-highlight-color: transparent; /* Android phủ lớp xanh lên vật vừa chạm, làm sai màu tranh */
 }
 
 /* App đặt data-motion từ cài đặt của phụ huynh hoặc của máy. */

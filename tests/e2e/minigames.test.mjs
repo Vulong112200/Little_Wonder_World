@@ -37,6 +37,7 @@ describe("mini-game", { concurrency: true }, () => {
     await page.waitFor("Boolean(document.querySelector('[data-hand]'))", "bàn tay làm mẫu lần đầu");
     await playCarrots(page);
     await page.sees("Con có sticker mới!");
+    assert.equal(await page.has("Chơi lại"), false, "vừa hiện ra thì chưa nhận chạm");
     await page.tap("Chơi lại");
     await page.appears("Củ cà rốt");
     assert.equal(await page.evaluate("Boolean(document.querySelector('[data-hand]'))"), false, "chơi lại thì không làm mẫu nữa");

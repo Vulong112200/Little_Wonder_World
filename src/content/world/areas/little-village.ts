@@ -26,7 +26,7 @@ export const littleVillage: AreaDefinition = {
     },
     {
       id: "npc-hedgehog", kind: "npc", characterId: "npc-hedgehog", labelId: "character.npc-hedgehog", assetId: "hedgehog",
-      position: { x: 735, y: 775 }, hitSize: { w: 160, h: 180 }, standAt: { x: 590, y: 820 },
+      position: { x: 735, y: 775 }, hitSize: { w: 160, h: 180 }, standAt: { x: 565, y: 825 },
       activityObjectId: "village-easel",
       lineIds: ["hedgehog.hello", "hedgehog.paint", "hedgehog.any"],
       after: { flag: "village-painting-hung", lineIds: ["hedgehog.thanks", "hedgehog.any", "hedgehog.again"] },
