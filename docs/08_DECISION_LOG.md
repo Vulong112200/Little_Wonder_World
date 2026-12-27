@@ -35,6 +35,7 @@ Mục không có nhãn là đặc tả thiết kế suy ra từ các quyết đ�
 | DEC-016 | Làm code liên tục qua các phase, gate thiết bị để mở | Accepted |
 | DEC-017 | Giữ web, cài bằng PWA cho tablet trong nhà | Phần giữ web: Accepted. Phần cài PWA: **Superseded** bởi DEC-018 |
 | DEC-018 | Cài bằng APK bọc web | Accepted |
+| DEC-019 | Nâng chất lượng dạy học cho 4-6 tuổi, giọng tổng hợp thu sẵn | Accepted |
 
 DEC-007 đến DEC-015 được chủ dự án duyệt ngày 2026-12-26.
 
@@ -211,6 +212,21 @@ Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebVie
 - Code PWA (`scripts/pwa.js`, `scripts/sw.js`) còn dùng cho bản chạy trên trình duyệt và test, không phải cách cài được hỗ trợ.
 - P1-08 vẫn mở cho tới khi thử APK ở chế độ máy bay và sau khi khởi động lại máy.
 
+## DEC-019: Nâng chất lượng dạy học cho 4-6 tuổi
+
+**Status:** Accepted   **Ngày:** 2026-12-27
+
+**Quyết định:**
+- Làm sâu cho trẻ **4-6 tuổi** trước. Chỉ xét 7-10 tuổi sau khi bé chơi thử thấy tốt, và cần DEC mới.
+- **Sửa bốn trò hiện có rồi mới mở rộng.** Mỗi trò mới vẫn phải được duyệt riêng.
+- Giọng đọc là **giọng nữ tổng hợp, tạo sẵn thành file** và đóng gói trong app. Không tạo giọng lúc chơi, không gọi mạng, đúng DEC-004.
+
+**Lý do:** review ngày 2026-12-27 thấy phần dạy còn mỏng: chạm đoán vẫn được tính là tự làm, không có làm mẫu, ghép hình không gọi tên hình, sai mà không được giải thích. Trò mới dùng chung `minigames/kit`, nên sửa phần chung trước.
+
+**Phương án khác:** làm cho 4-10 tuổi ngay (gần như hai sản phẩm); thêm lĩnh vực mới trước (trò mới mang theo lỗi cũ); người thân thu hoặc thuê người đọc.
+
+**Hệ quả:** giọng cụ thể, vùng miền và giấy phép vẫn chờ chủ dự án nghe rồi chọn (Q-03). Mọi câu phải có người nghe duyệt (Q-06). Task ở Phase 8 của [06](06_ROADMAP_AND_ACCEPTANCE.md).
+
 ---
 
 **Q-01 đã trả lời (2026-12-27):** máy chuẩn là Galaxy Tab A7 (SM-T500), Android 12, khoảng 2,8 GB RAM, màn 2000 × 1200 60 Hz, chủ dự án đã kết nối để thử.
@@ -221,7 +237,7 @@ Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebVie
 
 | ID | Câu hỏi | Cần trước | Khuyến nghị |
 |---|---|---|---|
-| Q-03 | Giọng nữ vùng miền nào, nguồn thu âm, quyền sử dụng? | P6-01 | Nghe thử 2–3 mẫu trên tablet rồi chọn |
+| Q-03 | Giọng tổng hợp nào (DEC-019), vùng miền, quyền sử dụng? | P6-01 | Nghe thử 2–3 mẫu trên tablet rồi chọn; giọng Bắc hợp với lời thoại đang dùng "quả" |
 | Q-04 | Duyệt tên nhân vật, tên khu, phong cách hình, nguồn asset? | P2 dùng hình tạm; chốt trước Phase 6 | Duyệt đề xuất ở [09](09_ADVENTURE_WORLD.md) |
 | Q-06 | Ai rà soát nội dung giáo dục và phát âm? | Trước khi bé dùng bản Phase 6 | Một người lớn thành thạo tiếng Việt, lý tưởng là giáo viên mầm non |
 

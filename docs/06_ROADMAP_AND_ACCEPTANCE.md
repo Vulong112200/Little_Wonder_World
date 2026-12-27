@@ -205,6 +205,30 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 **Kiểm thử:** toàn bộ E2E + thiết bị.
 **Tiêu chí:** tiêu chí tổng thể bên dưới đạt trên tablet mục tiêu.
 
+## Phase 8: Chất lượng dạy học (DEC-019)
+
+**Mục tiêu:** bé 4-6 tuổi thật sự học được điều trò chơi muốn dạy.
+**Phụ thuộc:** code Phase 5. Giọng đọc làm ở P6-01, P6-03.
+
+Đợt 1, sửa cách dạy của bốn trò:
+- [ ] P8-01 Chạm đoán không được tính là tự làm được
+- [ ] P8-02 Chỉ ghi kỹ năng thật sự có ở mức vừa chơi
+- [ ] P8-03 Lượt sau chờ đọc xong lời khen
+- [ ] P8-04 Từ lời mời vào thẳng trò, bỏ màn giới thiệu thứ hai
+- [ ] P8-05 Làm mẫu bằng bàn tay ở lần đầu và khi bé cần giúp nhiều
+- [ ] P8-06 Gọi tên hình và tranh, giải thích khi chưa đúng, bỏ chữ mơ hồ
+- [ ] P8-07 Nhân vật và cảnh của khu có mặt trong trò
+
+Đợt 3, chiều sâu:
+- [ ] P8-08 Mức `hard`, save version 2 và migration
+- [ ] P8-09 Nội dung mới cho bốn trò
+- [ ] P8-10 Thế giới phản ứng phong phú hơn; chạm sticker nghe tên
+- [ ] P8-11 Phụ huynh xem kỹ năng và gợi ý chơi ngoài màn hình
+- [ ] P8-12 📱 Bé chơi thử có người lớn, rồi mới chọn trò mở rộng
+
+**Kiểm thử:** mô phỏng bé chạm đoán; E2E mọi mức; chụp màn hình ngang và dọc.
+**Tiêu chí:** bé tự chơi xong một trò không cần đọc hộ, nói lại được một điều vừa học, làm sai vẫn thoải mái thử tiếp.
+
 ---
 
 ## Tiêu chí nghiệm thu tổng thể
