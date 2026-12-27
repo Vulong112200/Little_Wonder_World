@@ -14,7 +14,7 @@ Một thế giới nhỏ bé muốn khám phá, nơi việc học đến từ ch
 - **Mini-game là hoạt động bổ trợ độc lập**, mở được từ thế giới **và** từ Thư viện, cùng một implementation.
 - **Khám phá Hybrid:** tự do trong các khu, gợi ý nhẹ, không khóa, không ép thứ tự.
 - **Chạm là đủ:** không joystick, bàn phím, kéo chính xác, đa chạm.
-- Bản đầu: 1 sân nhà + 3 khu; 4 trò (đếm cà rốt, tìm đồ vật, ghép hình, nhà của động vật).
+- Bản đầu: 1 sân nhà + 3 khu; 4 trò (đếm cà rốt, tìm đồ vật, ghép hình, nhà của động vật). Sau đó thêm Góc tô màu (DEC-020).
 - Giọng **nữ tiếng Việt**. Học cân bằng sáu lĩnh vực.
 
 Hướng "Mini-game Collection" cũ **đã bị thay thế** (DEC-001). `docs/archive/` chỉ để truy vết, **không dùng làm căn cứ, không sửa**.

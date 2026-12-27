@@ -6,4 +6,5 @@ export const characters: CharacterDefinition[] = [
   { id: "npc-bear", nameId: "character.npc-bear", assetId: "bear" },
   { id: "npc-duck", nameId: "character.npc-duck", assetId: "duck" },
   { id: "npc-turtle", nameId: "character.npc-turtle", assetId: "turtle" },
+  { id: "npc-hedgehog", nameId: "character.npc-hedgehog", assetId: "hedgehog" },
 ];

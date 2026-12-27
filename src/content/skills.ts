@@ -16,4 +16,7 @@ export const skills = [
   { id: "discovery.animals", name: "Con vật", tip: "Cùng bé bắt chước tiếng kêu và dáng đi của con vật." },
   { id: "discovery.habitats", name: "Nơi sống của con vật", tip: "Khi ra ngoài, cùng bé tìm tổ chim hoặc tổ kiến." },
   { id: "discovery.food", name: "Thức ăn của con vật", tip: "Hỏi bé: con mèo nhà mình, con chim ngoài sân ăn gì?" },
+  { id: "creativity.colors", name: "Màu sắc", tip: "Trên đường đi, cùng bé tìm ba thứ có màu đỏ." },
+  { id: "creativity.choice", name: "Tự chọn theo ý mình", tip: "Đưa bé giấy và bút màu, để bé tự vẽ rồi kể cho bạn nghe." },
+  { id: "creativity.compose", name: "Sắp xếp một bức tranh", tip: "Cùng bé nhặt lá, xếp thành hình con vật trên giấy." },
 ];

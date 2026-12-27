@@ -52,7 +52,7 @@ Mỗi logic quan trọng có test. Không skip test hoặc hạ ngưỡng để 
 
 ## 5. Kiểm tra trên thiết bị
 
-- Cài APK (DEC-018); bật chế độ máy bay; khởi động lại máy; mở và chơi cả bốn trò.
+- Cài APK (DEC-018); bật chế độ máy bay; khởi động lại máy; mở và chơi cả năm trò.
 - Landscape, portrait, xoay giữa chừng.
 - Xuống nền và quay lại; khóa màn hình lúc đang có voice; nút Back.
 - Cập nhật bản mới giữ được tiến độ.

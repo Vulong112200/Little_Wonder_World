@@ -98,7 +98,7 @@ App xuống nền khi đang ở thế giới: quay lại thì thấy Tạm dừn
 
 | Sự kiện | Phần thưởng |
 |---|---|
-| Lần đầu hoàn thành một trò ở một mức | Một sticker (tối đa 16 cho 4 trò × 4 mức) |
+| Lần đầu hoàn thành một trò ở một mức | Một sticker (tối đa 20 cho 5 trò × 4 mức) |
 | Lần đầu hoàn thành một trò | Dấu ấn trong khu tương ứng |
 | Lần đầu chạm một "điều bất ngờ" | Một sticker khám phá (2 mỗi khu, tổng 8) |
 | Chơi lại | Lời khen và hiệu ứng, **không** thêm sticker |

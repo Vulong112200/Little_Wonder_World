@@ -138,6 +138,9 @@ ID dùng chung trong content và Learning System.
 | `discovery.animals` | Nhận biết con vật | `animal-homes` |
 | `discovery.habitats` | Nơi sống của con vật | `animal-homes` |
 | `discovery.food` | Thức ăn của con vật | `animal-homes` |
+| `creativity.colors` | Gọi tên và chọn màu | `art-corner` |
+| `creativity.choice` | Tự chọn theo ý mình | `art-corner` |
+| `creativity.compose` | Sắp xếp một bức tranh | `art-corner` |
 
 Mỗi mức chỉ ghi những kỹ năng thật sự được luyện ở mức đó (`skillIds` trong `content/minigames`).
 

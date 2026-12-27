@@ -135,7 +135,7 @@ async function createPage(send, listen, width, height) {
       if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
       return result.value;
     },
-    async waitFor(expression, what = expression, timeout = 10000) {
+    async waitFor(expression, what = expression, timeout = 15000) {
       const until = Date.now() + timeout;
       while (Date.now() < until) {
         // Trang đang chuyển thì evaluate có thể lỗi; thử lại.

@@ -10,7 +10,7 @@ export interface AssetEntry {
 }
 
 /**
- * lineId -> file giọng đọc, do `npm run build:voice` tạo. Còn `placeholder` cho tới khi có người nghe duyệt từng câu (Q-06).
+ * lineId -> file giọng đọc, do `npm run build:voice` tạo. Chủ dự án đã duyệt giọng; từng câu vẫn cần nghe duyệt (Q-06).
  * Câu thiếu file sẽ hiện phụ đề.
  * SFX và nhạc được tổng hợp trong src/audio/synth.ts, hình là SVG trong src/ui/art, nên không có file ở đây.
  */
@@ -19,7 +19,6 @@ export const voiceManifest: Record<string, AssetEntry> = Object.fromEntries(
     path: `audio/vi/${file}`,
     source: "Piper 1.9.2, giọng vi_VN-vais1000-medium",
     license: "CC BY 4.0 (VAIS-1000)",
-    reviewedBy: "",
-    placeholder: true,
+    reviewedBy: "Chủ dự án (duyệt giọng chung, 2026-12-27)",
   }]),
 );

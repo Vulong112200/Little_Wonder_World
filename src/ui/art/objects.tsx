@@ -178,6 +178,29 @@ export const objects: ArtSet = {
       <g fill="#e4574c" stroke="none"><circle cx="54" cy="132" r="7" /><circle cx="110" cy="122" r="7" /><circle cx="160" cy="138" r="7" /></g>
     </>
   )],
+  easel: [170, 200, (
+    <>
+      <path d="M85 12v170M48 132L24 192M122 132l24 60" stroke="#a87440" strokeWidth="11" />
+      <path d="M18 26h134v106H18z" fill="#ffffff" />
+      <path d="M36 112q16-40 34-14t30-26q18 10 34 40z" fill="#8bd07f" strokeWidth="4" />
+      <circle cx="118" cy="52" r="12" fill="#ffd23f" strokeWidth="4" />
+      <path d="M38 62q12-20 24 0q12-20 24 0" fill="none" stroke="#e4574c" strokeWidth="6" />
+      <path d="M10 134h150v14H10z" fill="#d9a066" />
+    </>
+  )],
+  palette: [120, 120, (
+    <>
+      <path d="M60 14C22 14 8 42 10 66c2 28 26 42 46 40c14-2 6-16 12-24c8-10 42 6 42-24C110 32 88 14 60 14z" fill="#e6b87a" />
+      <g strokeWidth="3"><circle cx="38" cy="44" r="10" fill="#e4574c" /><circle cx="66" cy="33" r="10" fill="#ffd23f" /><circle cx="90" cy="50" r="10" fill="#4f93dc" /><circle cx="32" cy="74" r="10" fill="#5fb85a" /></g>
+    </>
+  )],
+  rainbow: [260, 140, (
+    <g fill="none" strokeWidth="15" strokeLinecap="butt">
+      <path d="M18 132a112 112 0 0 1 224 0" stroke="#e4574c" /><path d="M33 132a97 97 0 0 1 194 0" stroke="#f59134" />
+      <path d="M48 132a82 82 0 0 1 164 0" stroke="#ffd23f" /><path d="M63 132a67 67 0 0 1 134 0" stroke="#5fb85a" />
+      <path d="M78 132a52 52 0 0 1 104 0" stroke="#4f93dc" /><path d="M93 132a37 37 0 0 1 74 0" stroke="#9468c9" />
+    </g>
+  )],
   "mark-picture": [80, 80, (
     <>
       <path d="M4 4h72v72H4z" fill="#d9ab74" /><path d="M13 13h54v54H13z" fill="#c4e8f7" />

@@ -36,6 +36,7 @@ Mục không có nhãn là đặc tả thiết kế suy ra từ các quyết đ�
 | DEC-017 | Giữ web, cài bằng PWA cho tablet trong nhà | Phần giữ web: Accepted. Phần cài PWA: **Superseded** bởi DEC-018 |
 | DEC-018 | Cài bằng APK bọc web | Accepted |
 | DEC-019 | Nâng chất lượng dạy học cho 4-6 tuổi, giọng tổng hợp thu sẵn | Accepted |
+| DEC-020 | Trò thứ năm: Góc tô màu (Sáng tạo) | Accepted |
 
 DEC-007 đến DEC-015 được chủ dự án duyệt ngày 2026-12-26.
 
@@ -227,6 +228,18 @@ Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebVie
 
 **Hệ quả:** giọng cụ thể, vùng miền và giấy phép vẫn chờ chủ dự án nghe rồi chọn (Q-03). Mọi câu phải có người nghe duyệt (Q-06). Task ở Phase 8 của [06](06_ROADMAP_AND_ACCEPTANCE.md).
 
+## DEC-020: Góc tô màu, trò đầu tiên của lĩnh vực Sáng tạo
+
+**Status:** Accepted   **Ngày:** 2026-12-27
+
+**Quyết định:** chủ dự án duyệt giọng và yêu cầu làm phần Sáng tạo. Thêm trò `art-corner` ([10 §3.5](10_MINIGAMES.md)) và nhân vật Nhím Nâu ở Xóm Nhỏ. Bé tự chọn tranh, tô và dán tùy ý, tự quyết định khi nào xong.
+
+- **Không có đúng hay sai**, không chấm, không so sánh, không khen chê đẹp xấu. Mọi lượt báo `support: none`; mức cao hơn chỉ nghĩa là nhiều đồ vẽ hơn.
+- Làm trước P8-12 (bé chơi thử) theo yêu cầu của chủ dự án. P8-12 vẫn mở và nay gồm cả trò này.
+- **Tranh của bé chưa được lưu lại.** Trong làng chỉ có dấu ấn chung. Lưu tranh cần đổi `MiniGameResult` và cấu trúc save, nên để thành quyết định riêng.
+
+**Phương án khác:** vẽ tự do bằng ngón tay (cần kéo liên tục, trái nguyên tắc "chạm là đủ"); trang trí nhà trong thế giới (đụng tới lõi Adventure).
+
 ---
 
 **Q-01 đã trả lời (2026-12-27):** máy chuẩn là Galaxy Tab A7 (SM-T500), Android 12, khoảng 2,8 GB RAM, màn 2000 × 1200 60 Hz, chủ dự án đã kết nối để thử.
@@ -237,7 +250,7 @@ Hiệu năng không đạt **không** phải lý do chọn Capacitor, vì WebVie
 
 | ID | Câu hỏi | Cần trước | Khuyến nghị |
 |---|---|---|---|
-| Q-03 | Giọng tổng hợp nào (DEC-019), vùng miền, quyền sử dụng? | P6-01 | **Tạm chốt 2026-12-27:** chủ dự án giao Claude chọn. Dùng Piper `vi_VN-vais1000-medium`, chậm hơn mặc định (`length_scale` 1.2), dữ liệu CC BY 4.0. Claude không nghe được nên chỉ dựa vào giấy phép, cao độ và kiểu phiên âm; còn chờ người nghe duyệt (Q-06). Đổi giọng chỉ cần chạy lại `npm run build:voice -- --all` |
+| Q-03 | Giọng tổng hợp nào (DEC-019), vùng miền, quyền sử dụng? | P6-01 | **Đã trả lời 2026-12-27:** chủ dự án giao Claude chọn, rồi nghe và duyệt giọng. Dùng Piper `vi_VN-vais1000-medium`, chậm hơn mặc định (`length_scale` 1.2), dữ liệu CC BY 4.0. Phát âm từng câu vẫn cần nghe duyệt (Q-06). Đổi giọng chỉ cần chạy lại `npm run build:voice -- --all` |
 | Q-04 | Duyệt tên nhân vật, tên khu, phong cách hình, nguồn asset? | P2 dùng hình tạm; chốt trước Phase 6 | Duyệt đề xuất ở [09](09_ADVENTURE_WORLD.md) |
 | Q-06 | Ai rà soát nội dung giáo dục và phát âm? | Trước khi bé dùng bản Phase 6 | Một người lớn thành thạo tiếng Việt, lý tưởng là giáo viên mầm non |
 

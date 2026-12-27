@@ -59,7 +59,7 @@ Gợi ý *hiển thị* đi sau một nhịp: lần chưa đúng đầu tiên ch
 
 Đây là thông tin để chọn độ khó, **không phải điểm** và không hiển thị cho bé.
 
-## 3. Đặc tả bốn trò
+## 3. Đặc tả năm trò
 
 Chung cho cả bốn: tuổi 4 (mở rộng tới 6); mở từ Library bằng thẻ trong nhóm lĩnh vực; accessibility theo [12](12_UX_AUDIO_AND_ASSETS.md); kết quả là `MiniGameResult`.
 
@@ -135,6 +135,23 @@ Không yêu cầu xoay mảnh.
 
 **Độ chính xác:** chỉ dùng cặp rõ ràng trong ngữ cảnh đang hiển thị. Con vật sống được nhiều nơi (ếch, rùa, vịt) phải chấp nhận mọi đáp án đúng, hoặc không đưa vào. Mỗi cặp cần người rà soát (Q-06).
 
+### 3.5 `art-corner`: Góc tô màu (DEC-020)
+
+| | |
+|---|---|
+| Lĩnh vực / kỹ năng | Sáng tạo: `creativity.colors`, `creativity.choice`; từ Medium thêm `creativity.compose` |
+| Mở từ Adventure | `little-village` / `village-easel` |
+| Tương tác | Chọn 1 trong 3 tranh → chạm màu → chạm vùng để tô, tô lại tùy ý. Chạm hình dán → chạm tranh để dán; chạm lại hình đã dán để gỡ |
+| Hướng dẫn | "Con chọn màu, rồi chạm vào tranh nhé!" |
+| Intro | Tranh 3–4 vùng lớn, 4 màu |
+| Easy | Tranh 5–6 vùng, 6 màu |
+| Medium | Tranh có nền, 8 màu, 4 hình dán |
+| Hard | Cảnh trống (đồng cỏ, bãi biển, trời đêm), 8 màu, 8 hình dán: bé tự dựng cảnh |
+| Đúng / chưa đúng | Không có. Cá tím, trời hồng đều được |
+| Hoàn thành | Bé tự bấm **Xong** (chỉ hiện khi đã tô hoặc dán). Tranh được đóng khung, cùng đọc tên các màu đã dùng |
+
+Vì không có đúng sai, mọi lượt báo `support: none` và mức tăng dần theo số lần chơi.
+
 ## 4. Độ khó [ĐỀ XUẤT KỸ THUẬT]
 
 Learning System chọn mức khi launch:
@@ -149,11 +166,11 @@ Learning System chọn mức khi launch:
 
 ## 5. Thư viện (Library)
 
-- Thẻ lớn có hình, chạm là đọc tên và mở Lời mời. Nhóm: Tiếng Việt, Toán, Logic, Khám phá; ẩn nhóm trống.
+- Thẻ lớn có hình, chạm là đọc tên và mở Lời mời. Nhóm: Tiếng Việt, Toán, Logic, Khám phá, Sáng tạo; ẩn nhóm trống.
 - Chỉ hiện dấu "đã chơi" bằng sticker đã nhận; không %, không sao, không khóa.
 - Luôn có nút "Về làng".
 - Library không phải màn hình khởi động.
 
 ## 6. Mở rộng
 
-Tiếng Anh (nghe từ, chọn hình) và Góc sáng tạo (tô màu, sticker, âm thanh) ở backlog. Thêm trò mới theo công thức ở [07 §4](07_CLAUDE_CODE_GUIDE.md). Trò mới phải có lối vào từ cả Adventure lẫn Library.
+Tiếng Anh (nghe từ, chọn hình) và hoạt động âm thanh ở backlog. Thêm trò mới theo công thức ở [07 §4](07_CLAUDE_CODE_GUIDE.md). Trò mới phải có lối vào từ cả Adventure lẫn Library.

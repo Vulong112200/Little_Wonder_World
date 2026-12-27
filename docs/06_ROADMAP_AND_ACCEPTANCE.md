@@ -5,8 +5,8 @@
 ## Trạng thái
 
 - **Phase hiện tại:** code đã tới hết Phase 5 theo DEC-016 và Phase 8 tới P8-11 theo DEC-019; gate từ Phase 0 vẫn mở. P0-05 chờ duyệt tài liệu; P1-08 chờ thử APK ở chế độ máy bay (DEC-018).
-- **Task kế tiếp:** mọi việc còn lại cần người: nghe duyệt giọng (Q-06, P6-01), duyệt hình (Q-04), bé chơi thử (P2-10, P8-12), và kiểm tra tay trên tablet (P1-08, P7-01).
-- **Code:** bốn khu, bốn mini-game (bốn mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, giọng nữ tổng hợp đọc mọi câu (chưa có người nghe duyệt) kèm phụ đề, APK bọc web (DEC-018). Hình là SVG tự vẽ, đang coi là hình tạm.
+- **Task kế tiếp:** mọi việc còn lại cần người: nghe duyệt từng câu (Q-06, P6-03), duyệt hình (Q-04), bé chơi thử (P2-10, P8-12), và kiểm tra tay trên tablet (P1-08, P7-01).
+- **Code:** bốn khu, năm mini-game (bốn mức), Thư viện, tiến độ, sticker, Parent Mode, nhắc nghỉ, giọng nữ tổng hợp đọc mọi câu (đã duyệt giọng, chưa duyệt từng câu) kèm phụ đề, APK bọc web (DEC-018). Hình là SVG tự vẽ, đang coi là hình tạm.
 - **Cập nhật:** 2026-12-27
 
 Ký hiệu: `[ ]` chưa làm · `[x]` xong · 🔐 cần chủ dự án duyệt trước khi làm · 📱 cần tablet thật.
@@ -175,7 +175,7 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 **Đầu ra:** hình, giọng, âm thanh chính thức.
 **Phụ thuộc:** Phase 5, Q-03, Q-04, Q-06.
 
-- [ ] P6-01 🔐 Chọn giọng nữ; nghe thử trên tablet. *Đã tạm chọn Piper vais1000 (Q-03); còn nghe thử*
+- [x] P6-01 🔐 Chọn giọng nữ; nghe thử trên tablet. *Piper vais1000, chủ dự án duyệt 2026-12-27 (Q-03)*
 - [ ] P6-02 🔐 Duyệt character sheet và một cảnh mẫu
 - [ ] P6-03 Thu, xử lý toàn bộ câu thoại. *Đã tạo và gắn đủ file; còn nghe duyệt từng câu (Q-06)*
 - [ ] P6-04 Hình chính thức bốn khu, nhân vật, bốn trò
@@ -226,6 +226,9 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 - [x] P8-11 Phụ huynh xem kỹ năng và gợi ý chơi ngoài màn hình
 - [ ] P8-12 📱 Bé chơi thử có người lớn, rồi mới chọn trò mở rộng
 
+Đợt 4, mở rộng, duyệt từng trò:
+- [x] P8-13 Góc tô màu (DEC-020)
+
 **Kiểm thử:** mô phỏng bé chạm đoán; E2E mọi mức; chụp màn hình ngang và dọc.
 **Tiêu chí:** bé tự chơi xong một trò không cần đọc hộ, nói lại được một điều vừa học, làm sai vẫn thoải mái thử tiếp.
 
@@ -239,7 +242,7 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 | AC-02 | Vào được mọi khu, theo thứ tự bất kỳ, từ lần chơi đầu |
 | AC-03 | Bỏ qua mọi gợi ý vẫn chơi tiếp bình thường |
 | AC-04 | Dùng được toàn bộ app chỉ bằng chạm một ngón (vào Parent Mode cần giữ) |
-| AC-05 | Cả bốn trò mở được từ thế giới và Library, cùng implementation |
+| AC-05 | Mọi trò mở được từ thế giới và Library, cùng implementation |
 | AC-06 | Kết thúc hoặc thoát trò thì về đúng nơi gọi |
 | AC-07 | Không cần biết đọc để chơi; mọi chỉ dẫn có giọng nữ tiếng Việt và nghe lại được |
 | AC-08 | Không timer, mạng, điểm, buzzer, phạt |
@@ -272,12 +275,13 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 | Logic | Ghép hình | Phân loại, mẫu lặp |
 | Khám phá | Nhà của động vật, vật trong khu | Con vật và thức ăn, thời tiết |
 | Tiếng Anh | Chưa có | **Ưu tiên 1:** nghe từ, chọn hình |
-| Sáng tạo | Chưa có | **Ưu tiên 2:** tô màu, trang trí |
+| Sáng tạo | Góc tô màu | Giữ lại tranh của bé, âm thanh |
 
 ## Backlog
 
 Chưa duyệt để làm; mỗi mục cần đồng ý trước:
-- Tiếng Anh, Góc sáng tạo, và khu tương ứng.
+- Tiếng Anh và khu tương ứng.
+- Lưu tranh của bé và treo trong làng (đổi `MiniGameResult` và save).
 - Khu mới, ngày/đêm, thời tiết, trang trí nhà.
 - Khu rộng hơn một màn hình (camera), waypoint.
 - Xuất/nhập save; nhiều hồ sơ trẻ trên một máy.

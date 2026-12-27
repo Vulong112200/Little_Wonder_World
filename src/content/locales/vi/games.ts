@@ -1,4 +1,5 @@
 import { animalHomes, animals, foods } from "../../minigames/animal-homes";
+import { artColors, artPictures } from "../../minigames/art-corner";
 import { findItems, paintedShapes, paints, roomPlaces } from "../../minigames/find-objects";
 import { puzzlePictures, puzzleShapes } from "../../minigames/jigsaw-puzzle";
 
@@ -66,6 +67,11 @@ const puzzles = Object.fromEntries([
   ]),
 ]);
 
+const art = Object.fromEntries([
+  ...artColors.map(({ id, name }) => [`art.color.${id}`, `${capital(name)}!`]),
+  ...artPictures.map(({ id, name }) => [`art.picture.${id}`, `${capital(name)}!`]),
+]);
+
 export const gameText: Record<string, string> = {
   "game.count-carrots": "Đếm cà rốt",
   "carrots.instruction": "Mình cùng nhổ cà rốt nhé!",
@@ -104,4 +110,14 @@ export const gameText: Record<string, string> = {
   "homes.instruction": "Mình đưa các bạn về nhà nhé!",
   "homes.feed": "Mình mời các bạn ăn nhé!",
   ...homes,
+
+  "game.art-corner": "Góc tô màu",
+  "art.instruction": "Mình cùng tô màu nhé!",
+  "art.choose": "Con thích bức tranh nào?",
+  "art.paint": "Con chọn màu, rồi chạm vào tranh nhé!",
+  "art.done": "Đây là bức tranh của con!",
+  "art.colors": "Mình cùng đọc tên màu nào.",
+  "art.palette": "Bảng màu",
+  "art.rainbow": "Cầu vồng",
+  ...art,
 };

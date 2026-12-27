@@ -10,6 +10,21 @@ const face = (x: number, y: number, gap = 22) => (
 );
 
 export const characters: ArtSet = {
+  hedgehog: [160, 180, (
+    <>
+      <path d="M80 22l14 18 18-12 6 21 22-5-1 22 20 4-9 19 14 14-16 13 8 19-20 5 2 20-21-2-5 18H48l-5-18-21 2 2-20-20-5 8-19-16-13 14-14-9-19 20-4-1-22 22 5 6-21 18 12z" transform="translate(6 6) scale(0.93)" fill="#8f6a4c" />
+      <ellipse cx="58" cy="168" rx="17" ry="9" fill="#f3d3ae" />
+      <ellipse cx="102" cy="168" rx="17" ry="9" fill="#f3d3ae" />
+      <ellipse cx="80" cy="112" rx="44" ry="50" fill="#f3d3ae" />
+      {face(80, 98, 18)}
+      <ellipse cx="80" cy="110" rx="8" ry="6" fill={INK} stroke="none" />
+      <path d="M72 121q8 9 16 0" fill="none" strokeWidth="3" />
+      <path d="M36 56q4-34 48-32q42 0 42 28q-44 18-90 4z" fill="#d9486a" />
+      <path d="M82 24l4-14" />
+      <path d="M124 128l26-34" stroke="#b98443" strokeWidth="7" /><path d="M146 98l9-15 3 11z" fill="#4f93dc" strokeWidth="3" />
+      <circle cx="122" cy="130" r="9" fill="#f3d3ae" />
+    </>
+  )],
   rabbit: [160, 220, (
     <>
       <g fill="#ffffff">

@@ -4,6 +4,7 @@ import { worldText } from "./locales/vi/world";
 
 export { text };
 export { countCarrotsInfo } from "./minigames/count-carrots";
+export { artColors, artCornerInfo, artPictures, artStamps, artTools } from "./minigames/art-corner";
 export { animalHomes, animalHomesInfo, animals, foods } from "./minigames/animal-homes";
 export { findItems, findObjectsInfo, paintedShapes, paints, roomItems, roomPlaces } from "./minigames/find-objects";
 export { jigsawPuzzleInfo, puzzlePictures, puzzleShapes } from "./minigames/jigsaw-puzzle";

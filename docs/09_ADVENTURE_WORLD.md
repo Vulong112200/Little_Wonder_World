@@ -28,6 +28,7 @@ flowchart TD
 | `npc-cat` | Mèo Mít | Bạn ở sân nhà; chào, gợi ý nơi hay |
 | `npc-bear` | Bác Gấu | Làm vườn; mời đếm cà rốt |
 | `npc-duck` | Cô Vịt | Ở xóm; hay quên đồ, nhờ tìm giúp |
+| `npc-hedgehog` | Nhím Nâu | Xóm Nhỏ; thích vẽ, mời bé tô tranh |
 | `npc-turtle` | Bạn Rùa | Bờ ao; kể về các con vật |
 
 Mọi lời thoại do **một giọng nữ dẫn chuyện** đọc (DEC-004). Không đóng nhiều giọng ở bản đầu. NPC không buồn hoặc giận khi bé từ chối.
@@ -68,11 +69,13 @@ Dấu ấn: giỏ cà rốt đầy (`flag: garden-basket-full`).
 |---|---|---|---|
 | `village-lost-basket` | activity → `find-objects` | Lời mời Tìm đồ vật | |
 | `npc-duck` | npc | Nhờ tìm đồ | |
+| `village-easel` | activity → `art-corner` | Lời mời Góc tô màu | |
+| `npc-hedgehog` | npc | Rủ bé tô tranh | |
 | `village-doorbell` | prop | Chuông kêu, có bạn vẫy tay ở cửa sổ | ✓ |
 | `village-mailbox` | prop | Lá thư bay ra rồi chui vào | ✓ |
 | `exit-to-home-yard` | exit | Về sân nhà | |
 
-Dấu ấn: đồ của Cô Vịt xếp gọn (`flag: village-basket-tidy`).
+Dấu ấn: đồ của Cô Vịt xếp gọn (`flag: village-basket-tidy`); tranh treo ở nhà hồng (`flag: village-painting-hung`).
 
 ### 4.4 `pond-forest`: Bờ Ao và Rừng
 

@@ -70,6 +70,8 @@ export const text = {
   "game.finished": "Hoan hô! Mình làm xong rồi!",
   "game.reward": "Con có sticker mới!",
   "game.sorry": "Ôi, trò này đang nghỉ một chút.",
+  "art.finish": "Xong",
+  "art.region": "Chỗ tô màu",
   "library.title": "Thư viện",
   "library.back": "Về thư viện",
   "library.vietnamese": "Tiếng Việt",

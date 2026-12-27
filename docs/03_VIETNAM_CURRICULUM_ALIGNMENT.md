@@ -83,9 +83,10 @@ Các cột là gợi ý thiết kế, không phải yêu cầu bắt buộc củ
 | Tìm đồ vật | `vi.*` | Nghe hiểu, vốn từ |
 | Ghép hình | `logic.*` | Hình phẳng, vị trí |
 | Nhà của động vật | `discovery.*` | Quan sát, tìm hiểu tự nhiên |
+| Góc tô màu | `creativity.*` | Màu sắc, thể hiện ý thích, bố cục |
 | Khám phá các khu | Vốn từ, nghe hiểu tình cờ | Nghe-nói, hứng thú |
 
-Tiếng Anh và Sáng tạo chưa có hoạt động ở bản đầu; theo dõi độ phủ trong backlog ([06](06_ROADMAP_AND_ACCEPTANCE.md)). Các liên hệ này là định hướng thiết kế, chưa được cơ quan giáo dục thẩm định.
+Tiếng Anh chưa có hoạt động; theo dõi độ phủ trong backlog ([06](06_ROADMAP_AND_ACCEPTANCE.md)). Các liên hệ này là định hướng thiết kế, chưa được cơ quan giáo dục thẩm định.
 
 ## 8. Không dạy sai hoặc gây hiểu lầm
 

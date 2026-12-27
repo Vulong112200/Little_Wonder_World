@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import { renderToReadableStream } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { activityOf, animalHomes, animals, foods, areas, findItems, paintedShapes, paints, puzzlePictures, puzzleShapes, skills, stickers, stickerIdFor, textOf } from "../../content";
+import { activityOf, artColors, artPictures, artStamps, artTools, animalHomes, animals, foods, areas, findItems, paintedShapes, paints, puzzlePictures, puzzleShapes, skills, stickers, stickerIdFor, textOf } from "../../content";
 import { LEVELS } from "../../contracts";
 import { hasArt } from "../../ui";
 import { helpFor, supportFor } from "../kit";
+import { drawings } from "../games/art-corner/pictures";
+import { addStamp, closingLines, picturesFor, type Stamp } from "../games/art-corner/rules";
 import { createRounds as homeRounds, hintOf, isHome, promptOf as homePrompt } from "../games/animal-homes/rules";
 import { correctionOf, createRounds as findRounds, praiseOf, promptOf as findPrompt } from "../games/find-objects/rules";
 import { createRounds as puzzleRounds, pieceViewBox, type PuzzleRound } from "../games/jigsaw-puzzle/rules";
@@ -150,6 +152,28 @@ test("ghép hình: mảnh khớp chỗ trống, cắt tranh phủ kín không ch
   expect(["0", "1", "2", "3"].map((slot) => pieceViewBox(round!, slot))).toEqual(["0 0 200 150", "200 0 200 150", "0 150 200 150", "200 150 200 150"]);
   [...puzzleShapes, ...puzzlePictures].forEach(({ id }) => expect(hasArt(id), id).toBe(true));
   puzzleShapes.forEach(({ id }) => ["name", "right", "wrong"].forEach((line) => expect(textOf(`puzzle.${line}.${id}`)).not.toBe("")));
+});
+
+test("góc tô màu: mức nào cũng có ba tranh để chọn, đủ nét vẽ, màu và tên", () => {
+  for (const level of LEVELS) {
+    expect(new Set(picturesFor(level).map(({ id }) => id)).size).toBe(3);
+    expect(artColors.length).toBeGreaterThanOrEqual(artTools[level].colors);
+    expect(artStamps.length).toBeGreaterThanOrEqual(artTools[level].stamps);
+  }
+  expect(Object.keys(drawings).sort()).toEqual(artPictures.map(({ id }) => id).sort());
+  artPictures.forEach(({ id }) => expect(textOf(`art.picture.${id}`)).not.toBe(""));
+  artStamps.forEach(({ id, nameId }) => expect(hasArt(id) && textOf(nameId), id).toBeTruthy());
+});
+
+test("góc tô màu: hình dán luôn nằm trong tranh; câu kết đọc đúng màu đã dùng", () => {
+  let stamps: Stamp[] = [];
+  for (let i = 0; i < 40; i++) stamps = addStamp(stamps, "star", i % 2 ? -50 : 900, 0);
+  expect(stamps).toHaveLength(30);
+  expect(new Set(stamps.map(({ key }) => key)).size).toBe(30);
+  stamps.forEach(({ x, y }) => expect(x >= 28 && x <= 372 && y >= 28 && y <= 272).toBe(true));
+  expect(closingLines({})).toEqual(["art.done"]);
+  expect(closingLines({ body: "red", tail: "blue", fin: "red" })).toEqual(["art.done", "art.colors", "art.color.red", "art.color.blue"]);
+  expect(closingLines({ a: "red", b: "blue", c: "pink", d: "green", e: "brown" })).toHaveLength(6);
 });
 
 test("nhà của động vật: mỗi con luôn có nhà đúng, nhà sai không lẫn đáp án đúng khác", () => {
