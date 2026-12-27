@@ -3,6 +3,7 @@ import { text } from "../content";
 import { armBackButton, onBackButton } from "./backButton";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { backTarget, type Screen } from "./navigation";
+import styles from "./App.module.css";
 
 export function App() {
   const [screen, setScreen] = useState<Screen>("start");
@@ -35,18 +36,22 @@ export function App() {
   return (
     <ErrorBoundary key={screen} onRetry={() => setScreen("world")}>
       {screen === "start" && (
-        <main>
+        <main className={styles.screen}>
           <h1>{text["start.title"]}</h1>
           <button onClick={start}>{text["start.play"]}</button>
         </main>
       )}
       {screen === "world" && (
-        <main>
-          <button onClick={() => setScreen("pause")}>{text["world.pause"]}</button>
+        <main className={styles.world}>
+          {/* Đất tạm để thấy khung; P2-05 thay bằng cảnh thật. */}
+          <svg className={styles.scene} viewBox="0 0 1600 900" aria-hidden="true">
+            <rect width="1600" height="900" fill="#cfe8c4" />
+          </svg>
+          <button className={styles.pause} onClick={() => setScreen("pause")}>{text["world.pause"]}</button>
         </main>
       )}
       {screen === "pause" && (
-        <main>
+        <main className={styles.screen}>
           <h1>{text["pause.title"]}</h1>
           <button onClick={() => setScreen("world")}>{text["pause.resume"]}</button>
         </main>

@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from "react";
 import { text } from "../content";
+import styles from "./App.module.css";
 
 interface Props {
   onRetry: () => void;
@@ -22,7 +23,7 @@ export class ErrorBoundary extends Component<Props, { failed: boolean }> {
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <main>
+      <main className={styles.screen}>
         <h1>{text["error.title"]}</h1>
         <button onClick={this.retry}>{text["error.retry"]}</button>
       </main>
