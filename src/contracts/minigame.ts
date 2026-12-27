@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import type { AudioPort } from "./audio";
 import type { Level, Outcome } from "./save";
 
-/** Mức trợ giúp cao nhất đã cần: chọn độ khó, không phải điểm, không hiện cho bé. */
+/** Mức trợ giúp đã cần: chọn độ khó, không phải điểm, không hiện cho bé. */
 export type Support = "none" | "some" | "much";
 export type SkillArea = "vietnamese" | "math" | "logic" | "discovery" | "english" | "creativity";
 
@@ -10,7 +10,8 @@ export interface MiniGameInfo {
   id: string;
   titleId: string;
   skillArea: SkillArea;
-  skillIds: string[];
+  /** Chỉ những kỹ năng thật sự được luyện ở mức đó. */
+  skillIds: Record<Level, string[]>;
   ageRange: [number, number];
   estimatedMinutes: number;
   thumbnailAssetId: string;

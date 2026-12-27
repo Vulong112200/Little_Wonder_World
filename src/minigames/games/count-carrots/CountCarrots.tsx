@@ -25,7 +25,7 @@ function CarrotRound({ round: { target, field, cards }, free, game, audio }: Rou
   const [picked, setPicked] = useState<readonly number[]>([]);
   const [recount, setRecount] = useState(0);
   const counted = !free && picked.length === target;
-  const help = game.done ? "none" : game.support;
+  const { help } = game;
 
   function take(id: number) {
     const next = pick(picked, id);

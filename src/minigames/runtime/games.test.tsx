@@ -4,10 +4,12 @@ import { describe, expect, test } from "vitest";
 import { activityOf, animals, areas, findItems, paintedShapes, paints, puzzlePictures, puzzleShapes, stickers, stickerIdFor, textOf } from "../../content";
 import type { Level } from "../../contracts";
 import { hasArt } from "../../ui";
+import { helpFor, supportFor } from "../kit";
 import { createRounds as homeRounds, isHome } from "../games/animal-homes/rules";
 import { createRounds as findRounds } from "../games/find-objects/rules";
 import { createRounds as puzzleRounds, pieceViewBox } from "../games/jigsaw-puzzle/rules";
 import { miniGames } from "./registry";
+import { createSession } from "./session";
 
 const LEVELS: Level[] = ["intro", "easy", "medium"];
 const REPEAT = Array.from({ length: 40 }, (_, i) => i);
@@ -22,7 +24,7 @@ describe.each(miniGames)("hợp đồng: $id", (game) => {
     const entries = areas.flatMap(({ objects }) => objects).filter((o) => o.kind === "activity" && o.gameId === game.id);
     expect(entries).toHaveLength(1);
     expect(activityOf(game.id)?.thanksLineId).toBeTruthy();
-    expect(game.skillIds.length).toBeGreaterThan(0);
+    for (const level of LEVELS) expect(game.skillIds[level].length, level).toBeGreaterThan(0);
   });
 
   test.each(LEVELS)("render được ở mức %s, mọi nút có nhãn", async (level) => {
@@ -70,6 +72,31 @@ test("tìm đồ vật: đủ lượt, lựa chọn không trùng, luôn có đ�
     expect(hasArt(id), id).toBe(true);
     expect(textOf(`find.ask.${id}`)).not.toBe("");
   });
+});
+
+test("bé chỉ chạm đoán thì hầu như không được tính là tự làm được", () => {
+  // Không chạm lại ô đã sai: số lần sai là vị trí của đáp án trong thứ tự chạm ngẫu nhiên.
+  const guess = (choices: number) => supportFor(Math.floor(Math.random() * choices));
+  const unaided = (rounds: number, choices: number) => {
+    let count = 0;
+    for (let i = 0; i < 4000; i++) {
+      const session = createSession("s", "g", "intro");
+      for (let r = 0; r < rounds; r++) session.roundComplete({ support: guess(choices) });
+      if (session.finish()!.support === "none") count++;
+    }
+    return count / 4000;
+  };
+  // Lên mức cần 3 phiên liên tiếp như vậy.
+  expect(unaided(findRounds("intro").length, 2) ** 3).toBeLessThan(0.05);
+  expect(unaided(homeRounds("intro").length, 2) ** 3).toBeLessThan(0.05);
+  expect(unaided(findRounds("easy").length, 3) ** 3).toBeLessThan(0.01);
+});
+
+test("gợi ý hiện dần; mức ghi lại thì tính ngay từ lần chưa đúng đầu tiên", () => {
+  expect([0, 1, 2, 3].map(helpFor)).toEqual(["none", "none", "some", "much"]);
+  expect([0, 1, 2, 3].map((misses) => supportFor(misses))).toEqual(["none", "some", "some", "much"]);
+  expect(supportFor(0, helpFor(1))).toBe("none"); // chỉ đọc lại đề
+  expect(supportFor(0, helpFor(2))).toBe("some"); // đã làm nổi bật đáp án
 });
 
 test("ghép hình: mảnh khớp chỗ trống, cắt tranh phủ kín không chồng", () => {

@@ -4,7 +4,11 @@ export const findObjectsInfo: MiniGameInfo = {
   id: "find-objects",
   titleId: "game.find-objects",
   skillArea: "vietnamese",
-  skillIds: ["vi.vocab-objects", "vi.listen-follow"],
+  skillIds: {
+    intro: ["vi.vocab-objects"],
+    easy: ["vi.vocab-objects"],
+    medium: ["vi.vocab-objects", "vi.listen-follow"],
+  },
   ageRange: [4, 6],
   estimatedMinutes: 3,
   thumbnailAssetId: "basket-tidy",

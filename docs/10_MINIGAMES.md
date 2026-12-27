@@ -45,13 +45,17 @@ stateDiagram-v2
 - "Chơi lại" là phiên mới với `sessionId` mới; kết quả phiên trước đã được lưu.
 - Hướng dẫn theo thang: đọc lại → làm nổi bật → làm mẫu cùng bé. Không bao giờ tự chọn đáp án khi bé chưa thử.
 
-**Mức hỗ trợ** (`support`), ghi theo lượt cần hỗ trợ nhiều nhất:
+**Mức hỗ trợ** (`support`), ghi cho từng lượt:
 
 | Giá trị | Nghĩa |
 |---|---|
-| `none` | Tự làm, hoặc chỉ tự bấm nghe lại |
-| `some` | Cần làm nổi bật ở ít nhất một lượt |
-| `much` | Cần làm mẫu ở ít nhất một lượt |
+| `none` | Đúng ngay, hoặc chỉ nghe lại đề |
+| `some` | Chưa đúng 1–2 lần, hoặc đã phải làm nổi bật đáp án vì bé dừng lâu |
+| `much` | Chưa đúng từ 3 lần |
+
+Cả phiên: có lượt `much` thì là `much`. Cứ bốn lượt được bỏ qua một lượt `some`, để lỡ tay không chặn bé; phiên dưới bốn lượt thì không bỏ qua. Nhờ vậy bé chỉ chạm đoán gần như không lên mức (P8-01).
+
+Gợi ý *hiển thị* đi sau một nhịp: lần chưa đúng đầu tiên chỉ nói nhẹ nhàng, lần hai làm nổi bật, lần ba làm mẫu.
 
 Đây là thông tin để chọn độ khó, **không phải điểm** và không hiển thị cho bé.
 

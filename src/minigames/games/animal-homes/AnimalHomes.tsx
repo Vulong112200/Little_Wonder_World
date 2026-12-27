@@ -18,7 +18,7 @@ function HomeRound({ round, game, audio }: { round: Round; game: ReturnType<type
   const waiting = round.animals.filter((id) => !settled[id]);
   // Chỉ còn một bạn thì chọn sẵn: bé chỉ cần chạm vào nhà.
   const selected = waiting.length === 1 ? waiting[0]! : picked;
-  const help = game.done ? "none" : game.support;
+  const { help } = game;
   const helped = selected ?? waiting[0];
 
   function select(id: string) {

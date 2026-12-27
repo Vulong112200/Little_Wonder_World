@@ -4,7 +4,11 @@ export const jigsawPuzzleInfo: MiniGameInfo = {
   id: "jigsaw-puzzle",
   titleId: "game.jigsaw-puzzle",
   skillArea: "logic",
-  skillIds: ["logic.shapes", "logic.part-whole", "logic.spatial"],
+  skillIds: {
+    intro: ["logic.shapes"],
+    easy: ["logic.part-whole", "logic.spatial"],
+    medium: ["logic.part-whole", "logic.spatial"],
+  },
   ageRange: [4, 6],
   estimatedMinutes: 3,
   thumbnailAssetId: "puzzle-table",

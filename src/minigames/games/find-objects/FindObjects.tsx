@@ -22,7 +22,7 @@ export default function FindObjects(props: MiniGameProps) {
       <div key={game.round} className={shared.row} style={SIZE}>
         {choices.map((id) => (
           <button key={id} type="button" className={shared.item} data-piece={id} aria-label={textOf(`find.name.${id}`)}
-            aria-pressed={game.done && id === target} data-help={id === target && !game.done ? game.support : undefined} onClick={() => choose(id)}>
+            aria-pressed={game.done && id === target} data-help={id === target ? game.help : undefined} onClick={() => choose(id)}>
             <Art id={id} />
           </button>
         ))}

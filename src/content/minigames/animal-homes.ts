@@ -4,7 +4,11 @@ export const animalHomesInfo: MiniGameInfo = {
   id: "animal-homes",
   titleId: "game.animal-homes",
   skillArea: "discovery",
-  skillIds: ["discovery.animals", "discovery.habitats"],
+  skillIds: {
+    intro: ["discovery.animals", "discovery.habitats"],
+    easy: ["discovery.animals", "discovery.habitats"],
+    medium: ["discovery.animals", "discovery.habitats"],
+  },
   ageRange: [4, 6],
   estimatedMinutes: 3,
   thumbnailAssetId: "animal-sign",

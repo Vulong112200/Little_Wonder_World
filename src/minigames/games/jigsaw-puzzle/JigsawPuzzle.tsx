@@ -23,7 +23,7 @@ function PuzzleRound({ round, sampleBeside, game, audio }: RoundProps) {
   const [placed, setPlaced] = useState<readonly string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const { picture, cols, rows, slots, pieces } = round;
-  const help = game.done ? "none" : game.support;
+  const { help } = game;
   const firstLeft = pieces.find((id) => !placed.includes(id));
 
   function select(id: string) {

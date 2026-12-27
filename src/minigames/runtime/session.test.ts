@@ -1,7 +1,14 @@
 import { expect, test } from "vitest";
-import { createSession } from "./session";
+import { createSession, sessionSupport } from "./session";
 
-test("kết quả giữ mức hỗ trợ cao nhất và chỉ báo một lần", () => {
+test("mức hỗ trợ của phiên: lỡ một trong bốn lượt thì bỏ qua, cần làm mẫu thì không", () => {
+  expect(sessionSupport(["some", "none", "none", "none"])).toBe("none");
+  expect(sessionSupport(["some", "some", "none", "none", "none"])).toBe("some");
+  expect(sessionSupport(["some", "none", "none"])).toBe("some");
+  expect(sessionSupport(["much", "none", "none", "none"])).toBe("much");
+});
+
+test("phiên chỉ báo kết quả một lần", () => {
   const session = createSession("s1", "count-carrots", "easy");
   session.roundComplete({ support: "some" });
   session.roundComplete({ support: "none" });

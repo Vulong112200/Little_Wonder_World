@@ -219,7 +219,7 @@ interface MiniGameDefinition {
   id: string;
   titleId: string;
   skillArea: SkillArea;
-  skillIds: string[];
+  skillIds: Record<Level, string[]>;                // chỉ kỹ năng thật sự luyện ở mức đó
   ageRange: [number, number];
   estimatedMinutes: number;
   thumbnailAssetId: string;
@@ -245,7 +245,7 @@ interface MiniGameResult {
   outcome: "completed" | "exited";
   level: Level;
   roundsCompleted: number;
-  support: Support;                                 // mức cao nhất trong phiên
+  support: Support;                                 // luật ở docs/10 §2
 }
 ```
 

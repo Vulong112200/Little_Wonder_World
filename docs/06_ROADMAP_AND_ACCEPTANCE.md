@@ -211,8 +211,8 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 **Phụ thuộc:** code Phase 5. Giọng đọc làm ở P6-01, P6-03.
 
 Đợt 1, sửa cách dạy của bốn trò:
-- [ ] P8-01 Chạm đoán không được tính là tự làm được
-- [ ] P8-02 Chỉ ghi kỹ năng thật sự có ở mức vừa chơi
+- [x] P8-01 Chạm đoán không được tính là tự làm được
+- [x] P8-02 Chỉ ghi kỹ năng thật sự có ở mức vừa chơi
 - [ ] P8-03 Lượt sau chờ đọc xong lời khen
 - [ ] P8-04 Từ lời mời vào thẳng trò, bỏ màn giới thiệu thứ hai
 - [ ] P8-05 Làm mẫu bằng bàn tay ở lần đầu và khi bé cần giúp nhiều

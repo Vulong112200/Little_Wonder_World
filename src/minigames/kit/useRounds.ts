@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState } from "react";
-import type { MiniGameProps, Support } from "../../contracts";
-import { supportFor } from "./support";
+import type { MiniGameProps } from "../../contracts";
+import { helpFor, supportFor } from "./support";
 
 const NEXT_ROUND_MS = 2600;
 const IDLE_MS = 15_000;
@@ -25,7 +25,7 @@ export function useRounds({ audio, paused, onRoundComplete, onFinish }: MiniGame
   const [done, setDone] = useState(false);
   const [idle, setIdle] = useState(0);
   const [actions, setActions] = useState(0);
-  const support: Support = supportFor(Math.max(misses, idle));
+  const help = done ? "none" : helpFor(Math.max(misses, idle));
 
   const ask = useEffectEvent(() => audio.speak(...prompts[round]!));
   useEffect(() => ask(), [round]);
@@ -45,7 +45,7 @@ export function useRounds({ audio, paused, onRoundComplete, onFinish }: MiniGame
   }, !done && !paused && idle < 2 ? IDLE_MS : null, `${round}/${actions}/${idle}`);
 
   return {
-    round, support, done,
+    round, help, done,
     /** Gọi ở mỗi cú chạm có nghĩa, để không nhắc khi bé đang làm. */
     act: () => setActions((n) => n + 1),
     /** Chưa đúng: nói nhẹ nhàng, tăng mức gợi ý. */
@@ -61,7 +61,7 @@ export function useRounds({ audio, paused, onRoundComplete, onFinish }: MiniGame
       setDone(true);
       audio.playSfx("success");
       audio.speak(...lineIds);
-      onRoundComplete({ support });
+      onRoundComplete({ support: supportFor(misses, helpFor(idle)) });
     },
   };
 }

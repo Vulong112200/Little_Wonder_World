@@ -142,7 +142,7 @@ export function App() {
   };
 
   const onResult = (result: MiniGameResult) => {
-    const skillIds = findMiniGame(result.gameId)?.skillIds ?? [];
+    const skillIds = findMiniGame(result.gameId)?.skillIds[result.level] ?? [];
     let assets: string[] = [];
     saveStore.update((current) => {
       const { save: next, newStickerIds } = applyResult(current, result, skillIds, localDay());
