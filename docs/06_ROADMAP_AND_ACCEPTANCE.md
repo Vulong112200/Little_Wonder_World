@@ -281,7 +281,7 @@ Lời mời hoạt động ở phase này mở một màn "sắp có" tạm; Pha
 
 Chưa duyệt để làm; mỗi mục cần đồng ý trước:
 - Tiếng Anh và khu tương ứng.
-- Lưu tranh của bé và treo trong làng (đổi `MiniGameResult` và save).
+- Lưu tranh của bé và treo bức mới nhất lên tường ở Xóm Nhỏ (đổi `MiniGameResult` và save, cần migration giữ tiến độ cũ). *Đã đề xuất 2026-12-27; chủ dự án ghi nhận và hoãn, chưa làm khi chưa được duyệt.*
 - Khu mới, ngày/đêm, thời tiết, trang trí nhà.
 - Khu rộng hơn một màn hình (camera), waypoint.
 - Xuất/nhập save; nhiều hồ sơ trẻ trên một máy.
